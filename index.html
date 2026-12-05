@@ -275,6 +275,26 @@ body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav na
 .mi{gap:10px;padding:6px 8px}
 .mic{width:30px;height:30px;border-radius:9px}
 .mi .tg{transform:scale(.78);transform-origin:right center;margin-right:-2px}
+
+/* Settings: kartu periode dan tanggal mulai */
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.pc-top{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:10px}
+.pc-b{width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--alt);color:var(--ink);display:grid;place-items:center}
+.pc-mid{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center}
+.pc-mid b{font-size:calc(18px*var(--u));font-weight:700;letter-spacing:-.3px;line-height:1.2}
+.pc-mid small,.pc-h small,.pc-hint{color:var(--mute);font-size:calc(11.5px*var(--u))}
+.pc-st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--pri);font-size:calc(10px*var(--u));font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.pc-st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pc-st.cur{background:#d9f5e3;color:#13803f}.pc-st.past{background:var(--alt);color:var(--mute)}
+:root:not([data-theme=light]) .pc-st.cur{background:#7dff951f;color:#9dffac}
+.pc-now{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:38px;margin-top:12px;border:0;border-radius:11px;background:var(--soft);color:var(--pri);font-weight:600;font-size:calc(12px*var(--u))}
+.pc-hint{text-align:center;margin:8px 0 0}
+.pc-h{display:flex;flex-direction:column;gap:2px}.pc-h b{font-size:calc(14px*var(--u));font-weight:700}
+.pc .cfg{background:none;border:0;padding:0;margin-top:12px;gap:10px;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr)}
+.pc .cfg label{padding:0;text-align:left}
+.pc .cfg select{padding:0 26px 0 12px;text-align:left;text-align-last:left;background-position:right 10px center}
+.pc-v{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pc-v b{font-size:calc(12.5px*var(--u));font-weight:600}
 </style>
 </head>
 <body>
@@ -315,7 +335,7 @@ FLOOR:{t:'Floor',st:rows('Apen,Rosi,Silvi,Nindya,Dinar,Carmel')},
 CASHIER:{t:'Cashier',st:rows('Leli,Ririn,Ike')},
 KITCHEN:{t:'Kitchen',st:rows('Kitchen 1,Kitchen 2,Kitchen 3,Kitchen 4,Kitchen 5,Kitchen 6,Kitchen 7')}};
 /* State layar */
-const S={pr:'adm',view:'home',tab:'admin',div:'FLOOR',wk:0,sel:0,start:'2026-11-20'};
+const S={pr:'adm',view:'home',tab:'admin',div:'FLOOR',wk:0,sel:0,start:'2026-12-05'};
 Object.values(D).forEach(d=>d.h={P:'',S:'',R:'',L:'Tidak bertugas'});
 /* Helper DOM dan escape HTML */
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -645,10 +665,11 @@ function usePeriod(t){if(!ALL[t])return;S.start=t;Object.keys(D).forEach(k=>D[k]
 function ensure(t){if(ALL[t])return;const ks=Object.keys(ALL).sort(),p=ks.filter(x=>x<t).pop()||ks[0],o=blank();Object.keys(o).forEach(k=>{const b=ALL[p][k];o[k].h=JSON.parse(JSON.stringify(b.h));o[k].st=b.st.map(x=>({n:x.n,s:Array(14).fill('-')}))});ALL[t]=o}
 function PER(){if(S.view!='home'&&!S.ps)S.ps=curStart();if(S.view!='home')ensure(S.ps);usePeriod(S.view=='home'?curStart():S.ps)}
 function perGo(n){const t=n?addD(S.ps,n):curStart();ensure(t);S.ps=t;draw()}
-function perNav(){const c=curStart(),l=S.ps==c?'Periode berjalan':S.ps>c?'Periode mendatang · bisa disusun sebelum dimulai':'Periode lalu';
-return`<div class="imp-n" style="margin:0 0 6px;font-size:calc(12px*var(--u))">${l}</div><div class="imp-b" style="margin-bottom:10px"><button class="btn gy" onclick="perGo(-14)">‹ Sebelumnya</button><button class="btn gy" onclick="perGo(0)">Sekarang</button><button class="btn gy" onclick="perGo(14)">Berikutnya ›</button></div>`}
+function perCard(){const a=days(),s=a[0].d,e=a[13].d,c=curStart(),k=S.ps==c?'cur':S.ps>c?'next':'past',
+l={cur:'Periode berjalan',next:'Periode mendatang',past:'Periode lalu'}[k],y=s.getFullYear()==e.getFullYear()?'':' '+s.getFullYear();
+return`<section class="pc"><div class="pc-top"><button class="pc-b" onclick="perGo(-14)" aria-label="Periode sebelumnya">${IC('<path d="M15 6l-6 6 6 6"/>',20)}</button><div class="pc-mid"><span class="pc-st ${k}">${l}</span><b>${f(s)}${y} – ${f(e)} ${e.getFullYear()}</b><small>${DAYL[s.getDay()]} – ${DAYL[e.getDay()]} · 14 hari</small></div><button class="pc-b" onclick="perGo(14)" aria-label="Periode berikutnya">${IC('<path d="M9 6l6 6-6 6"/>',20)}</button></div>${k=='cur'?'':`<button class="pc-now" onclick="perGo(0)">${IC('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',15)}Kembali ke periode berjalan</button>`}${k=='next'?'<p class="pc-hint">Bisa disusun sebelum periode dimulai.</p>':''}</section>`}
 function applyDoc(d){const v=d.data(),k=docK(v.div);if(!k||!v.start)return;ALL[v.start]=ALL[v.start]||blank();const o=ALL[v.start][k];o.t=v.title||o.t;o.h=Object.assign(o.h,v.hours||{});o.st=(v.staff||[]).map(x=>({n:x.name,s:[...x.shifts]}));BASE[v.start+'|'+k]=JSON.stringify(dm(o))}
-function sv(){let b=$('#sv');if(!b){b=document.createElement('div');b.id='sv';b.innerHTML='<button class="btn gn" onclick="saveCloud()">SIMPAN PERUBAHAN</button>';document.body.appendChild(b)}b.style.display=DIRTY?'block':'none'}
+function sv(){const b=$('#sv');if(b)b.remove()}
 function persist(){if(!U)return;DIRTY=1;TOUCH[S.start]=1;sv()}
 async function saveCloud(){if(!U)return;try{const ch=[];
 Object.keys(TOUCH).forEach(t=>vis().forEach(k=>{const d=ALL[t]&&ALL[t][k];if(d&&JSON.stringify(dm(d))!=BASE[t+'|'+k])ch.push([t,k])}));
@@ -686,8 +707,8 @@ if(FBon)await au.signInWithEmailAndPassword(u+'@jadwal.local',p);
 else{if(DEMO[u]!==p)throw 0;U={u};closeSheet();go('config',{tab:'admin'});return}
 closeSheet()}catch(e){$('#le').textContent='Username atau password salah'}}
 function doLogout(){closeSheet();DIRTY=0;sv();if(FBon)au.signOut();else{U=null;go('home')}}
-function gate(){if(!U&&S.view!='home')S.view='home';PER();if(U&&!isA()){if(S.tab=='print')S.tab='admin';if(S.view=='div'&&!vis().includes(S.div))S.view='config'}
-const b=$('#bd');if(b)b.textContent=U?(isA()?'ADMIN':D[own()].t.toUpperCase()):'Read Only';document.body.classList.toggle('nonav',!U);menuSync();sv()}
+function gate(){if(!U&&S.view!='home'&&S.view!='jadwal')S.view='home';PER();if(U&&!isA()){if(S.tab=='print')S.tab='admin';if(S.view=='div'&&!vis().includes(S.div))S.view='config'}
+const b=$('#bd');if(b)b.textContent=U?(isA()?'ADMIN':D[own()].t.toUpperCase()):'Read Only';menuSync();sv()}
 $('#mb').onclick=()=>menuOpen(!$('#mnu').classList.contains('open'));$('#mbk').onclick=()=>menuOpen(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')menuOpen(false)});
 $('#mlg').onclick=()=>{menuOpen(false);loginOpen()};$('#mlo').onclick=()=>{menuOpen(false);logOpen()};
@@ -722,7 +743,7 @@ const PR=[['adm','Administrator'],['gl','Jadwal Global'],['all','Semua Sheet']];
 const prAll=()=>`<div class="pv pi" style="padding:14px 14px 4px"><div class="kh">Semua Sheet</div><p class="sub" style="margin:8px 0 10px;line-height:1.5">Satu file Excel (<b>jadwal_kerja.xlsx</b>) berisi 3 Sheet: <b>Config</b>, <b>Administrator</b>, dan <b>Jadwal Global</b>. Rumus dan Dropdown Shift tetap ada, jadi bisa diedit di komputer.</p></div>`;
 function prBody(){const all=S.pr=='all';return`<div class="seg" style="margin-top:14px">${PR.map(([k,l])=>`<button class="${S.pr==k?'on':''}" onclick="go('config',{pr:'${k}'})">${l}</button>`).join('')}</div>${all?prAll():xv(S.pr,'pv')}<div class="ab"><button class="btn" onclick="xls()">${ico('dl',20)}Download Excel</button>${all?'':`<button class="btn" onclick="png()">${ico('img',20)}Save PNG</button>`}</div>${all?'':`<div class="ab"><button class="btn" onclick="pdf()">${ico('pdf',20)}PDF - A4</button></div>`}`}
 /* Tab Settings, Administrator, Print Jadwal */
-const tabs=()=>`<div class="tb" style="grid-template-columns:repeat(${isA()?4:3},minmax(0,1fr))">${[['config','gear','Settings'],['admin','usr','Admin'],['global','cal','Jadwal'],['print','prn','Print']].filter(t=>isA()||t[0]!='print').map(([k,i,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('config',{tab:'${k}'})">${ico(i,19)}<span>${l}</span></button>`).join('')}</div>`;
+const tabs=()=>`<div class="tb" style="grid-template-columns:repeat(${isA()?3:2},minmax(0,1fr))">${[['config','gear','Settings'],['admin','usr','Admin'],['print','prn','Print']].filter(t=>isA()||t[0]!='print').map(([k,i,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('config',{tab:'${k}'})">${ico(i,19)}<span>${l}</span></button>`).join('')}</div>`;
 /* Judul seksi */
 const sh=(i,t,d)=>`<div class="sh"><i>${ico(i,26)}</i><div><b>${t}</b><span>${d}</span></div></div>`;
 
@@ -733,9 +754,10 @@ const hdA=()=>{const n=Object.keys(D).length,t=Object.values(D).reduce((a,d)=>a+
 /* Nama hari lengkap */
 const DAYL=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 /* Tab Settings: tanggal periode */
-function cfgBody(){const[y,m,d]=S.start.split('-').map(Number);return`${perNav()}<div class="cfg"><label>Tanggal<select id="cd" onchange="cfgSet()">${[...Array(31)].map((_,i)=>`<option value="${i+1}"${i+1==d?' selected':''}>${i+1}</option>`).join('')}</select></label><label>Bulan<select id="cm" onchange="cfgSet()">${MONL.map((n,i)=>`<option value="${i+1}"${i+1==m?' selected':''}>${n}</option>`).join('')}</select></label><label>Tahun<select id="cy" onchange="cfgSet()">${Array.from({length:Math.max(2040,y)-Math.min(2025,y)+1},(_,i)=>Math.min(2025,y)+i).map(v=>`<option value="${v}"${v==y?' selected':''}>${v}</option>`).join('')}</select></label></div><div class="cfg2"><div class="tl"><small>Hari</small><b id="ch">${DAYL[new Date(y,m-1,d).getDay()]}</b></div><div class="tl"><small>Check</small><span class="ok" id="ck">${ico('ok',16)}Sesuai kalender</span></div></div>${isA()?impBox():''}`}
+function cfgBody(){const[y,m,d]=S.start.split('-').map(Number),op=(v,t,s)=>`<option value="${v}"${v==s?' selected':''}>${t}</option>`;
+return`${perCard()}<section class="pc"><div class="pc-h"><b>Tanggal mulai</b><small>Periode berjalan 14 hari dari tanggal ini</small></div><div class="cfg"><label>Tanggal<select id="cd" onchange="cfgSet()">${[...Array(31)].map((_,i)=>op(i+1,i+1,d)).join('')}</select></label><label>Bulan<select id="cm" onchange="cfgSet()">${MONL.map((n,i)=>op(i+1,n,m)).join('')}</select></label><label>Tahun<select id="cy" onchange="cfgSet()">${Array.from({length:Math.max(2040,y)-Math.min(2025,y)+1},(_,i)=>Math.min(2025,y)+i).map(v=>op(v,v,y)).join('')}</select></label></div><div class="pc-v"><b id="ch">${DAYL[new Date(y,m-1,d).getDay()]}, ${d} ${MONL[m-1]} ${y}</b><span class="ok" id="ck">${ico('ok',16)}Sesuai kalender</span></div></section>${isA()?impBox():''}`}
 function cfgSet(){const d=+$('#cd').value,m=+$('#cm').value,y=+$('#cy').value,t=new Date(y,m-1,d),v=t.getFullYear()==y&&t.getMonth()==m-1&&t.getDate()==d;
-$('#ck').className='ok'+(v?'':' no');$('#ck').innerHTML=v?ico('ok',16)+'Sesuai kalender':'Tanggal tidak valid';
+$('#ch').textContent=v?DAYL[t.getDay()]+', '+d+' '+MONL[m-1]+' '+y:'–';$('#ck').className='ok'+(v?'':' no');$('#ck').innerHTML=v?ico('ok',16)+'Sesuai kalender':'Tanggal tidak valid';
 if(v){const n=iso(t);ensure(n);S.ps=n;draw()}}
 /* Isi tiap tab */
 const V={
@@ -744,13 +766,14 @@ home(){const a=days(),x=a[S.sel];return`<div class="rd"><div class="rd-h">${DAYL
 ${Object.keys(D).map(k=>`<section class="dc ${k}"><div class="dc-h"><i>${ico(k,19)}</i><b>${D[k].t}</b><span>${D[k].st.length} staff</span></div>${KS.map(c=>{const n=D[k].st.filter(p=>{const x=p.s[S.sel];return x==c||(c=='L'&&KA.includes(x))}).map(p=>esc(p.n));return`<div class="dc-r"><div class="dc-s"><i class="dot s${c}"></i><div><b>${SH[c][0]}</b>${c=='L'||!D[k].h[c]?'':`<small>${hh(D[k].h[c])}</small>`}</div></div><div class="dc-n">${n.join(', ')||'–'}</div><span class="slot">${n.length&&isLive(k,c,S.sel)?liveDot():''}</span><em class="dc-c">${n.length}</em></div>`}).join('')}</section>`).join('')}`},
 /* Tab Home: Settings, Admin, Jadwal, Print */
 config(){let b;if(S.tab=='config')b=cfgBody();
-else if(S.tab=='global')b=xv('gl','g');
+
 else if(S.tab=='print')b=prBody();
 else b=`${hdA()}<div class="dvs">${vis().map(k=>`<button class="dv ${k}" onclick="go('div',{div:'${k}',wk:0})"><i>${ico(k,34)}</i><span class="tx"><b>${esc(D[k].t)}</b><span class="av">${avs(k)}<em>${D[k].st.length} STAFF</em></span></span><em class="go">${ico('chev',22)}</em></button>`).join('')}</div>`;
 return`${periodFull()}${tabs()}${b}`},
+jadwal(){return`${periodFull()}${xv('gl','g')}`},
 /* Halaman divisi */
 div(){const k=S.div,t=D[k].t;return`${periodFull()}<div class="crumb"><a href="#" onclick="go('config',{tab:'admin'});return false" aria-label="Home">${ico('home',22)}</a><em></em><a href="#" onclick="go('config',{tab:'admin'});return false">Administrator</a><i>/</i><span>${t}</span></div>
-<div class="seg">${vis().map(x=>`<button class="${x==k?'on':''}" onclick="go('div',{div:'${x}'})">${D[x].t}</button>`).join('')}</div>
+${isA()?`<div class="seg">${vis().map(x=>`<button class="${x==k?'on':''}" onclick="go('div',{div:'${x}'})">${D[x].t}</button>`).join('')}</div>`:''}
 ${xv('adm','pv',k)}
 <div class="ab cp"><button class="btn gn" onclick="staff(-1)">${ico('plus',20)}TAMBAH STAFF</button><button class="btn gy" onclick="rstAsk()">${ico('rst',20)}RESET JADWAL</button><button class="btn dg" onclick="delList()">${ico('minus',20)}HAPUS STAFF</button></div>
 <div class="ab cp g2" style="margin-top:8px"><button class="btn" onclick="genAsk()">${ico('dice',20)}GENERATE RANDOM SHIFT</button><button class="btn gy" onclick="genUndo()"${(UN[k]||[]).length?'':' disabled'}>${ico('undo',20)}UNDO GENERATE</button></div>
@@ -758,8 +781,8 @@ ${xv('adm','pv',k)}
 };
 /* Gambar halaman dan nav bawah */
 let _lv='',_sig='';
-function draw(){gate();if(S.view=='home'&&_lv!='home')S.sel=todayIdx();_lv=S.view;_sig=liveSig();$('#main').innerHTML=V[S.view]();const q=$('.rd-s');if(q)q.scrollLeft=Math.floor(S.sel/7)*q.clientWidth;const cur=S.view=='home'?'home':'config';
-$('#nav').innerHTML=[['home','sum','Ringkasan'],['config','home','Home']].filter(t=>U).map(([k,i,l])=>`<button class="${k==cur?'on':''}" onclick="go('${k}')">${ico(i,26)}${l}</button>`).join('');lock()}
+function draw(){gate();if(S.view=='home'&&_lv!='home')S.sel=todayIdx();_lv=S.view;_sig=liveSig();$('#main').innerHTML=V[S.view]();const q=$('.rd-s');if(q)q.scrollLeft=Math.floor(S.sel/7)*q.clientWidth;const cur=S.view=='home'||S.view=='jadwal'?S.view:'config';
+$('#nav').innerHTML=[['home','sum','Ringkasan'],['config','home','Home'],['jadwal','cal','Jadwal']].filter(t=>U||t[0]!='config').map(([k,i,l])=>`<button class="${k==cur?'on':''}" onclick="go('${k}')">${ico(i,26)}${l}</button>`).join('');lock()}
 /* Garis tabel tipis sesuai layar */
 function bw(){const d=devicePixelRatio||1,p=n=>((n+.01)/d).toFixed(3)+'px',r=document.documentElement.style;r.setProperty('--tn',p(1));r.setProperty('--md',p(2))}
 bw();addEventListener('resize',bw);
@@ -806,9 +829,9 @@ const impPk=l=>`<button class="btn w" onclick="$('#imf').click()">${ico('up',18)
 function impIn(){
 if(IM.st=='load')return impHd('Membaca file…',esc(IM.name))+`<div class="imp-ld"><span class="spn"></span>Mohon tunggu sebentar</div>`;
 if(IM.st=='err')return impHd('Import Excel','Tidak bisa dibaca')+`<div class="imp-e">${ico('x',16)}<span>${esc(IM.msg)}</span></div>`+impPk('Pilih file lain');
-if(IM.st=='done')return impHd('Berhasil diimpor','Jadwal sudah diperbarui')+`<div class="imp-ok">${ico('ok',16)}<span>${esc(IM.sum)}</span></div><div class="imp-b"><button class="btn gy" onclick="impUndo()">${ico('rst',16)}Urungkan</button><button class="btn" onclick="impReset(1)">Import file lain</button></div><p class="imp-n">Urungkan mengembalikan jadwal ke kondisi sebelum impor, termasuk perubahan yang kamu buat sesudahnya.</p>`;
+if(IM.st=='done')return impHd('Berhasil diimpor','Jadwal sudah diperbarui')+`<div class="imp-ok">${ico('ok',16)}<span>${esc(IM.sum)}</span></div><button class="btn gn w" onclick="saveCloud()">${ico('ok',16)}SIMPAN</button><div class="imp-b"><button class="btn gy" onclick="impUndo()">${ico('rst',16)}Urungkan</button><button class="btn" onclick="impReset(1)">Import file lain</button></div><p class="imp-n">Urungkan mengembalikan jadwal ke kondisi sebelum impor, termasuk perubahan yang kamu buat sesudahnya.</p>`;
 if(IM.st=='prev')return impPrev();
-return impHd('Import Excel','Ambil jadwal dari file .xlsx')+impPk('Select File')+`<p class="imp-n">Bisa membaca file hasil Download Excel (Semua Sheet) dari website ini. Tanggal mulai dibaca dari judul kolom. Setelah diterapkan, tekan SIMPAN.</p>`}
+return impHd('Import Excel','Ambil jadwal dari file .xlsx')+impPk('Select File')+`<p class="imp-n">Bisa membaca file jadwal Excel: sheet Administrator (semua divisi) atau satu sheet per divisi. Tanggal mulai dibaca dari judul periode. Setelah diterapkan, tekan SIMPAN.</p>`}
 function impTot(){return IM.info.divisions.reduce((o,d)=>({s:o.s+d.staff,f:o.f+d.filled,c:o.c+d.cells}),{s:0,f:0,c:0})}
 function impPrev(){const p=IM.payload,i=IM.info,v=p.divisions.find(x=>x.key==IM.tab)||p.divisions[0],a=impDays(p.start),t=impTot();
 const hrs=['P','S','R'].filter(c=>v.hours&&v.hours[c]).map(c=>`<span class="s${c}">${SH[c][0]} ${esc(v.hours[c])}</span>`).join('');
@@ -820,25 +843,42 @@ ${i.warnings.length?`<div class="imp-w"><b>${ico('warn',16)}Perlu dicek (${i.war
 <div class="xs"><table class="it"><thead><tr><th class="n">Nama</th>${a.map(y=>`<th class="${y.we?'we':''}">${y.n}<b>${y.x}</b></th>`).join('')}</tr></thead><tbody>${v.staff.map(q=>`<tr><td class="n">${esc(q.name)}</td>${[...q.shifts].map(c=>c=='-'?'<td class="e">·</td>':`<td class="s${c}">${imL[c]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
 <div class="imp-lg">${[...KS,...KA].map(c=>`<span class="s${c}">${imL[c]} = ${SH[c][0]}</span>`).join('')}</div>${hrs?`<div class="imp-lg">${hrs}</div>`:''}
 <div class="imp-b"><button class="btn gy" onclick="impReset()">Batal</button><button class="btn" onclick="impApply()">${ico('ok',16)}Terapkan ke jadwal</button></div>
-<p class="imp-n">Mengganti staff dan shift divisi yang ada di file ini. Jam kerja dan divisi lain tidak diubah.</p>`}
+<p class="imp-n">Mengganti staff, shift, dan jam kerja (bila ada di file) untuk divisi yang ada di file ini. Divisi lain tidak diubah. Setelah diterapkan, tekan SIMPAN.</p>`}
+/* Pembaca file Excel: sheet Administrator (blok bertumpuk, kata penuh) atau satu sheet per divisi */
+const IMC={pagi:'P',siang:'S',malam:'R',libur:'L',izin:'I',sakit:'K',sk:'K',m:'R',kosong:'-','':'-'};
+const impCode=v=>{const s=String(v==null?'':v).trim(),l=s.toLowerCase(),u=s.toUpperCase();
+return Object.prototype.hasOwnProperty.call(IMC,l)?IMC[l]:(u.length==1&&'PSRLIK-'.includes(u)?u:null)};
+const impHrs=v=>{const m=/(\d{1,2})[.:](\d{2})\s*[–-]\s*(\d{1,2})[.:](\d{2})/.exec(String(v||''));return m?m[1].padStart(2,'0')+'.'+m[2]+'–'+m[3].padStart(2,'0')+'.'+m[4]:null};
+const impPeriod=t=>{const m=/(\d{1,2})\s+([A-Za-z]+)(?:\s+(\d{4}))?\s*[–-]\s*(?:[A-Za-z]+,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/.exec(String(t||''));if(!m)return'';
+const mi=n=>MONL.findIndex(x=>x.slice(0,3).toLowerCase()==n.slice(0,3).toLowerCase()),a=mi(m[2]),b=mi(m[5]);if(a<0||b<0)return'';
+return iso(new Date(+(m[3]||m[6])-(!m[3]&&a>b?1:0),a,+m[1]))};
+function impParse(wb){const warn=[],divs=[],byT={},seen={};let start='',src='',sh0='';
+Object.keys(D).forEach(k=>byT[D[k].t.toLowerCase()]=k);
+const tx=v=>String(v==null?'':v).trim();
+const shifts=(r,c0,sn,nm)=>{let o='';for(let c=0;c<14;c++){const x=impCode(r[c0+c]);if(x==null){warn.push(sn+' · '+nm+': hari ke-'+(c+1)+' berisi "'+tx(r[c0+c]).slice(0,8)+'", dikosongkan');o+='-'}else o+=x}return o};
+const add=(k,staff,hours,sn)=>{if(!staff.length||seen[k])return;seen[k]=1;
+divs.push({key:k,title:D[k].t,hours:hours&&Object.keys(hours).length?hours:null,staff,_i:{staff:staff.length,filled:staff.reduce((a,x)=>a+[...x.shifts].filter(c=>c!='-').length,0),cells:staff.length*14}});sh0=sh0||sn};
+wb.SheetNames.forEach(sn=>{const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});let blk=0;
+rows.forEach((r,i)=>{const k=byT[tx(r[0]).toLowerCase()];
+if(!k||!rows[i+2]||tx(rows[i+2][1]).toUpperCase()!='NAMA')return;
+blk=1;if(!start){for(const q of rows.slice(0,4)){start=impPeriod(q[0]);if(start){src='judul periode';break}}}
+const staff=[],hours={};let j=i+3;
+for(;rows[j]&&tx(rows[j][1])&&/^\d+$/.test(tx(rows[j][0]));j++){const nm=tx(rows[j][1]);staff.push({name:nm.slice(0,40),shifts:shifts(rows[j],2,sn,nm)})}
+for(let e=j;e<j+6&&rows[e];e++){if(byT[tx(rows[e][0]).toLowerCase()])break;const c=impCode(rows[e][0]),h=rows[e].slice(16).map(impHrs).find(Boolean);if(c&&'PSR'.includes(c)&&h)hours[c]=h}
+add(k,staff,hours,sn)});
+const k=byT[sn.trim().toLowerCase()];
+if(!blk&&k){const staff=[];
+if(!start){const m=tx(rows[0]&&rows[0][1]).match(/^(\S+)\s+(\d{1,2})\/(\d{1,2})/);if(m){const y0=new Date().getFullYear();for(const y of[y0,y0-1,y0+1]){const t=new Date(y,m[3]-1,+m[2]);if(t.getMonth()==m[3]-1&&DAY[t.getDay()].toLowerCase()==m[1].toLowerCase()){start=iso(t);src='judul kolom';break}}}}
+rows.slice(1).forEach(r=>{const nm=tx(r[0]);if(nm)staff.push({name:nm.slice(0,40),shifts:shifts(r,1,sn,nm)})});add(k,staff,null,sn)}});
+if(!divs.length)throw new Error('Tidak ada jadwal divisi yang bisa dibaca. Pakai file hasil Download Excel: sheet Administrator, atau satu sheet per divisi (Bar, Floor, Cashier, Kitchen).');
+if(!start){start=S.start;src='periode saat ini';warn.push('Tanggal mulai tidak terbaca dari file, memakai periode saat ini.')}
+const a=new Date(start+'T00:00'),e=new Date(a.getFullYear(),a.getMonth(),a.getDate()+13),fm=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
+return{payload:{start,divisions:divs},info:{period:'Periode: '+fm(a)+' – '+fm(e)+' (14 hari)',source:src,sheet:sh0||wb.SheetNames[0],warnings:warn.slice(0,12),divisions:divs.map(d=>d._i)},tab:divs[0].key}}
 async function impPick(inp){const f=inp.files&&inp.files[0];if(!f)return;
-if(!/\.xlsx$/i.test(f.name)){IM={st:'err',msg:'File harus berformat .xlsx (Excel). Pilih file hasil Download Excel dari website ini.'};return impDraw()}
+if(!/\.xlsx$/i.test(f.name)){IM={st:'err',msg:'File harus berformat .xlsx (Excel). Pilih file jadwal hasil Download Excel.'};return impDraw()}
 if(f.size>IMX){IM={st:'err',msg:'File terlalu besar (maksimal '+IMX/1024+' KB). Pastikan ini file jadwal.'};return impDraw()}
 IM={st:'load',name:f.name};impDraw();
-try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),warn=[],divs=[],byT={},OK=[...KS,...KA,'-'];let start='',s0='';
-Object.keys(D).forEach(k=>byT[D[k].t.toLowerCase()]=k);
-wb.SheetNames.forEach(sn=>{const k=byT[sn.trim().toLowerCase()];if(!k)return;
-const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''}),staff=[];let fl=0;
-if(!start){const m=String(rows[0]&&rows[0][1]||'').match(/^(\S+)\s+(\d{1,2})\/(\d{1,2})/);if(m){const y0=new Date().getFullYear();for(const y of[y0,y0-1,y0+1]){const t=new Date(y,m[3]-1,+m[2]);if(t.getMonth()==m[3]-1&&DAY[t.getDay()].toLowerCase()==m[1].toLowerCase()){start=iso(t);s0=sn;break}}}}
-rows.slice(1).forEach(r=>{const nm=String(r[0]||'').trim();if(!nm)return;let sh='';
-for(let c=1;c<=14;c++){let v=String(r[c]==null?'':r[c]).trim().toUpperCase()||'-';if(v.length!=1||!OK.includes(v)){warn.push(sn+' · '+nm+': kolom '+c+' berisi "'+v.slice(0,6)+'", dikosongkan');v='-'}sh+=v}
-staff.push({name:nm.slice(0,40),shifts:sh});fl+=[...sh].filter(x=>x!='-').length});
-if(staff.length)divs.push({key:k,title:D[k].t,hours:null,staff,_i:{staff:staff.length,filled:fl,cells:staff.length*14}})});
-if(!divs.length)throw new Error('Tidak ada sheet divisi yang cocok. Pakai file hasil Download Excel (Semua Sheet) dari website ini.');
-if(!start){start=S.start;warn.push('Tanggal mulai tidak terbaca dari judul kolom, memakai periode saat ini.')}
-const a=new Date(start+'T00:00'),e=new Date(a.getFullYear(),a.getMonth(),a.getDate()+13),fm=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
-IM={st:'prev',name:f.name,payload:{start,divisions:divs},info:{period:'Periode: '+fm(a)+' – '+fm(e)+' (14 hari)',source:'judul kolom',sheet:s0||wb.SheetNames[0],warnings:warn.slice(0,12),divisions:divs.map(d=>d._i)},tab:divs[0].key}}
-catch(e){IM={st:'err',msg:e.message}}
+try{IM={st:'prev',name:f.name,...impParse(XLSX.read(await f.arrayBuffer(),{type:'array'}))}}catch(e){IM={st:'err',msg:e.message}}
 impDraw()}
 function impTab(k){IM.tab=k;impDraw()}
 function impReset(go){IM={st:'idle'};impDraw();if(go){const e=$('#imf');if(e)e.click()}}
