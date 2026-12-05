@@ -280,6 +280,7 @@ body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav na
 .pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
 .pc-top{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:10px}
 .pc-b{width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--alt);color:var(--ink);display:grid;place-items:center}
+.pc-b:disabled{opacity:.35}
 .pc-mid{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center}
 .pc-mid b{font-size:calc(18px*var(--u));font-weight:700;letter-spacing:-.3px;line-height:1.2}
 .pc-mid small,.pc-h small,.pc-hint{color:var(--mute);font-size:calc(11.5px*var(--u))}
@@ -335,7 +336,9 @@ FLOOR:{t:'Floor',st:rows('Apen,Rosi,Silvi,Nindya,Dinar,Carmel')},
 CASHIER:{t:'Cashier',st:rows('Leli,Ririn,Ike')},
 KITCHEN:{t:'Kitchen',st:rows('Kitchen 1,Kitchen 2,Kitchen 3,Kitchen 4,Kitchen 5,Kitchen 6,Kitchen 7')}};
 /* State layar */
-const S={pr:'adm',view:'home',tab:'admin',div:'FLOOR',wk:0,sel:0,start:'2026-12-05'};
+/* Periode paling awal yang dipakai: jadwal sebelum tanggal ini diabaikan */
+const MINSTART='2026-12-05',MINTXT=(+MINSTART.slice(8))+' '+MON[+MINSTART.slice(5,7)-1]+' '+MINSTART.slice(0,4);
+const S={pr:'adm',view:'home',tab:'admin',div:'FLOOR',wk:0,sel:0,start:MINSTART};
 Object.values(D).forEach(d=>d.h={P:'',S:'',R:'',L:'Tidak bertugas'});
 /* Helper DOM dan escape HTML */
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -660,15 +663,15 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const addD=(t,n)=>{const d=new Date(t+'T00:00');d.setDate(d.getDate()+n);return iso(d)};
 const docK=id=>Object.keys(UK).find(x=>UK[x]==id),dm=d=>({h:d.h,st:d.st.map(p=>({n:p.n,s:p.s.join('')}))});
 const blank=()=>{const o={};Object.keys(UK).forEach(k=>o[k]={t:TT[k],h:JSON.parse(HH[k]),st:[]});return o};
-function curStart(){const t=iso(workDay()),ks=Object.keys(ALL).sort();let r=ks.find(x=>x<=t&&t<=addD(x,13));if(!r){const p=ks.filter(x=>x<=t);r=p.length?p[p.length-1]:ks[0]}return r}
+function curStart(){const t=iso(workDay()),ks=Object.keys(ALL).filter(x=>x>=MINSTART).sort();let r=ks.filter(x=>x<=t&&t<=addD(x,13)).pop();if(!r){const p=ks.filter(x=>x<=t);r=p.length?p[p.length-1]:ks[0]}return r||MINSTART}
 function usePeriod(t){if(!ALL[t])return;S.start=t;Object.keys(D).forEach(k=>D[k]=ALL[t][k])}
 function ensure(t){if(ALL[t])return;const ks=Object.keys(ALL).sort(),p=ks.filter(x=>x<t).pop()||ks[0],o=blank();Object.keys(o).forEach(k=>{const b=ALL[p][k];o[k].h=JSON.parse(JSON.stringify(b.h));o[k].st=b.st.map(x=>({n:x.n,s:Array(14).fill('-')}))});ALL[t]=o}
 function PER(){if(S.view!='home'&&!S.ps)S.ps=curStart();if(S.view!='home')ensure(S.ps);usePeriod(S.view=='home'?curStart():S.ps)}
-function perGo(n){const t=n?addD(S.ps,n):curStart();ensure(t);S.ps=t;draw()}
+function perGo(n){const t=n?addD(S.ps,n):curStart();if(t<MINSTART)return;ensure(t);S.ps=t;draw()}
 function perCard(){const a=days(),s=a[0].d,e=a[13].d,c=curStart(),k=S.ps==c?'cur':S.ps>c?'next':'past',
 l={cur:'Periode berjalan',next:'Periode mendatang',past:'Periode lalu'}[k],y=s.getFullYear()==e.getFullYear()?'':' '+s.getFullYear();
-return`<section class="pc"><div class="pc-top"><button class="pc-b" onclick="perGo(-14)" aria-label="Periode sebelumnya">${IC('<path d="M15 6l-6 6 6 6"/>',20)}</button><div class="pc-mid"><span class="pc-st ${k}">${l}</span><b>${f(s)}${y} – ${f(e)} ${e.getFullYear()}</b><small>${DAYL[s.getDay()]} – ${DAYL[e.getDay()]} · 14 hari</small></div><button class="pc-b" onclick="perGo(14)" aria-label="Periode berikutnya">${IC('<path d="M9 6l6 6-6 6"/>',20)}</button></div>${k=='cur'?'':`<button class="pc-now" onclick="perGo(0)">${IC('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',15)}Kembali ke periode berjalan</button>`}${k=='next'?'<p class="pc-hint">Bisa disusun sebelum periode dimulai.</p>':''}</section>`}
-function applyDoc(d){const v=d.data(),k=docK(v.div);if(!k||!v.start)return;ALL[v.start]=ALL[v.start]||blank();const o=ALL[v.start][k];o.t=v.title||o.t;o.h=Object.assign(o.h,v.hours||{});o.st=(v.staff||[]).map(x=>({n:x.name,s:[...x.shifts]}));BASE[v.start+'|'+k]=JSON.stringify(dm(o))}
+return`<section class="pc"><div class="pc-top"><button class="pc-b" onclick="perGo(-14)" aria-label="Periode sebelumnya"${addD(S.ps,-14)<MINSTART?' disabled':''}>${IC('<path d="M15 6l-6 6 6 6"/>',20)}</button><div class="pc-mid"><span class="pc-st ${k}">${l}</span><b>${f(s)}${y} – ${f(e)} ${e.getFullYear()}</b><small>${DAYL[s.getDay()]} – ${DAYL[e.getDay()]} · 14 hari</small></div><button class="pc-b" onclick="perGo(14)" aria-label="Periode berikutnya">${IC('<path d="M9 6l6 6-6 6"/>',20)}</button></div>${k=='cur'?'':`<button class="pc-now" onclick="perGo(0)">${IC('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',15)}Kembali ke periode berjalan</button>`}${k=='next'?'<p class="pc-hint">Bisa disusun sebelum periode dimulai.</p>':''}</section>`}
+function applyDoc(d){const v=d.data(),k=docK(v.div);if(!k||!v.start||v.start<MINSTART)return;ALL[v.start]=ALL[v.start]||blank();const o=ALL[v.start][k];o.t=v.title||o.t;o.h=Object.assign(o.h,v.hours||{});o.st=(v.staff||[]).map(x=>({n:x.name,s:[...x.shifts]}));BASE[v.start+'|'+k]=JSON.stringify(dm(o))}
 function sv(){const b=$('#sv');if(b)b.remove()}
 function persist(){if(!U)return;DIRTY=1;TOUCH[S.start]=1;sv()}
 async function saveCloud(){if(!U)return;try{const ch=[];
@@ -681,7 +684,7 @@ else{localStorage.jk=JSON.stringify(ALL);const l=JSON.parse(localStorage.jl||'[]
 ch.forEach(([t,k])=>BASE[t+'|'+k]=JSON.stringify(dm(ALL[t][k])));TOUCH={};DIRTY=0;sv();toast('Tersimpan')}catch(e){toast('Gagal menyimpan: '+(e.message||e),3500)}}
 async function loadState(){try{
 if(FBon){firebase.initializeApp(FB);db=firebase.firestore();au=firebase.auth();
-const q=db.collection('jadwal').where('start','>=',addD(iso(new Date()),-28));
+const q=db.collection('jadwal').where('start','>=',MINSTART);
 await new Promise(ok=>{let f=0;q.onSnapshot(x=>{if(!DIRTY)x.forEach(applyDoc);if(!f){f=1;ok()}else refresh()},()=>ok())});
 if(Object.keys(BASE).length)Object.keys(ALL).forEach(t=>{if(!Object.keys(UK).some(k=>BASE[t+'|'+k]))delete ALL[t]});
 au.onAuthStateChanged(u=>{const was=U;U=u?{u:u.email.split('@')[0]}:null;if(U&&!was)go('config',{tab:'admin'});else if(!U&&was){S.ps=null;go('home')}else draw()})}
@@ -755,10 +758,10 @@ const hdA=()=>{const n=Object.keys(D).length,t=Object.values(D).reduce((a,d)=>a+
 const DAYL=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 /* Tab Settings: tanggal periode */
 function cfgBody(){const[y,m,d]=S.start.split('-').map(Number),op=(v,t,s)=>`<option value="${v}"${v==s?' selected':''}>${t}</option>`;
-return`${perCard()}<section class="pc"><div class="pc-h"><b>Tanggal mulai</b><small>Periode berjalan 14 hari dari tanggal ini</small></div><div class="cfg"><label>Tanggal<select id="cd" onchange="cfgSet()">${[...Array(31)].map((_,i)=>op(i+1,i+1,d)).join('')}</select></label><label>Bulan<select id="cm" onchange="cfgSet()">${MONL.map((n,i)=>op(i+1,n,m)).join('')}</select></label><label>Tahun<select id="cy" onchange="cfgSet()">${Array.from({length:Math.max(2040,y)-Math.min(2025,y)+1},(_,i)=>Math.min(2025,y)+i).map(v=>op(v,v,y)).join('')}</select></label></div><div class="pc-v"><b id="ch">${DAYL[new Date(y,m-1,d).getDay()]}, ${d} ${MONL[m-1]} ${y}</b><span class="ok" id="ck">${ico('ok',16)}Sesuai kalender</span></div></section>${isA()?impBox():''}`}
-function cfgSet(){const d=+$('#cd').value,m=+$('#cm').value,y=+$('#cy').value,t=new Date(y,m-1,d),v=t.getFullYear()==y&&t.getMonth()==m-1&&t.getDate()==d;
-$('#ch').textContent=v?DAYL[t.getDay()]+', '+d+' '+MONL[m-1]+' '+y:'–';$('#ck').className='ok'+(v?'':' no');$('#ck').innerHTML=v?ico('ok',16)+'Sesuai kalender':'Tanggal tidak valid';
-if(v){const n=iso(t);ensure(n);S.ps=n;draw()}}
+return`${perCard()}<section class="pc"><div class="pc-h"><b>Tanggal mulai</b><small>Periode berjalan 14 hari dari tanggal ini</small></div><div class="cfg"><label>Tanggal<select id="cd" onchange="cfgSet()">${[...Array(31)].map((_,i)=>op(i+1,i+1,d)).join('')}</select></label><label>Bulan<select id="cm" onchange="cfgSet()">${MONL.map((n,i)=>op(i+1,n,m)).join('')}</select></label><label>Tahun<select id="cy" onchange="cfgSet()">${Array.from({length:Math.max(2040,y)-Math.min(+MINSTART.slice(0,4),y)+1},(_,i)=>Math.min(+MINSTART.slice(0,4),y)+i).map(v=>op(v,v,y)).join('')}</select></label></div><div class="pc-v"><b id="ch">${DAYL[new Date(y,m-1,d).getDay()]}, ${d} ${MONL[m-1]} ${y}</b><span class="ok" id="ck">${ico('ok',16)}Sesuai kalender</span></div></section>${isA()?impBox():''}`}
+function cfgSet(){const d=+$('#cd').value,m=+$('#cm').value,y=+$('#cy').value,t=new Date(y,m-1,d),v=t.getFullYear()==y&&t.getMonth()==m-1&&t.getDate()==d,lo=v&&iso(t)<MINSTART;
+$('#ch').textContent=v?DAYL[t.getDay()]+', '+d+' '+MONL[m-1]+' '+y:'–';$('#ck').className='ok'+(v&&!lo?'':' no');$('#ck').innerHTML=lo?'Paling awal '+MINTXT:v?ico('ok',16)+'Sesuai kalender':'Tanggal tidak valid';
+if(v&&!lo){const n=iso(t);ensure(n);S.ps=n;draw()}}
 /* Isi tiap tab */
 const V={
 /* Tab Ringkasan */
@@ -872,6 +875,7 @@ if(!start){const m=tx(rows[0]&&rows[0][1]).match(/^(\S+)\s+(\d{1,2})\/(\d{1,2})/
 rows.slice(1).forEach(r=>{const nm=tx(r[0]);if(nm)staff.push({name:nm.slice(0,40),shifts:shifts(r,1,sn,nm)})});add(k,staff,null,sn)}});
 if(!divs.length)throw new Error('Tidak ada jadwal divisi yang bisa dibaca. Pakai file hasil Download Excel: sheet Administrator, atau satu sheet per divisi (Bar, Floor, Cashier, Kitchen).');
 if(!start){start=S.start;src='periode saat ini';warn.push('Tanggal mulai tidak terbaca dari file, memakai periode saat ini.')}
+if(start<MINSTART)throw new Error('Periode di file ini dimulai sebelum '+MINTXT+'. Jadwal sebelum tanggal itu tidak dipakai.');
 const a=new Date(start+'T00:00'),e=new Date(a.getFullYear(),a.getMonth(),a.getDate()+13),fm=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
 return{payload:{start,divisions:divs},info:{period:'Periode: '+fm(a)+' – '+fm(e)+' (14 hari)',source:src,sheet:sh0||wb.SheetNames[0],warnings:warn.slice(0,12),divisions:divs.map(d=>d._i)},tab:divs[0].key}}
 async function impPick(inp){const f=inp.files&&inp.files[0];if(!f)return;
@@ -896,26 +900,4 @@ function prSweep(el){
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return null;
 const r=el.getBoundingClientRect();if(!r.width||!r.height)return null;
 const cs=getComputedStyle(el),w=document.createElement('span'),k=(cs.color.match(/[\d.]+/g)||[0,0,0]),col=prLum(cs.backgroundColor)<.55?'rgba(255,255,255,.55)':'rgba('+k[0]+','+k[1]+','+k[2]+',.2)';
-w.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${cs.borderRadius};--c:${col}`;
-w.appendChild(document.createElement('i'));RP.appendChild(w);
-const s=parseFloat(cs.getPropertyValue('--ps'));if(s&&s<1){w.offsetWidth;w.style.transform='scale('+s+')'}
-w._e=el;w._w=r.width;w._h=r.height;prFollow(w);return w}
-function prFollow(w){(function f(){if(!w.isConnected||!w._e.isConnected)return;const r=w._e.getBoundingClientRect();w.style.left=(r.left+r.width/2-w._w/2)+'px';w.style.top=(r.top+r.height/2-w._h/2)+'px';requestAnimationFrame(f)})()}
-function prCancel(){const p=_pr;if(!p)return;_pr=null;clearTimeout(p.tm);p.el.classList.remove('pr');if(p.rw)p.rw.remove()}
-function prDown(e){
-if(e.pointerType=='mouse'&&e.button)return;
-const el=e.target.closest&&e.target.closest(PRS);if(!el||el.disabled)return;
-prUp(true);el.classList.add('pr');
-_pr={el,x:e.clientX,y:e.clientY,t:Date.now(),rw:prSweep(el),tm:setTimeout(()=>prUp(),1500)}}
-function prUp(now){
-const p=_pr;if(!p)return;_pr=null;clearTimeout(p.tm);
-const end=()=>{p.el.classList.remove('pr');if(p.rw){p.rw.style.transform='';p.rw.classList.add('out');setTimeout(()=>p.rw.remove(),400)}},w=now?0:PRMIN-(Date.now()-p.t);
-w>0?setTimeout(end,w):end()}
-document.addEventListener('pointerdown',prDown,{passive:true});
-document.addEventListener('pointerup',()=>prUp(),{passive:true});
-document.addEventListener('pointercancel',prCancel,{passive:true});
-document.addEventListener('pointermove',e=>{if(_pr&&Math.hypot(e.clientX-_pr.x,e.clientY-_pr.y)>10)prCancel()},{passive:true});addEventListener('scroll',prCancel,{capture:true,passive:true});
-addEventListener('blur',prCancel);document.addEventListener('contextmenu',prCancel);
-</script>
-</body>
-</html>
+w.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;
