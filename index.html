@@ -280,7 +280,7 @@ body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav na
 <body>
 <div id="app"><header><div class="logo" id="lg"></div><b>California Pool &amp; Cafe</b><span class="badge" id="bd">Read Only</span><button type="button" class="mn" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="mnu"></button>
 <div id="mnu" role="menu" aria-hidden="true">
-<button type="button" class="mi" id="mlg" role="menuitem"></button><div class="ms"></div>
+<button type="button" class="mi" id="mlg" role="menuitem"></button><button type="button" class="mi" id="mlo" role="menuitem" style="display:none"></button><div class="ms"></div>
 <div class="mi" id="mth" role="menuitem" tabindex="0"><i class="mic" id="mti"></i><span class="mt"><strong>Appearance</strong><small id="mtm"></small></span><button type="button" class="tg" id="tg" aria-label="Ganti tema"><span class="pl"><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5.5" stroke-width="1.8"/><circle cx="12" cy="12" r="9.5" stroke-width="3" pathLength="24" stroke-dasharray=".3 .7"/></svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 4.5A8 8 0 1 0 19.5 16A7.2 7.2 0 0 1 11 4.5Z"/><path d="M17 2.5Q17 6 20.5 6Q17 6 17 9.5Q17 6 13.5 6Q17 6 17 2.5ZM21 9Q21 11.5 23.5 11.5Q21 11.5 21 14Q21 11.5 18.5 11.5Q21 11.5 21 9Z"/></svg><span class="kn"></span></span></button></div>
 </div></header><div id="mbk"></div><main id="main"></main></div>
 <nav><div id="nav"></div></nav>
@@ -628,28 +628,49 @@ function save(b,n){const a=document.createElement('a');a.href=URL.createObjectUR
 /* Kirim dan muat data ke server */
 const payload=()=>({start:S.start,divisions:Object.keys(D).map(k=>({key:k,title:D[k].t,hours:D[k].h,staff:D[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}))});
 /* ===== Akun + Firebase (isi FB dari Firebase Console; kosong = mode DEMO di browser) ===== */
-const FB={apiKey:"AIzaSyCoh9L9XM2eaNBcDnMu9L8_GJvI3cG25q0",authDomain:"california-schedule.firebaseapp.com",projectId:"california-schedule",appId:"1:650591346430:web:42f5fc0dda7a383b524faf"},PADPW="-jadwal",UK={BAR:'barista',FLOOR:'floor',CASHIER:'cashier',KITCHEN:'kitchen'};
+const FB={apiKey:"AIzaSyCoh9L9XM2eaNBcDnMu9L8_GJvI3cG25q0",authDomain:"california-schedule.firebaseapp.com",projectId:"california-schedule",appId:"1:650591346430:web:42f5fc0dda7a383b524faf"},UK={BAR:'barista',FLOOR:'floor',CASHIER:'cashier',KITCHEN:'kitchen'};
 const DEMO={admin:'Admin',barista:'Barista',floor:'Floor',cashier:'Cashier',kitchen:'Kitchen'};
 const FBon=!!FB.apiKey;let db,au,U=null,DIRTY=0;
 try{document.documentElement.dataset.theme=localStorage.jt||'light'}catch(e){document.documentElement.dataset.theme='light'}
 const isA=()=>!!U&&U.u=='admin',own=()=>Object.keys(UK).find(k=>UK[k]==(U&&U.u)),vis=()=>isA()?Object.keys(D):(own()?[own()]:[]);
 const refresh=()=>{if(!$('#sheet').classList.contains('open'))draw()};
-function applyDoc(id,v){const k=Object.keys(UK).find(x=>UK[x]==id),d=k&&D[k];if(!d||!v||!Array.isArray(v.staff))return;d.st=v.staff.map(x=>({n:x.name,s:[...x.shifts]}));d.h=Object.assign(d.h,v.hours||{})}
+const ALL={},BASE={},TT={},HH={};let TOUCH={};
+Object.keys(D).forEach(k=>{TT[k]=D[k].t;HH[k]=JSON.stringify(D[k].h||{})});ALL[S.start]=Object.assign({},D);S.ps=null;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(t,n)=>{const d=new Date(t+'T00:00');d.setDate(d.getDate()+n);return iso(d)};
+const docK=id=>Object.keys(UK).find(x=>UK[x]==id),dm=d=>({h:d.h,st:d.st.map(p=>({n:p.n,s:p.s.join('')}))});
+const blank=()=>{const o={};Object.keys(UK).forEach(k=>o[k]={t:TT[k],h:JSON.parse(HH[k]),st:[]});return o};
+function curStart(){const t=iso(workDay()),ks=Object.keys(ALL).sort();let r=ks.find(x=>x<=t&&t<=addD(x,13));if(!r){const p=ks.filter(x=>x<=t);r=p.length?p[p.length-1]:ks[0]}return r}
+function usePeriod(t){if(!ALL[t])return;S.start=t;Object.keys(D).forEach(k=>D[k]=ALL[t][k])}
+function ensure(t){if(ALL[t])return;const ks=Object.keys(ALL).sort(),p=ks.filter(x=>x<t).pop()||ks[0],o=blank();Object.keys(o).forEach(k=>{const b=ALL[p][k];o[k].h=JSON.parse(JSON.stringify(b.h));o[k].st=b.st.map(x=>({n:x.n,s:Array(14).fill('-')}))});ALL[t]=o}
+function PER(){if(S.view!='home'&&!S.ps)S.ps=curStart();if(S.view!='home')ensure(S.ps);usePeriod(S.view=='home'?curStart():S.ps)}
+function perGo(n){const t=n?addD(S.ps,n):curStart();ensure(t);S.ps=t;draw()}
+function perNav(){const c=curStart(),l=S.ps==c?'Periode berjalan':S.ps>c?'Periode mendatang · bisa disusun sebelum dimulai':'Periode lalu';
+return`<div class="imp-n" style="margin:0 0 6px;font-size:calc(12px*var(--u))">${l}</div><div class="imp-b" style="margin-bottom:10px"><button class="btn gy" onclick="perGo(-14)">‹ Sebelumnya</button><button class="btn gy" onclick="perGo(0)">Sekarang</button><button class="btn gy" onclick="perGo(14)">Berikutnya ›</button></div>`}
+function applyDoc(d){const v=d.data(),k=docK(v.div);if(!k||!v.start)return;ALL[v.start]=ALL[v.start]||blank();const o=ALL[v.start][k];o.t=v.title||o.t;o.h=Object.assign(o.h,v.hours||{});o.st=(v.staff||[]).map(x=>({n:x.name,s:[...x.shifts]}));BASE[v.start+'|'+k]=JSON.stringify(dm(o))}
 function sv(){let b=$('#sv');if(!b){b=document.createElement('div');b.id='sv';b.innerHTML='<button class="btn gn" onclick="saveCloud()">SIMPAN PERUBAHAN</button>';document.body.appendChild(b)}b.style.display=DIRTY?'block':'none'}
-function persist(){if(!U)return;DIRTY=1;sv()}
-async function saveCloud(){if(!U)return;try{const ks=vis();
-if(FBon){const bt=db.batch();ks.forEach(k=>bt.set(db.collection('jadwal').doc(UK[k]),{title:D[k].t,hours:D[k].h,staff:D[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}));if(isA())bt.set(db.doc('meta/periode'),{start:S.start});await bt.commit()}
-else localStorage.jk=JSON.stringify(payload());
-DIRTY=0;sv();toast('Tersimpan')}catch(e){toast('Gagal menyimpan: '+(e.message||e),3500)}}
+function persist(){if(!U)return;DIRTY=1;TOUCH[S.start]=1;sv()}
+async function saveCloud(){if(!U)return;try{const ch=[];
+Object.keys(TOUCH).forEach(t=>vis().forEach(k=>{const d=ALL[t]&&ALL[t][k];if(d&&JSON.stringify(dm(d))!=BASE[t+'|'+k])ch.push([t,k])}));
+if(!ch.length){DIRTY=0;TOUCH={};sv();return toast('Tidak ada perubahan')}
+const ps=[...new Set(ch.map(c=>c[0]))].sort(),dv=[...new Set(ch.map(c=>ALL[c[0]][c[1]].t))];
+if(FBon){const bt=db.batch();ch.forEach(([t,k])=>{const o=ALL[t][k];bt.set(db.collection('jadwal').doc(t+'_'+UK[k]),{start:t,div:UK[k],title:o.t,hours:o.h,staff:o.st.map(p=>({name:p.n,shifts:p.s.join('')}))})});
+bt.set(db.collection('log').doc(),{by:U.u,ps,divs:dv,waktu:firebase.firestore.FieldValue.serverTimestamp()});await bt.commit()}
+else{localStorage.jk=JSON.stringify(ALL);const l=JSON.parse(localStorage.jl||'[]');l.unshift({by:U.u,ps,divs:dv,waktu:Date.now()});localStorage.jl=JSON.stringify(l.slice(0,30))}
+ch.forEach(([t,k])=>BASE[t+'|'+k]=JSON.stringify(dm(ALL[t][k])));TOUCH={};DIRTY=0;sv();toast('Tersimpan')}catch(e){toast('Gagal menyimpan: '+(e.message||e),3500)}}
 async function loadState(){try{
 if(FBon){firebase.initializeApp(FB);db=firebase.firestore();au=firebase.auth();
-const[q,m]=await Promise.all([db.collection('jadwal').get(),db.doc('meta/periode').get()]);
-q.forEach(d=>applyDoc(d.id,d.data()));if(m.exists)S.start=m.data().start;
-db.collection('jadwal').onSnapshot(x=>{if(DIRTY)return;x.forEach(d=>applyDoc(d.id,d.data()));refresh()});
-db.doc('meta/periode').onSnapshot(d=>{if(!DIRTY&&d.exists){S.start=d.data().start;refresh()}});
-au.onAuthStateChanged(u=>{const was=U;U=u?{u:u.email.split('@')[0]}:null;if(U&&!was)go('config',{tab:'admin'});else if(!U&&was)go('home');else draw()})}
-else{const p=JSON.parse(localStorage.jk||'null');if(p){S.start=p.start;p.divisions.forEach(v=>applyDoc(UK[v.key],v))}}
+const q=db.collection('jadwal').where('start','>=',addD(iso(new Date()),-28));
+await new Promise(ok=>{let f=0;q.onSnapshot(x=>{if(!DIRTY)x.forEach(applyDoc);if(!f){f=1;ok()}else refresh()},()=>ok())});
+if(Object.keys(BASE).length)Object.keys(ALL).forEach(t=>{if(!Object.keys(UK).some(k=>BASE[t+'|'+k]))delete ALL[t]});
+au.onAuthStateChanged(u=>{const was=U;U=u?{u:u.email.split('@')[0]}:null;if(U&&!was)go('config',{tab:'admin'});else if(!U&&was){S.ps=null;go('home')}else draw()})}
+else{const p=JSON.parse(localStorage.jk||'null');if(p){const ks=Object.keys(p).filter(t=>/^\d{4}-\d\d-\d\d$/.test(t)&&Object.keys(UK).every(k=>p[t][k]&&Array.isArray(p[t][k].st)));if(ks.length){Object.keys(ALL).forEach(t=>delete ALL[t]);ks.forEach(t=>ALL[t]=p[t])}}}
 }catch(e){}}
+async function logOpen(){open('<h3 class="pt">Activity Log</h3><p class="sub">Loading…</p>');let L=[];
+try{if(FBon){const q=await db.collection('log').orderBy('waktu','desc').limit(30).get();L=q.docs.map(d=>{const v=d.data();return{...v,w:v.waktu&&v.waktu.toDate?v.waktu.toDate():new Date()}})}else L=JSON.parse(localStorage.jl||'[]').map(v=>({...v,w:new Date(v.waktu)}))}
+catch(e){return open('<h3 class="pt">Activity Log</h3><p class="sub">Could not load the log: '+esc(e.message||String(e))+'</p>')}
+const rg=t=>{const a=new Date(t+'T00:00'),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+13);return a.getDate()+' '+MON[a.getMonth()]+' – '+b.getDate()+' '+MON[b.getMonth()]};
+open('<h3 class="pt">Activity Log</h3>'+(L.length?'<div style="max-height:56vh;overflow:auto">'+L.map(v=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(v.by[0].toUpperCase()+v.by.slice(1))}</b><small style="color:var(--mute)">${v.w.toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><small style="color:var(--mute)">${esc((v.divs||[]).join(', '))} · ${(v.ps||[]).map(rg).join(', ')}</small></div>`).join('')+'</div>':'<p class="sub">No changes recorded yet.</p>'))}
 const IC=(p,z=16)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICU=IC('<path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',16),ICO=IC('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',16);
 const IH=IC('<path d="M4 7h16M9 12h11M4 17h16"/>',24),IX=IC('<path d="M6 6l12 12M18 6L6 18"/>',24),CHV=IC('<path d="M9 6l6 6-6 6"/>',16);
@@ -657,19 +678,19 @@ const ISUN=IC('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1
 function menuOpen(o){$('#mnu').classList.toggle('open',o);$('#mbk').style.display=o?'block':'none';const b=$('#mb');b.setAttribute('aria-expanded',o);$('#mnu').setAttribute('aria-hidden',!o);b.innerHTML=o?IX:IH}
 function menuSync(){const lt=document.documentElement.dataset.theme=='light';
 const g=$('#mlg');g.className='mi'+(U?' dg':'');g.innerHTML=`<i class="mic">${U?ICO:ICU}</i><span class="mt"><strong>${U?'Logout':'Login'}</strong><small>${U?'End your session':'Sign in to manage schedules'}</small></span>${CHV}`;
-$('#mti').innerHTML=lt?ISUN:IMOON;$('#mtm').textContent=lt?'Light Mode':'Dark Mode'}
+const lo=$('#mlo');lo.style.display=U?'':'none';lo.innerHTML=`<i class="mic">${IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}</i><span class="mt"><strong>Activity Log</strong><small>Recent schedule changes</small></span>${CHV}`;$('#mti').innerHTML=lt?ISUN:IMOON;$('#mtm').textContent=lt?'Light Mode':'Dark Mode'}
 function loginOpen(){if(U)return open(`<h3 class="pt">Keluar?</h3><p class="sub">${DIRTY?'Ada perubahan yang belum disimpan.':'Kamu akan kembali ke Ringkasan.'}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="doLogout()">Keluar</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`);
 open(`<h3 class="pt">Login</h3><input type="text" id="lu" placeholder="Username" autocapitalize="off" autocomplete="username"><input type="password" id="lp" placeholder="Password" autocomplete="current-password" style="margin-top:8px" onkeydown="if(event.key=='Enter')doLogin()"><p class="sub" id="le" style="color:#ff8080;margin:8px 0"></p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="doLogin()">Masuk</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`);setTimeout(()=>{const e=$('#lu');e&&e.focus()},60)}
 async function doLogin(){const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;try{
-if(FBon)await au.signInWithEmailAndPassword(u+'@jadwal.local',p+PADPW);
+if(FBon)await au.signInWithEmailAndPassword(u+'@jadwal.local',p);
 else{if(DEMO[u]!==p)throw 0;U={u};closeSheet();go('config',{tab:'admin'});return}
 closeSheet()}catch(e){$('#le').textContent='Username atau password salah'}}
 function doLogout(){closeSheet();DIRTY=0;sv();if(FBon)au.signOut();else{U=null;go('home')}}
-function gate(){if(!U&&S.view!='home')S.view='home';if(U&&!isA()){if(S.tab=='config'||S.tab=='print')S.tab='admin';if(S.view=='div'&&!vis().includes(S.div))S.view='config'}
+function gate(){if(!U&&S.view!='home')S.view='home';PER();if(U&&!isA()){if(S.tab=='print')S.tab='admin';if(S.view=='div'&&!vis().includes(S.div))S.view='config'}
 const b=$('#bd');if(b)b.textContent=U?(isA()?'ADMIN':D[own()].t.toUpperCase()):'Read Only';document.body.classList.toggle('nonav',!U);menuSync();sv()}
 $('#mb').onclick=()=>menuOpen(!$('#mnu').classList.contains('open'));$('#mbk').onclick=()=>menuOpen(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')menuOpen(false)});
-$('#mlg').onclick=()=>{menuOpen(false);loginOpen()};
+$('#mlg').onclick=()=>{menuOpen(false);loginOpen()};$('#mlo').onclick=()=>{menuOpen(false);logOpen()};
 $('#mth').onclick=e=>{if(!e.target.closest('#tg'))$('#tg').click()};
 $('#mth').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();$('#tg').click()}};
 $('#mb').innerHTML=IH;menuSync();
@@ -701,7 +722,7 @@ const PR=[['adm','Administrator'],['gl','Jadwal Global'],['all','Semua Sheet']];
 const prAll=()=>`<div class="pv pi" style="padding:14px 14px 4px"><div class="kh">Semua Sheet</div><p class="sub" style="margin:8px 0 10px;line-height:1.5">Satu file Excel (<b>jadwal_kerja.xlsx</b>) berisi 3 Sheet: <b>Config</b>, <b>Administrator</b>, dan <b>Jadwal Global</b>. Rumus dan Dropdown Shift tetap ada, jadi bisa diedit di komputer.</p></div>`;
 function prBody(){const all=S.pr=='all';return`<div class="seg" style="margin-top:14px">${PR.map(([k,l])=>`<button class="${S.pr==k?'on':''}" onclick="go('config',{pr:'${k}'})">${l}</button>`).join('')}</div>${all?prAll():xv(S.pr,'pv')}<div class="ab"><button class="btn" onclick="xls()">${ico('dl',20)}Download Excel</button>${all?'':`<button class="btn" onclick="png()">${ico('img',20)}Save PNG</button>`}</div>${all?'':`<div class="ab"><button class="btn" onclick="pdf()">${ico('pdf',20)}PDF - A4</button></div>`}`}
 /* Tab Settings, Administrator, Print Jadwal */
-const tabs=()=>`<div class="tb" style="grid-template-columns:repeat(${isA()?4:2},minmax(0,1fr))">${[['config','gear','Settings'],['admin','usr','Admin'],['global','cal','Jadwal'],['print','prn','Print']].filter(t=>isA()||t[0]=='admin'||t[0]=='global').map(([k,i,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('config',{tab:'${k}'})">${ico(i,19)}<span>${l}</span></button>`).join('')}</div>`;
+const tabs=()=>`<div class="tb" style="grid-template-columns:repeat(${isA()?4:3},minmax(0,1fr))">${[['config','gear','Settings'],['admin','usr','Admin'],['global','cal','Jadwal'],['print','prn','Print']].filter(t=>isA()||t[0]!='print').map(([k,i,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('config',{tab:'${k}'})">${ico(i,19)}<span>${l}</span></button>`).join('')}</div>`;
 /* Judul seksi */
 const sh=(i,t,d)=>`<div class="sh"><i>${ico(i,26)}</i><div><b>${t}</b><span>${d}</span></div></div>`;
 
@@ -712,10 +733,10 @@ const hdA=()=>{const n=Object.keys(D).length,t=Object.values(D).reduce((a,d)=>a+
 /* Nama hari lengkap */
 const DAYL=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 /* Tab Settings: tanggal periode */
-function cfgBody(){const[y,m,d]=S.start.split('-').map(Number);return`<div class="cfg"><label>Tanggal<select id="cd" onchange="cfgSet()">${[...Array(31)].map((_,i)=>`<option value="${i+1}"${i+1==d?' selected':''}>${i+1}</option>`).join('')}</select></label><label>Bulan<select id="cm" onchange="cfgSet()">${MONL.map((n,i)=>`<option value="${i+1}"${i+1==m?' selected':''}>${n}</option>`).join('')}</select></label><label>Tahun<select id="cy" onchange="cfgSet()">${Array.from({length:Math.max(2040,y)-Math.min(2025,y)+1},(_,i)=>Math.min(2025,y)+i).map(v=>`<option value="${v}"${v==y?' selected':''}>${v}</option>`).join('')}</select></label></div><div class="cfg2"><div class="tl"><small>Hari</small><b id="ch">${DAYL[new Date(y,m-1,d).getDay()]}</b></div><div class="tl"><small>Check</small><span class="ok" id="ck">${ico('ok',16)}Sesuai kalender</span></div></div>${impBox()}`}
+function cfgBody(){const[y,m,d]=S.start.split('-').map(Number);return`${perNav()}<div class="cfg"><label>Tanggal<select id="cd" onchange="cfgSet()">${[...Array(31)].map((_,i)=>`<option value="${i+1}"${i+1==d?' selected':''}>${i+1}</option>`).join('')}</select></label><label>Bulan<select id="cm" onchange="cfgSet()">${MONL.map((n,i)=>`<option value="${i+1}"${i+1==m?' selected':''}>${n}</option>`).join('')}</select></label><label>Tahun<select id="cy" onchange="cfgSet()">${Array.from({length:Math.max(2040,y)-Math.min(2025,y)+1},(_,i)=>Math.min(2025,y)+i).map(v=>`<option value="${v}"${v==y?' selected':''}>${v}</option>`).join('')}</select></label></div><div class="cfg2"><div class="tl"><small>Hari</small><b id="ch">${DAYL[new Date(y,m-1,d).getDay()]}</b></div><div class="tl"><small>Check</small><span class="ok" id="ck">${ico('ok',16)}Sesuai kalender</span></div></div>${isA()?impBox():''}`}
 function cfgSet(){const d=+$('#cd').value,m=+$('#cm').value,y=+$('#cy').value,t=new Date(y,m-1,d),v=t.getFullYear()==y&&t.getMonth()==m-1&&t.getDate()==d;
 $('#ck').className='ok'+(v?'':' no');$('#ck').innerHTML=v?ico('ok',16)+'Sesuai kalender':'Tanggal tidak valid';
-if(v){setStart(`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`);$('#ch').textContent=DAYL[t.getDay()];$('.pk').outerHTML=periodFull();S.sel=todayIdx();persist()}}
+if(v){const n=iso(t);ensure(n);S.ps=n;draw()}}
 /* Isi tiap tab */
 const V={
 /* Tab Ringkasan */
@@ -808,7 +829,7 @@ try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),warn=[],divs=[],byT
 Object.keys(D).forEach(k=>byT[D[k].t.toLowerCase()]=k);
 wb.SheetNames.forEach(sn=>{const k=byT[sn.trim().toLowerCase()];if(!k)return;
 const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''}),staff=[];let fl=0;
-if(!start){const m=String(rows[0]&&rows[0][1]||'').match(/^(\S+)\s+(\d{1,2})\/(\d{1,2})/);if(m){const y0=new Date().getFullYear();for(const y of[y0,y0-1,y0+1]){const t=new Date(y,m[3]-1,+m[2]);if(t.getMonth()==m[3]-1&&DAY[t.getDay()].toLowerCase()==m[1].toLowerCase()){start=ymd(t);s0=sn;break}}}}
+if(!start){const m=String(rows[0]&&rows[0][1]||'').match(/^(\S+)\s+(\d{1,2})\/(\d{1,2})/);if(m){const y0=new Date().getFullYear();for(const y of[y0,y0-1,y0+1]){const t=new Date(y,m[3]-1,+m[2]);if(t.getMonth()==m[3]-1&&DAY[t.getDay()].toLowerCase()==m[1].toLowerCase()){start=iso(t);s0=sn;break}}}}
 rows.slice(1).forEach(r=>{const nm=String(r[0]||'').trim();if(!nm)return;let sh='';
 for(let c=1;c<=14;c++){let v=String(r[c]==null?'':r[c]).trim().toUpperCase()||'-';if(v.length!=1||!OK.includes(v)){warn.push(sn+' · '+nm+': kolom '+c+' berisi "'+v.slice(0,6)+'", dikosongkan');v='-'}sh+=v}
 staff.push({name:nm.slice(0,40),shifts:sh});fl+=[...sh].filter(x=>x!='-').length});
@@ -824,7 +845,7 @@ function impReset(go){IM={st:'idle'};impDraw();if(go){const e=$('#imf');if(e)e.c
 
 function impSet(p){snapPrev();S.start=p.start;p.divisions.forEach(v=>{const d=D[v.key];if(!d)return;d.st=v.staff.map(x=>({n:x.name,s:[...x.shifts]}));if(v.hours)Object.assign(d.h,v.hours)});S.sel=todayIdx()}
 function impApply(){if(IM.st!='prev')return;const t=impTot(),n=IM.payload.divisions.length;
-const bk=JSON.stringify(payload());impSet(IM.payload);IM={st:'done',bk,sum:n+' divisi · '+t.s+' staff · '+t.f+' shift terisi'};persist();draw()}
+ensure(IM.payload.start);S.ps=IM.payload.start;usePeriod(S.ps);const bk=JSON.stringify(payload());impSet(IM.payload);IM={st:'done',bk,sum:n+' divisi · '+t.s+' staff · '+t.f+' shift terisi'};persist();draw()}
 function impUndo(){if(IM.st!='done'||!IM.bk)return;impSet(JSON.parse(IM.bk));IM={st:'idle'};persist();draw()}
 
 /* Animasi tekan tombol */
