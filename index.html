@@ -628,7 +628,7 @@ function save(b,n){const a=document.createElement('a');a.href=URL.createObjectUR
 /* Kirim dan muat data ke server */
 const payload=()=>({start:S.start,divisions:Object.keys(D).map(k=>({key:k,title:D[k].t,hours:D[k].h,staff:D[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}))});
 /* ===== Akun + Firebase (isi FB dari Firebase Console; kosong = mode DEMO di browser) ===== */
-const FB={apiKey:"",authDomain:"",projectId:"",appId:""},PADPW="-jadwal",UK={BAR:'barista',FLOOR:'floor',CASHIER:'cashier',KITCHEN:'kitchen'};
+const FB={apiKey:"AIzaSyCoh9L9XM2eaNBcDnMu9L8_GJvI3cG25q0",authDomain:"california-schedule.firebaseapp.com",projectId:"california-schedule",appId:"1:650591346430:web:42f5fc0dda7a383b524faf"},PADPW="-jadwal",UK={BAR:'barista',FLOOR:'floor',CASHIER:'cashier',KITCHEN:'kitchen'};
 const DEMO={admin:'Admin',barista:'Barista',floor:'Floor',cashier:'Cashier',kitchen:'Kitchen'};
 const FBon=!!FB.apiKey;let db,au,U=null,DIRTY=0;
 try{document.documentElement.dataset.theme=localStorage.jt||'light'}catch(e){document.documentElement.dataset.theme='light'}
