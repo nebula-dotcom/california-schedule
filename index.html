@@ -41,7 +41,8 @@ button,input,select{font:inherit;color:inherit}svg{flex:none}
 .tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:4px}
 .tb button{width:100%;min-width:0;border:0;background:none;min-height:42px;padding:0;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:5px;position:relative;font-size:calc(clamp(11px,3.3vw,12px)*var(--u));line-height:1;white-space:nowrap}
 .tb svg{display:block;flex:none}.tb span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.tb button.on{color:var(--pri)}.tb button.on::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:var(--pri)}
+.tb .ti{display:flex;align-items:center;justify-content:center;gap:5px;align-self:stretch;position:relative;min-width:0;font-style:normal}
+.tb button.on{color:var(--pri)}.tb button.on .ti::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--pri)}
 
 /* Tab Administrator: daftar divisi */
 .hda{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 14px;padding-bottom:14px;border-bottom:1px solid #cfd8ec}
@@ -222,7 +223,7 @@ button.pr,a.pr{transform:scale(var(--ps));transition-duration:.09s;transition-ti
 [data-theme=light] .dc-s{background:#fafbfe}[data-theme=light] .dv .a.p{background:#eef1f8;color:#4a5673}
 [data-theme=light] .dc-c:not(.no){color:var(--pri);background:var(--soft)}
 .btn,.seg button.on,.rd-s button.on,.rd-s button.on b{color:#000}[data-theme=light] .btn,[data-theme=light] .seg button.on,[data-theme=light] .rd-s button.on,[data-theme=light] .rd-s button.on b{color:#fff}.btn.gn{color:#fff}.btn.dg{color:#b4232f}.btn.gy{color:#374151}
-nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on::after,.tb button.on::after{background:var(--pt)}
+nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on::after,.tb button.on .ti::after{background:var(--pt)}
 .pv:not(.pi),.g .xw{background:#fff}   /* pratinjau tabel tetap putih ala Excel; kartu info (.pi) ikut tema */
 .dc-c:not(.no){color:var(--k);background:var(--c)}
 :root .BAR{--t:#87d1ff1f;--b:#87d1ff40;--c:#87d1ff29;--k:#87d1ff}:root .FLOOR{--t:#7dff951f;--b:#7dff9540;--c:#7dff9529;--k:#7dff95}:root .CASHIER{--t:#dcafc31f;--b:#dcafc340;--c:#dcafc329;--k:#dcafc3}:root .KITCHEN{--t:#ffbc5e1f;--b:#ffbc5e40;--c:#ffbc5e29;--k:#ffbc5e}
@@ -290,7 +291,7 @@ body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav na
 :root:not([data-theme=light]) .pc-st.cur{background:#7dff951f;color:#9dffac}
 .pc-now{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:38px;margin-top:12px;border:0;border-radius:11px;background:var(--soft);color:var(--pri);font-weight:600;font-size:calc(12px*var(--u))}
 .pc-hint{text-align:center;margin:8px 0 0}
-.pc-h{display:flex;flex-direction:column;gap:2px}.pc-h b{font-size:calc(14px*var(--u));font-weight:700}
+.pc-h{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}.pc-h b{font-size:calc(14px*var(--u));font-weight:700}
 .pc .cfg{background:none;border:0;padding:0;margin-top:12px;gap:10px;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr)}
 .pc .cfg label{padding:0;text-align:center;text-indent:.3px}
 .pc .cfg select{padding:0 26px;text-align:center;text-align-last:center;background-position:right 10px center}
@@ -513,7 +514,7 @@ return res||{err:'Belum menemukan pola yang cocok. Coba lagi.'}}
 /* Generate Random Shift: selesai */
 
 /* Riwayat periode lalu (maksimal 4 periode) dan tumpukan Undo per divisi (maksimal 5), ikut tersimpan di state aplikasi */
-let PV=[],UN={};
+let PV=[],UN={},GD={};  /* GD: divisi yang jadwal periode ini hasil Generate (bukan periode lalu) */
 const dayN=s=>Math.round(new Date(s+'T00:00:00Z')/864e5);
 const cur=()=>({start:S.start,divisions:Object.keys(D).map(k=>({key:k,title:D[k].t,hours:D[k].h,staff:D[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}))});
 const sigOf=c=>JSON.stringify(c.divisions.map(v=>v.staff));
@@ -545,25 +546,28 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>alignBtns(
 /* Tombol Generate Random Shift dan Undo Generate */
 const gPer=()=>{const a=days(),s=a[0].d,e=a[13].d;return s.getDate()+' '+MON[s.getMonth()]+' – '+e.getDate()+' '+MON[e.getMonth()]+' '+e.getFullYear()};
 /* Jadwal yang sudah ada dianggap periode sebelumnya bila belum ada salinan periode lalu yang tepat sebelum tanggal mulai */
-function gEnsurePrev(){if(gPrevFor())return;const c=cur();if(!c.divisions.some(v=>v.staff.some(x=>/[PSR]/.test(x.shifts))))return;
+function gEnsurePrev(){if(gPrevFor())return;const c=cur();c.divisions.forEach(v=>{if(GD[S.start+'|'+v.key])v.staff.forEach(x=>{x.shifts='-'.repeat(14)})});if(!c.divisions.some(v=>v.staff.some(x=>/[PSR]/.test(x.shifts))))return;
 const t=new Date(S.start+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-14);c.start=t.toISOString().slice(0,10);
 const sg=sigOf(c);PV=PV.filter(x=>x.start!=c.start&&sigOf(x)!=sg);PV.push(c);if(PV.length>4)PV.shift()}
 function genAsk(){if(!isA())return;const k=S.div,d=D[k];if(!d.st.length){toast('Belum ada staff');return}
 open(`<h3 class="pt">Generate shift ${esc(d.t)}</h3><p class="sub">Jadwal ${esc(d.t)} periode ${gPer()} dibuat ulang secara acak!</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="genDiv()">Generate</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
 function genDiv(){if(!isA())return;const k=S.div,d=D[k];gEnsurePrev();
-const base=d.st.map(p=>({n:p.n,s:Array(14).fill('-')})),r=genRandom(k,base,days().map(x=>x.we),Math.random,gHist(k));
+const base=d.st.map(p=>({n:p.n,s:Array(14).fill('-')})),hs=gHist(k),wk=days().map(x=>x.we),now=d.st.map(p=>p.s.join('')).join('|'),same=q=>q.rows.map(x=>x.join('')).join('|')==now;
+let r;for(let t=0;t<8;t++){r=genRandom(k,base,wk,Math.random,hs);if(r.err||!same(r))break}
 if(r.err){close();toast(r.err);return}
-(UN[k]=UN[k]||[]).push(d.st.map(p=>({name:p.n,shifts:p.s.join('')})));if(UN[k].length>5)UN[k].shift();
-d.st.forEach((p,i)=>{p.s=r.rows[i]});rx();
+const dup=same(r);if(dup)r.notes.push('Hanya ada satu pola yang memenuhi semua aturan dan sambungan dari periode lalu, jadi hasilnya sama dengan jadwal sebelumnya.');
+else{(UN[k]=UN[k]||[]).push(d.st.map(p=>({name:p.n,shifts:p.s.join('')})));if(UN[k].length>5)UN[k].shift();
+d.st.forEach((p,i)=>{p.s=r.rows[i]});GD[S.start+'|'+k]=1}
+rx();
 if(r.notes.length)open(`<h3 class="pt">Catatan jadwal ${esc(d.t)}</h3><p class="sub">${r.notes.map(esc).join('<br><br>')}</p><button class="btn w" onclick="closeSheet()">OK</button>`);
 else toast('Shift '+d.t+' diacak')}
 /* Kembalikan shift divisi ke kondisi sebelum Generate terakhir; staff yang namanya tidak ada di salinan tidak diubah */
 function genUndo(){if(!isA())return;const k=S.div,d=D[k],u=UN[k]||[];if(!u.length){toast('Belum ada Generate yang bisa di-undo');return}
-const snap=u.pop();d.st.forEach(p=>{const m=snap.find(x=>x.name==p.n);if(m)p.s=[...m.shifts]});rx();
+const snap=u.pop();d.st.forEach(p=>{const m=snap.find(x=>x.name==p.n);if(m)p.s=[...m.shifts]});if(!u.length)delete GD[S.start+'|'+k];rx();
 toast('Shift '+d.t+' dikembalikan'+(u.length?' ('+u.length+' undo tersisa)':''))}
 /* Tombol Reset Jadwal */
 function rstAsk(){open(`<h3 class="pt">Reset jadwal ${esc(D[S.div].t)}?</h3><p class="sub">${isA()?'Semua shift dan jam kerja divisi ini dikosongkan.':'Semua shift divisi ini dikosongkan. Jam kerja tidak berubah.'}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="rstDiv()">Reset</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
-function rstDiv(){const d=D[S.div];d.st.forEach(p=>{p.s=Array(14).fill('-')});if(isA())d.h={P:'',S:'',R:'',L:'Tidak bertugas'};rx()}
+function rstDiv(){const d=D[S.div];delete GD[S.start+'|'+S.div];d.st.forEach(p=>{p.s=Array(14).fill('-')});if(isA())d.h={P:'',S:'',R:'',L:'Tidak bertugas'};rx()}
 /* Tombol Hapus Staff */
 function delList(){const l=D[S.div].st;open(`<h3 class="pt">Hapus staff</h3>${l.length?`<div class="dl">${l.map((p,i)=>`<button class="btn dg w" onclick="delAsk(${i})">${esc(p.n)}</button>`).join('')}</div>`:'<p class="sub">Belum ada staff.</p>'}`)}
 function delAsk(i){open(`<h3 class="pt">Hapus ${esc(D[S.div].st[i].n)}?</h3><p class="sub">Jadwal staff ini ikut terhapus.</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="delS(${i})">Ya, hapus</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
@@ -745,7 +749,7 @@ const PR=[['adm','Administrator'],['gl','Jadwal Global'],['all','Semua Sheet']];
 const prAll=()=>`<div class="pv pi" style="padding:14px 14px 4px"><div class="kh">Semua Sheet</div><p class="sub" style="margin:8px 0 10px;line-height:1.5">Satu file Excel (<b>jadwal_kerja.xlsx</b>) berisi 3 Sheet: <b>Config</b>, <b>Administrator</b>, dan <b>Jadwal Global</b>. Rumus dan Dropdown Shift tetap ada, jadi bisa diedit di komputer.</p></div>`;
 function prBody(){const all=S.pr=='all';return`<div class="seg" style="margin-top:14px">${PR.map(([k,l])=>`<button class="${S.pr==k?'on':''}" onclick="go('config',{pr:'${k}'})">${l}</button>`).join('')}</div>${all?prAll():xv(S.pr,'pv')}<div class="ab"><button class="btn" onclick="xls()">${ico('dl',20)}Download Excel</button>${all?'':`<button class="btn" onclick="png()">${ico('img',20)}Save PNG</button>`}</div>${all?'':`<div class="ab"><button class="btn" onclick="pdf()">${ico('pdf',20)}PDF - A4</button></div>`}`}
 /* Tab Settings, Administrator, Print Jadwal */
-const tabs=()=>`<div class="tb" style="grid-template-columns:repeat(${isA()?3:2},minmax(0,1fr))">${[['config','gear','Settings'],['admin','usr','Configurations'],['print','prn','Print']].filter(t=>isA()||t[0]!='print').map(([k,i,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('config',{tab:'${k}'})">${ico(i,19)}<span>${l}</span></button>`).join('')}</div>`;
+const tabs=()=>`<div class="tb" style="grid-template-columns:repeat(${isA()?3:2},minmax(0,1fr))">${[['config','gear','Settings'],['admin','usr','Configuration'],['print','prn','Print']].filter(t=>isA()||t[0]!='print').map(([k,i,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('config',{tab:'${k}'})"><i class="ti">${ico(i,19)}<span>${l}</span></i></button>`).join('')}</div>`;
 /* Judul seksi */
 const sh=(i,t,d)=>`<div class="sh"><i>${ico(i,26)}</i><div><b>${t}</b><span>${d}</span></div></div>`;
 
