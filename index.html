@@ -36,7 +36,7 @@ button,input,select{font:inherit;color:inherit}svg{flex:none}
 .ok{display:inline-flex;align-items:center;gap:5px;background:#d9f5e3;color:#13803f;font-weight:600;font-size:calc(11px*var(--u));padding:3px 9px;border-radius:99px}.ok.no{background:#fde1e4;color:#b4232f}
 /* Tombol umum */
 .btn{border:0;background:var(--pri);color:#fff;font-weight:600;font-size:calc(12.5px*var(--u));border-radius:9px;padding:0 12px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn.w{width:100%}.btn.dg{background:#fde8ea;color:#b4232f}.btn.gn{background:#15803d}.btn.gy{background:#e5e7eb;color:#374151}
+.btn.w{width:100%}.btn.dg{background:#fde8ea;color:#b4232f}.btn.gn{background:#15803d}.btn.bl{background:#2f66f2}.btn.gy{background:#e5e7eb;color:#374151}
 /* Menu tab Home: Settings, Admin, Jadwal, Print */
 .tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:4px;overflow:hidden}
 .tb button{width:100%;min-width:0;border:0;background:none;min-height:42px;padding:0;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:5px;position:relative;font-size:calc(clamp(11px,3.3vw,12px)*var(--u));line-height:1;white-space:nowrap}
@@ -222,7 +222,7 @@ button.pr,a.pr{transform:scale(var(--ps));transition-duration:.09s;transition-ti
 /* Lightmode: sisa warna disamakan dengan versi BACKUP */
 [data-theme=light] .dc-s{background:#fafbfe}[data-theme=light] .dv .a.p{background:#eef1f8;color:#4a5673}
 [data-theme=light] .dc-c:not(.no){color:var(--pri);background:var(--soft)}
-.btn,.seg button.on,.rd-s button.on,.rd-s button.on b{color:#000}[data-theme=light] .btn,[data-theme=light] .seg button.on,[data-theme=light] .rd-s button.on,[data-theme=light] .rd-s button.on b{color:#fff}.btn.gn{color:#fff}.btn.dg{color:#b4232f}.btn.gy{color:#374151}
+.btn,.seg button.on,.rd-s button.on,.rd-s button.on b{color:#000}[data-theme=light] .btn,[data-theme=light] .seg button.on,[data-theme=light] .rd-s button.on,[data-theme=light] .rd-s button.on b{color:#fff}.btn.gn,.btn.bl{color:#fff}.btn.dg{color:#b4232f}.btn.gy{color:#374151}
 nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on::after,.tb button.on::after{background:var(--pt)}
 .pv:not(.pi),.g .xw{background:#fff}   /* pratinjau tabel tetap putih ala Excel; kartu info (.pi) ikut tema */
 .dc-c:not(.no){color:var(--k);background:var(--c)}
@@ -255,6 +255,13 @@ nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on
 #pr{display:none}
 #sv{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));display:none;text-align:center;z-index:9;pointer-events:none}
 #sv .btn{pointer-events:auto;box-shadow:0 4px 14px #0006;padding:0 18px}
+#bn{margin-left:auto;color:#e5252a;position:relative}#mb.nt{margin-left:0}#bn .bc{position:absolute;top:1px;right:0;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e5252a;color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;border:1.5px solid var(--bg);box-sizing:border-box;line-height:1}#bn svg{margin:4px 3px 0 0}
+.mi .nb{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e5252a;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.dv .aps{font-size:calc(11.5px*var(--u));color:var(--mute)}
+.stb{border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:calc(12.5px*var(--u))}.stb b{display:flex;align-items:center;gap:6px;font-size:calc(13px*var(--u))}.stb p{margin:0;line-height:1.4;overflow-wrap:anywhere}.stb small{color:var(--mute)}
+.stb.wt{background:var(--soft);color:var(--pt)}.stb.no{background:#fde8ea;color:#b4232f}.stb.no small{color:#b4232f}:root:not([data-theme=light]) .stb.no{background:#ff808026;color:#ff9b99}:root:not([data-theme=light]) .stb.no small{color:#ff9b99}
+.wi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.wi label{display:flex;flex-direction:column;gap:4px;font-size:calc(10.5px*var(--u));color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.3px}.wi input{width:100%;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink);font:inherit;font-size:calc(13px*var(--u))}
+.wal{display:flex;flex-direction:column;gap:8px}.wal a.btn{text-decoration:none}
 @media print{#app,#shade,#sheet,#toast,#sv{display:none!important}#pr{display:block!important}html,body{background:#fff!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#pr table{width:100%}}
 body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav nav{display:none}
 #mb{margin-left:auto;border-radius:12px;transition:background .2s}#mb[aria-expanded=true]{background:var(--soft);color:var(--pri)}
@@ -301,9 +308,9 @@ body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav na
 </style>
 </head>
 <body>
-<div id="app"><header><div class="logo" id="lg"></div><b>California Pool &amp; Cafe</b><span class="badge" id="bd">Read Only</span><button type="button" class="mn" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="mnu"></button>
+<div id="app"><header><div class="logo" id="lg"></div><b>California Pool &amp; Cafe</b><span class="badge" id="bd">Read Only</span><button type="button" class="mn" id="bn" aria-label="Schedules waiting for approval" style="display:none"></button><button type="button" class="mn" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="mnu"></button>
 <div id="mnu" role="menu" aria-hidden="true">
-<button type="button" class="mi" id="mlg" role="menuitem"></button><button type="button" class="mi" id="mlo" role="menuitem" style="display:none"></button><div class="ms"></div>
+<button type="button" class="mi" id="mlg" role="menuitem"></button><button type="button" class="mi" id="mlo" role="menuitem" style="display:none"></button><button type="button" class="mi" id="map" role="menuitem" style="display:none"></button><div class="ms"></div>
 <div class="mi" id="mth" role="menuitem" tabindex="0"><i class="mic" id="mti"></i><span class="mt"><strong>Appearance</strong><small id="mtm"></small></span><button type="button" class="tg" id="tg" aria-label="Ganti tema"><span class="pl"><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5.5" stroke-width="1.8"/><circle cx="12" cy="12" r="9.5" stroke-width="3" pathLength="24" stroke-dasharray=".3 .7"/></svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 4.5A8 8 0 1 0 19.5 16A7.2 7.2 0 0 1 11 4.5Z"/><path d="M17 2.5Q17 6 20.5 6Q17 6 17 9.5Q17 6 13.5 6Q17 6 17 2.5ZM21 9Q21 11.5 23.5 11.5Q21 11.5 21 14Q21 11.5 18.5 11.5Q21 11.5 21 9Z"/></svg><span class="kn"></span></span></button></div>
 </div></header><div id="mbk"></div><main id="main"></main></div>
 <nav><div id="nav"></div></nav>
@@ -333,10 +340,7 @@ const SH={P:['Pagi','09.00–17.00'],S:['Siang','11.30–19.30'],R:['Malam','16.
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sept','Okt','Nov','Des'],MONL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],DAY=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 /* Data awal divisi dan staff */
 const rows=s=>s.split(',').map(n=>({n,s:Array(14).fill('-')}));
-const D={BAR:{t:'Bar',st:rows('Sadewa,Ana,Cecel,Iman,Rifky')},
-FLOOR:{t:'Floor',st:rows('Apen,Rosi,Silvi,Nindya,Dinar,Carmel')},
-CASHIER:{t:'Cashier',st:rows('Leli,Ririn,Ike')},
-KITCHEN:{t:'Kitchen',st:rows('Kitchen 1,Kitchen 2,Kitchen 3,Kitchen 4,Kitchen 5,Kitchen 6,Kitchen 7')}};
+const D={BAR:{t:'Bar',st:[]},FLOOR:{t:'Floor',st:[]},CASHIER:{t:'Cashier',st:[]},KITCHEN:{t:'Kitchen',st:[]}};
 /* State layar */
 const S={pr:'adm',view:'home',tab:'admin',div:'FLOOR',wk:0,sel:0,start:'2026-12-05'};const MIN_START='2026-12-05';
 Object.values(D).forEach(d=>d.h={P:'',S:'',R:'',L:'Tidak bertugas'});
@@ -355,8 +359,8 @@ function open(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('open');$('#s
 $('#shade').onclick=close;$('#lg').innerHTML=BALL;
 
 /* Navigasi antar tab */
-const pageKey=()=>S.view=='config'?'config:'+S.tab:S.view,HOME='config:admin';
-const snap=()=>({view:S.view,tab:S.tab,pr:S.pr,div:S.div,wk:S.wk,sel:S.sel});
+const pageKey=()=>S.view=='config'?'config:'+S.tab:S.view=='approval'?'approval:'+(S.ap||''):S.view,HOME='config:admin';
+const snap=()=>({view:S.view,tab:S.tab,pr:S.pr,div:S.div,wk:S.wk,sel:S.sel,ap:S.ap});
 const BK=[];
 function go(v,o={}){const from=snap(),k0=pageKey();close();Object.assign(S,{view:v},o);const k1=pageKey();
 if(k1!=k0){if(k1==HOME)BK.length=0;else BK.push(from)}draw();scrollTo(0,0)}
@@ -393,8 +397,8 @@ function delS(i){D[S.div].st.splice(i,1);rx()}
 
 /* Generate Random Shift: mulai (fungsi murni, tidak menyentuh tampilan) */
 /* Aturan: posisi Libur (L) di jadwal TETAP dan tidak diacak; Izin/Sakit tidak dihitung. Hari kerja dibagi blok 3 hari, tiap blok shift berbeda (acak), boleh maju berapa pun tetapi mundur hanya 1 shift (Malam tidak langsung ke Pagi) */
-/* m = minimal orang per shift, nw = libur baru tidak boleh Sabtu/Minggu (hanya untuk staff yang belum punya Libur) */
-const GN={BAR:{m:1,nw:1},FLOOR:{m:2,nw:0},KITCHEN:{m:2,nw:0},CASHIER:{m:1,nw:1}};
+/* m = minimal orang per shift, nw = libur baru tidak boleh Sabtu/Minggu (hanya untuk staff yang belum punya Libur), ev = bobot pemerataan jumlah orang per shift tiap hari (hanya pilihan, bukan target) */
+const GN={BAR:{m:1,nw:1},FLOOR:{m:2,nw:0},KITCHEN:{m:1,nw:0,ev:2},CASHIER:{m:1,nw:1}};
 const gRange=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o};
 const gShuf=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gComb=(a,k)=>k==0?[[]]:a.flatMap((x,i)=>gComb(a.slice(i+1),k-1).map(t=>[x,...t]));
@@ -406,7 +410,8 @@ function gTail(t){if(!t||!t.length||t[t.length-1]=='-')return null;
 let s=0;for(let i=t.length-1;i>=0&&'PSR'.includes(t[i]);i--)s++;
 let pb=null;for(let i=t.length-1;i>=0;i--)if('PSR'.includes(t[i])){pb=t[i];break}
 const cnt={P:0,S:0,R:0};for(const c of t)if(c in cnt)cnt[c]++;
-return{s,last:s?t[t.length-1]:null,pb,cnt}}
+let bl=0;if(s)for(let i=t.length-1;i>=0&&t[i]==t[t.length-1];i--)bl++;/* bl = panjang blok shift sama di ujung periode */
+return{s,bl,last:s?t[t.length-1]:null,pb,cnt}}
 /* Pilihan hari libur BARU satu staff (fx = Libur yang sudah ada, tidak diubah): 1 libur per minggu, kerja berturut-turut maksimal 6 hari (termasuk sisa periode lalu) */
 function gOpts(fx,gMin,gMax,nw,we,h,lim=6){
 const s0=h?Math.min(h.s,lim):0;
@@ -435,8 +440,8 @@ return res}
 function gSegs(offs,hist){const o=[];offs.forEach((O,i)=>{const h=hist&&hist[i];let prev=null;
 for(let d=0,a=-1;d<=14;d++){if(d<14&&!O.has(d)){if(a<0)a=d;continue}
 if(a<0)continue;
-const b=d-1,s0=a==0&&h&&h.s>0?h.s:0,run=[];let x=a;
-if(s0%3){const n=Math.min(3-s0%3,b-a+1);run.push({i,a:x,b:x+n-1,fixed:h.last});x+=n}
+const b=d-1,bl=a==0&&h&&h.s>0?h.bl:3,run=[];let x=a;
+if(bl<3){const n=Math.min(3-bl,b-a+1);run.push({i,a:x,b:x+n-1,fixed:h.last});x+=n}
 while(x<=b){const n=Math.min(3,b-x+1);run.push({i,a:x,b:x+n-1});x+=n}
 if(run.length>1){const l=run[run.length-1];if(l.a==l.b){run.pop();run[run.length-1].b=l.b}}
 run.forEach(g=>{g.p=prev;g.ps=prev?null:(h&&h.pb)||null;g.gap=prev?g.a-prev.b>1:!!(h&&h.pb&&(h.s==0||g.a>0));prev=g;o.push(g)});
@@ -446,7 +451,7 @@ return o}
 const gReq=(key,m,w,lv)=>{if(key=='CASHIER')return w>=2?{P:lv>0?0:1,S:0,R:1}:{P:0,S:0,R:w?1:0};
 const f=Math.min(m,Math.floor(w/3)),q=Math.max(Math.min(1,f),f-lv);return{P:q,S:q,R:q}};
 /* Cari pembagian shift per blok; kekurangan orang per shift maksimal bud (jumlah seluruh hari), dipangkas lebih awal */
-function gDfs(segs,w,req,r,cap,want,bud,opt=['P','S','R'],tr=gTr){
+function gDfs(segs,w,req,r,cap,want,bud,opt=['P','S','R'],tr=gTr,gq=req){
 segs.forEach((g,k)=>{g.k=k});
 const cnt=gRange(0,13).map(()=>({P:0,S:0,R:0})),rem=w.slice(),lb=Array(14).fill(0),as=[],out=[];let nodes=0,tot=0;
 const upd=(a,b)=>{for(let d=a;d<=b;d++){const q=req[d],c=cnt[d],df=Math.max(0,q.P-c.P)+Math.max(0,q.S-c.S)+Math.max(0,q.R-c.R),m=Math.max(0,df-rem[d]);tot+=m-lb[d];lb[d]=m}return tot<=bud};
@@ -455,7 +460,7 @@ if(k==segs.length){out.push({as:as.slice(),df:tot});return}
 const g=segs[k],pr=g.p?as[g.p.k]:g.ps;
 let cs=g.fixed?[g.fixed]:gShuf(opt.slice(),r);
 /* sering pilih shift yang paling kekurangan orang pada hari-hari blok ini (tetap acak agar hasil bervariasi) */
-if(cs.length>1&&r()<GRD){const nd=c=>{let t=0;for(let d=g.a;d<=g.b;d++)t+=Math.max(0,req[d][c]-cnt[d][c]);return t+r()*.9};cs=cs.map(c=>[nd(c),c]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])}
+if(cs.length>1&&r()<GRD){const nd=c=>{let t=0;for(let d=g.a;d<=g.b;d++)t+=Math.max(0,gq[d][c]-cnt[d][c]);return t+r()*.9};cs=cs.map(c=>[nd(c),c]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])}
 for(const c of cs){
 if(!g.fixed&&!tr(pr,c,g.gap))continue;
 nodes++;as[k]=c;
@@ -524,10 +529,12 @@ const Lc=gPick(opts,cp,r,pf,at==0?1e6:at<10?50:6,b0);if(!Lc)continue;
 const offs=st.map((_,i)=>new Set([...fx[i],...Lc[i]]));
 const segs=gShuf(gSegs(offs,hs),r).sort((a,b)=>a.a-b.a);
 const w=gRange(0,13).map(d=>offs.filter(O=>!O.has(d)).length),req=w.map(x=>gReq(key,cfg.m,x,lv));
-for(const o of gDfs(segs,w,req,r,5000,4,bud,opt,tr)){const rw=gRows(st,offs,Lc,segs,o.as);
+const gq=cfg.ev?w.map(x=>{const q=Math.floor(x/3);return{P:q,S:q,R:q}}):req;/* pemerataan hanya mengarahkan pencarian */
+for(const o of gDfs(segs,w,req,r,5000,4,bud,opt,tr,gq)){const rw=gRows(st,offs,Lc,segs,o.as);
 const ov=gRange(0,13).reduce((a,d)=>a+Math.max(0,Lc.filter(l=>l.includes(d)).length-cap0),0),sh=key=='CASHIER'?0:gRange(0,13).reduce((a,d)=>{const c={P:0,S:0,R:0};rw.forEach(x=>{if(x[d] in c)c[x[d]]++});return a+Math.max(0,cfg.m-c.P)+Math.max(0,cfg.m-c.S)+Math.max(0,cfg.m-c.R)},0);
+const ev=cfg.ev?cfg.ev*gRange(0,13).reduce((a,d)=>{const c={P:0,S:0,R:0};let w=0;rw.forEach(x=>{if(x[d] in c){c[x[d]]++;w++}});return a+['P','S','R'].reduce((u,q)=>u+(c[q]-w/3)**2,0)},0):0;
 const stay=ca?segs.reduce((a,g,k)=>a+(!g.fixed&&(g.p?o.as[g.p.k]:g.ps)==o.as[k]?1:0),0):0;
-cands.push({rw,df:o.df,sg:avoid?gSig(rw):'',sc:gScore(rw,hs)+100*ov+5*sh+200*o.df+stay})}}
+cands.push({rw,df:o.df,sg:avoid?gSig(rw):'',sc:gScore(rw,hs)+100*ov+5*sh+200*o.df+stay+ev})}}
 if(cands.length){const pl=avoid?cands.filter(c=>c.sg!=avoid):cands;if(avoid&&!pl.length){fb=fb||cands;continue}best=pick(pl)}}
 if(!best&&fb)best=pick(fb);/* hanya ada satu pola: sama dengan jadwal sekarang */
 if(!best)return null;
@@ -577,7 +584,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>alignBtns(
 /* Tombol Generate Random Shift dan Undo Generate */
 const gPer=()=>{const a=days(),s=a[0].d,e=a[13].d;return s.getDate()+' '+MON[s.getMonth()]+' – '+e.getDate()+' '+MON[e.getMonth()]+' '+e.getFullYear()};
 function genAsk(){if(!isA())return;const k=S.div,d=D[k];if(!d.st.length){toast('Belum ada staff');return}
-open(`<h3 class="pt">Generate shift ${esc(d.t)}</h3><p class="sub">Pagi, Siang, dan Malam ${esc(d.t)} periode ${gPer()} dibuat ulang secara acak. Hari Libur tetap di tempatnya; Izin dan Sakit tidak dihitung (ikut terganti).</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="genDiv()">Generate</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
+open(`<h3 class="pt">Generate shift ${esc(d.t)}</h3><p class="sub">Jadwal ${esc(d.t)} periode ${gPer()} dibuat ulang secara acak, hari Libur tetap di tempatnya.</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="genDiv()">Generate</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
 function genDiv(){if(!isA())return;const k=S.div,d=D[k];
 /* hanya Libur yang dipertahankan; sel lain dikosongkan lalu diacak ulang */
 const base=d.st.map(p=>({n:p.n,s:p.s.map(x=>x=='L'?'L':'-')})),hs=gHist(k),wk=days().map(x=>x.we),now=d.st.map(p=>p.s.join('')).join('|');
@@ -593,8 +600,9 @@ else toast('Shift '+d.t+' diacak')}
 function genUndo(){if(!isA())return;const k=S.div,d=D[k],u=UN[k]||[];if(!u.length){toast('Belum ada Generate yang bisa di-undo');return}
 const snap=u.pop();d.st.forEach(p=>{const m=snap.find(x=>x.name==p.n);if(m)p.s=[...m.shifts]});rx();
 toast('Shift '+d.t+' dikembalikan'+(u.length?' ('+u.length+' undo tersisa)':''))}
-/* Tombol Reset Jadwal */
-function rstAsk(){open(`<h3 class="pt">Reset jadwal ${esc(D[S.div].t)}?</h3><p class="sub">${isA()?'Semua shift dan jam kerja divisi ini dikosongkan.':'Shift Pagi, Siang, dan Malam divisi ini dikosongkan. Libur, Izin, Sakit, dan jam kerja tidak berubah.'}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="rstDiv()">Reset</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
+/* Tombol Reset Jadwal: hanya aktif bila ada yang bisa dikosongkan (Admin: shift atau jam kerja; akun divisi: Pagi/Siang/Malam) */
+function rstOk(){const d=D[S.div];return d.st.some(p=>p.s.some(x=>isA()?x!='-':!'LIK-'.includes(x)))||(isA()&&!!(d.h.P||d.h.S||d.h.R||(d.h.L||'Tidak bertugas')!='Tidak bertugas'))}
+function rstAsk(){if(!rstOk())return;open(`<h3 class="pt">Reset jadwal ${esc(D[S.div].t)}?</h3><p class="sub">${isA()?'Semua shift dan jam kerja divisi ini dikosongkan.':'Shift Pagi, Siang, dan Malam divisi ini dikosongkan. Libur, Izin, Sakit, dan jam kerja tidak berubah.'}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="rstDiv()">Reset</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
 function rstDiv(){const d=D[S.div];d.st.forEach(p=>{p.s=isA()?Array(14).fill('-'):p.s.map(x=>'LIK'.includes(x)?x:'-')});if(isA())d.h={P:'',S:'',R:'',L:'Tidak bertugas'};rx()}
 /* Tombol Hapus Staff */
 function delList(){const l=D[S.div].st;open(`<h3 class="pt">Hapus staff</h3>${l.length?`<div class="dl">${l.map((p,i)=>`<button class="btn dg w" onclick="delAsk(${i})">${esc(p.n)}</button>`).join('')}</div>`:'<p class="sub">Belum ada staff.</p>'}`)}
@@ -702,38 +710,115 @@ function perGo(n){const t=n?addD(S.ps,n):curStart();if(t<MIN_START)return;ensure
 function perCard(){const a=days(),s=a[0].d,e=a[13].d,c=curStart(),k=S.ps==c?'cur':S.ps>c?'next':'past',
 l={cur:'Periode berjalan',next:'Periode mendatang',past:'Periode lalu'}[k],y=s.getFullYear()==e.getFullYear()?'':' '+s.getFullYear(),lock=addD(S.ps,-14)<MIN_START;
 return`<section class="pc"><div class="pc-top"><button class="pc-b${lock?' off':''}"${lock?' disabled aria-disabled="true"':' onclick="perGo(-14)"'} aria-label="Periode sebelumnya">${IC('<path d="M15 6l-6 6 6 6"/>',20)}</button><div class="pc-mid"><span class="pc-st ${k}">${l}</span><b>${f(s)}${y} – ${f(e)} ${e.getFullYear()}</b><small>${DAYL[s.getDay()]} – ${DAYL[e.getDay()]} · 14 hari</small></div><button class="pc-b" onclick="perGo(14)" aria-label="Periode berikutnya">${IC('<path d="M9 6l6 6-6 6"/>',20)}</button></div>${k=='cur'?'':`<button class="pc-now" onclick="perGo(0)">${IC('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',15)}Kembali ke periode berjalan</button>`}${k=='next'?'<p class="pc-hint">Bisa disusun sebelum periode dimulai.</p>':''}</section>`}
-function applyDoc(d){const v=d.data(),k=docK(v.div);if(!k||!v.start||v.start<MIN_START)return;ALL[v.start]=ALL[v.start]||blank();const o=ALL[v.start][k];o.t=v.title||o.t;o.h=Object.assign(o.h,v.hours||{});o.st=(v.staff||[]).map(x=>({n:x.name,s:[...x.shifts]}));BASE[v.start+'|'+k]=JSON.stringify(dm(o))}
+function applyDoc(d){const v=d.data(),k=docK(v.div);if(!k||!v.start||v.start<MIN_START)return;ALL[v.start]=ALL[v.start]||blank();const o=ALL[v.start][k];o.t=v.title||o.t;o.h=Object.assign(o.h,v.hours||{});o.st=(v.staff||[]).map(x=>({n:x.name,s:[...x.shifts]}));BASE[v.start+'|'+k]=JSON.stringify(dm(o));PUB[v.start+'_'+v.div]=BASE[v.start+'|'+k]}
 function sv(){const b=$('#sv');if(b)b.remove()}
 function persist(){if(!U)return;DIRTY=1;TOUCH[S.start]=1;sv()}
 async function saveCloud(){if(!U)return;try{const ch=[];
 Object.keys(TOUCH).forEach(t=>vis().forEach(k=>{const d=ALL[t]&&ALL[t][k];if(d&&JSON.stringify(dm(d))!=BASE[t+'|'+k])ch.push([t,k])}));
 if(!ch.length){DIRTY=0;TOUCH={};sv();return toast('Tidak ada perubahan')}
-const ps=[...new Set(ch.map(c=>c[0]))].sort(),dv=[...new Set(ch.map(c=>ALL[c[0]][c[1]].t))];
-if(FBon){const bt=db.batch();ch.forEach(([t,k])=>{const o=ALL[t][k];bt.set(db.collection('jadwal').doc(t+'_'+UK[k]),{start:t,div:UK[k],title:o.t,hours:o.h,staff:o.st.map(p=>({name:p.n,shifts:p.s.join('')}))})});
-bt.set(db.collection('log').doc(),{by:U.u,ps,divs:dv,waktu:firebase.firestore.FieldValue.serverTimestamp()});await bt.commit()}
+const rep=rptOn(),ps=[...new Set(ch.map(c=>c[0]))].sort(),dv=[...new Set(ch.map(c=>ALL[c[0]][c[1]].t))];
+if(FBon){const bt=db.batch(),ts=firebase.firestore.FieldValue.serverTimestamp();
+ch.forEach(([t,k])=>{const o=ALL[t][k],d={start:t,div:UK[k],title:o.t,hours:o.h,staff:o.st.map(p=>({name:p.n,shifts:p.s.join('')}))};
+if(rep)bt.set(db.collection('ajuan').doc(t+'_'+UK[k]),{...d,status:'pending',reason:'',by:U.u,at:ts});else bt.set(db.collection('jadwal').doc(t+'_'+UK[k]),d)});
+bt.set(db.collection('log').doc(),{by:U.u,ps,divs:dv,...(rep?{act:'lapor'}:{}),waktu:ts});await bt.commit()}
 else{localStorage.jk=JSON.stringify(ALL);const l=JSON.parse(localStorage.jl||'[]');l.unshift({by:U.u,ps,divs:dv,waktu:Date.now()});localStorage.jl=JSON.stringify(l.slice(0,30))}
-ch.forEach(([t,k])=>BASE[t+'|'+k]=JSON.stringify(dm(ALL[t][k])));TOUCH={};DIRTY=0;sv();toast('Tersimpan')}catch(e){toast('Gagal menyimpan: '+(e.message||e),3500)}}
+ch.forEach(([t,k])=>{BASE[t+'|'+k]=JSON.stringify(dm(ALL[t][k]));if(rep){const id=t+'_'+UK[k],o=ALL[t][k];AJ[id]={id,k,start:t,by:U.u,at:Date.now(),st:'pending',why:'',o:{t:o.t,h:{...o.h},st:o.st.map(p=>({n:p.n,s:[...p.s]}))}};OV[id]=1}});
+TOUCH={};DIRTY=0;sv();
+if(rep){draw();waPop(dv.join(', '),ps)}else toast('Tersimpan')}catch(e){toast('Gagal menyimpan: '+(e.message||e),3500)}}
+/* ===== Laporan jadwal: akun divisi mengajukan perubahan, Admin menekan Confirm atau Reject =====
+   Firestore: jadwal/{mulai}_{akun} = jadwal yang tampil ke publik (hanya Admin yang menulis);
+              ajuan/{mulai}_{akun}  = pengajuan akun divisi (status pending/rejected, hilang setelah Confirm);
+              pengaturan/wa         = nomor WhatsApp Supervisor dan Manager. */
+const AJ={},OV={},PUB={};let WA={sv:'',mg:''},WAM='',_ajU=null,_waU=null;
+I.wa='<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>';
+const rptOn=()=>FBon&&!!U&&!isA();/* akun divisi di mode Firebase: simpan = ajukan ke Admin */
+const capF=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const perTxt=t=>{const a=new Date(t+'T00:00'),b=new Date(a);b.setDate(a.getDate()+13);return a.getDate()+' '+MON[a.getMonth()]+' – '+b.getDate()+' '+MON[b.getMonth()]+' '+b.getFullYear()};
+const apTime=ms=>ms?new Date(ms).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const apList=()=>Object.keys(AJ).filter(i=>AJ[i].st=='pending').sort((x,y)=>AJ[y].at-AJ[x].at);
+const rf=()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;refresh()};
+function ajFrom(d){const v=d.data(),k=docK(v.div);if(!k||!v.start)return null;
+return{id:d.id,k,start:v.start,by:v.by||v.div,at:v.at&&v.at.toMillis?v.at.toMillis():Date.now(),st:v.status||'pending',why:v.reason||'',
+o:{t:v.title||TT[k],h:Object.assign({P:'',S:'',R:'',L:'Tidak bertugas'},v.hours||{}),st:(v.staff||[]).map(x=>({n:x.name,s:[...x.shifts]}))}}}
+/* Dengarkan pengajuan (Admin: semua, akun divisi: divisinya sendiri) dan nomor WhatsApp */
+function ajListen(){ajStop();if(!FBon||!U)return;
+const c=db.collection('ajuan'),q=isA()?c.where('start','>=',MIN_START):own()?c.where('div','==',UK[own()]):null;
+if(q)_ajU=q.onSnapshot(x=>{Object.keys(AJ).forEach(i=>delete AJ[i]);x.forEach(d=>{const a=ajFrom(d);if(a)AJ[a.id]=a});if(!DIRTY)ajOverlay();bell();rf()},()=>{});
+_waU=db.collection('pengaturan').doc('wa').onSnapshot(d=>{const v=d.exists?d.data():{};WA={sv:v.sv||'',mg:v.mg||''};if(S.view=='config'&&S.tab=='config')rf()},()=>{})}
+function ajStop(){if(_ajU)_ajU();if(_waU)_waU();_ajU=_waU=null}
+/* Akun divisi bekerja pada jadwal pengajuannya sendiri (bila ada), bukan jadwal yang tampil ke publik */
+function ajOverlay(){if(isA()||!own())return;Object.keys(AJ).forEach(id=>{const a=AJ[id];if(a.k!=own())return;ALL[a.start]=ALL[a.start]||blank();const o=ALL[a.start][a.k];
+o.t=a.o.t||o.t;o.h=Object.assign(o.h,a.o.h);o.st=a.o.st.map(p=>({n:p.n,s:[...p.s]}));BASE[a.start+'|'+a.k]=JSON.stringify(dm(o));OV[id]=1})}
+/* Setelah keluar: kembalikan jadwal ke versi yang tampil ke publik */
+function ajRestore(){Object.keys(OV).forEach(id=>{const t=id.split('_')[0],k=docK(id.split('_')[1]),o=ALL[t]&&ALL[t][k];if(!o)return;
+if(PUB[id]){const j=JSON.parse(PUB[id]);o.h=j.h;o.st=j.st.map(p=>({n:p.n,s:[...p.s]}))}else o.st=o.st.map(p=>({n:p.n,s:Array(14).fill('-')}));
+BASE[t+'|'+k]=JSON.stringify(dm(o));delete OV[id]});Object.keys(AJ).forEach(i=>delete AJ[i]);WA={sv:'',mg:''}}
+/* Titik merah di ikon menu dan angka di pilihan Schedule Approval (hanya Admin) */
+function bell(){const n=isA()?apList().length:0,m=$('#map'),bn=$('#bn');$('#mb').classList.toggle('nt',n>0);bn.style.display=n>0?'':'none';bn.innerHTML=n>0?`${IBELL22}<span class="bc">${n}</span>`:'';
+if(m){m.style.display=isA()?'':'none';const b=m.querySelector('.nb');if(b){b.textContent=n;b.style.display=n?'':'none'}}}
+/* Pesan WhatsApp setelah SIMPAN & LAPORKAN: dua tujuan (Supervisor dan Manager); pesan terisi, pengirim tinggal menekan Kirim */
+const msgTxt=(dv,ps)=>`Halo, jadwal kerja divisi ${dv} periode ${ps.map(perTxt).join(' dan ')} telah diperbarui dan menunggu persetujuan. Mohon dicek dan dikonfirmasi melalui website. Terima kasih.`;
+function waPop(dv,ps){WAM=msgTxt(dv,ps);const n=[['Supervisor',WA.sv],['Manager',WA.mg]].filter(x=>x[1]);
+open(`<h3 class="pt">Laporkan lewat WhatsApp</h3><p class="sub">Jadwal ${esc(dv)} sudah tersimpan dan menunggu persetujuan Admin. Kirim pemberitahuan ke:</p>${n.length?`<div class="wal">${n.map(([l,v])=>`<a class="btn gn" href="https://wa.me/${v}?text=${encodeURIComponent(WAM)}">${ico('wa',20)}${l}</a>`).join('')}</div>`:'<p class="sub">Nomor WhatsApp belum diatur. Minta Admin mengisinya di Settings.</p>'}<div style="display:flex;gap:8px;margin-top:8px"><button class="btn gy" style="flex:1" onclick="waCopy()">SALIN PESAN</button><button class="btn gy" style="flex:1" onclick="closeSheet()">NANTI SAJA</button></div>`)}
+function waCopy(){try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(WAM);else throw 0}catch(e){const t=document.createElement('textarea');t.value=WAM;t.style.cssText='position:fixed;left:-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}toast('Pesan disalin')}
+/* Nomor WhatsApp (Settings, Admin): 08xx / +62xx jadi format 62xx */
+const waNorm=s=>{let d=String(s||'').replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);return d},waShow=n=>n.startsWith('62')?'0'+n.slice(2):n;
+const waBox=()=>`<section class="pc"><div class="pc-h"><b>Nomor WhatsApp laporan</b><small>Tujuan pesan dari tombol SIMPAN &amp; LAPORKAN (akun divisi)</small></div><div class="wi"><label>Supervisor<input id="wsv" type="tel" inputmode="tel" autocomplete="off" placeholder="08xxxxxxxxxx" value="${esc(waShow(WA.sv))}"></label><label>Manager<input id="wmg" type="tel" inputmode="tel" autocomplete="off" placeholder="08xxxxxxxxxx" value="${esc(waShow(WA.mg))}"></label></div><button class="btn bl w" style="margin-top:12px" onclick="waSave()">${ico('ok',20)}SIMPAN NOMOR</button></section>`;
+async function waSave(){if(!isA()||!FBon)return;const sv=waNorm($('#wsv').value),mg=waNorm($('#wmg').value),bad=x=>x&&(x.length<10||x.length>15);
+if(bad(sv)||bad(mg))return toast('Nomor tidak valid',2500);
+try{await db.collection('pengaturan').doc('wa').set({sv,mg});WA={sv,mg};toast('Nomor tersimpan');draw()}catch(e){toast('Gagal menyimpan: '+(e.message||e),3500)}}
+/* Banner status di akun divisi: menunggu persetujuan atau ditolak (dengan alasan) */
+function stBanner(only){if(!rptOn())return'';return Object.keys(AJ).map(i=>AJ[i]).filter(a=>a.k==own()&&(!only||a.start==only)).sort((x,y)=>x.start<y.start?-1:1).map(a=>a.st=='rejected'
+?`<section class="stb no"><b>${ico('x',18)}Rejected · ${perTxt(a.start)}</b><p>${esc(a.why||'Tanpa alasan')}</p><small>Perbaiki jadwal, lalu tekan SIMPAN &amp; LAPORKAN lagi.</small></section>`
+:`<section class="stb wt"><b>${ico('rst',18)}Menunggu persetujuan · ${perTxt(a.start)}</b><small>Jadwal baru tampil ke publik setelah Admin menekan Confirm.</small></section>`).join('')}
+/* Halaman Schedule Approval (Admin): daftar pengajuan, lalu tampilan jadwal dengan tombol Confirm dan Reject */
+function withDraft(a,fn){const s0=S.start,o=D[a.k];S.start=a.start;D[a.k]=a.o;try{return fn()}finally{S.start=s0;D[a.k]=o}}
+function apView(){const id=S.ap,a=id&&AJ[id];
+const cr=x=>`<div class="crumb"><a href="#" onclick="go('config',{tab:'admin'});return false" aria-label="Home">${ico('home',22)}</a><em></em>${x}</div>`;
+if(!a||a.st!='pending'){const L=apList();
+return`${cr('<span>Schedule Approval</span>')}<section class="pc"><div class="pc-h"><b>Schedule Approval</b><small>${L.length?L.length+' schedule'+(L.length>1?'s':'')+' waiting for confirmation':'Nothing is waiting for confirmation'}</small></div></section>
+${L.length?`<div class="dvs" style="margin-top:12px">${L.map(i=>{const x=AJ[i];return`<button class="dv ${x.k}" onclick="go('approval',{ap:'${i}'})"><i>${ico(x.k,34)}</i><span class="tx"><b>${esc(x.o.t)}</b><span class="av"><em style="margin-left:0">${perTxt(x.start)}</em></span><span class="aps">Submitted by ${esc(capF(x.by))} · ${apTime(x.at)}</span></span><em class="go">${ico('chev',22)}</em></button>`}).join('')}</div>`:'<p class="sub" style="text-align:center;margin-top:28px">No schedules waiting for approval.</p>'}`}
+return`${cr(`<a href="#" onclick="go('approval',{ap:null});return false">Schedule Approval</a><i>/</i><span>${esc(a.o.t)}</span>`)}<section class="pc"><div class="pc-h"><b>${esc(a.o.t)} · ${perTxt(a.start)}</b><small>Submitted by ${esc(capF(a.by))} · ${apTime(a.at)}</small></div></section>
+<div class="xs pv" style="margin-top:12px"><div class="xw">${withDraft(a,()=>xt(model('adm',a.k,false),true))}</div></div>
+<div class="ab cp" style="margin-top:12px"><button class="btn dg" onclick="apNoAsk('${id}')">${ico('x',20)}REJECT</button><button class="btn gn" onclick="apOk('${id}')">${ico('ok',20)}CONFIRM</button></div>`}
+async function apOk(id){const a=AJ[id];if(!a||!isA())return;if(DIRTY)return toast('Save your current changes first',2500);
+try{if(FBon){const bt=db.batch(),o=a.o;bt.set(db.collection('jadwal').doc(id),{start:a.start,div:UK[a.k],title:o.t,hours:o.h,staff:o.st.map(p=>({name:p.n,shifts:p.s.join('')}))});bt.delete(db.collection('ajuan').doc(id));
+bt.set(db.collection('log').doc(),{by:U.u,ps:[a.start],divs:[o.t],act:'confirm',waktu:firebase.firestore.FieldValue.serverTimestamp()});await bt.commit()}
+ALL[a.start]=ALL[a.start]||blank();const t=ALL[a.start][a.k];t.t=a.o.t;t.h=Object.assign(t.h,a.o.h);t.st=a.o.st.map(p=>({n:p.n,s:[...p.s]}));
+BASE[a.start+'|'+a.k]=JSON.stringify(dm(t));PUB[id]=BASE[a.start+'|'+a.k];delete AJ[id];bell();toast('Schedule confirmed');go('approval',{ap:null})}
+catch(e){toast('Failed: '+(e.message||e),3500)}}
+function apNoAsk(id){const a=AJ[id];if(!a)return;
+open(`<h3 class="pt">Reject schedule</h3><p class="sub">${esc(a.o.t)} · ${perTxt(a.start)}. Write the reason so the division knows what to fix.</p><textarea id="apw" rows="3" maxlength="300" placeholder="Reason" style="width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);font:inherit;resize:none"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn dg" style="flex:1" onclick="apNo('${id}')">Reject</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Cancel</button></div>`);
+setTimeout(()=>{const e=$('#apw');e&&e.focus()},60)}
+async function apNo(id){const a=AJ[id],e=$('#apw'),w=e?e.value.trim():'';if(!a||!isA())return;if(!w)return toast('Please write a reason',2000);
+try{if(FBon){const bt=db.batch(),ts=firebase.firestore.FieldValue.serverTimestamp();bt.update(db.collection('ajuan').doc(id),{status:'rejected',reason:w,reviewedBy:U.u,reviewedAt:ts});
+bt.set(db.collection('log').doc(),{by:U.u,ps:[a.start],divs:[a.o.t],act:'reject',waktu:ts});await bt.commit()}
+a.st='rejected';a.why=w;bell();toast('Schedule rejected');go('approval',{ap:null})}
+catch(x){toast('Failed: '+(x.message||x),3500)}}
 async function loadState(){try{
 if(FBon){firebase.initializeApp(FB);db=firebase.firestore();au=firebase.auth();
 const lo=addD(iso(new Date()),-28),q=db.collection('jadwal').where('start','>=',lo<MIN_START?MIN_START:lo);
-await new Promise(ok=>{let f=0;q.onSnapshot(x=>{if(!DIRTY)x.forEach(applyDoc);if(!f){f=1;ok()}else refresh()},()=>ok())});
+await new Promise(ok=>{let f=0;q.onSnapshot(x=>{if(!DIRTY){x.forEach(applyDoc);ajOverlay()}if(!f){f=1;ok()}else refresh()},()=>ok())});
 if(Object.keys(BASE).length)Object.keys(ALL).forEach(t=>{if(!Object.keys(UK).some(k=>BASE[t+'|'+k]))delete ALL[t]});
-au.onAuthStateChanged(u=>{const was=U;U=u?{u:u.email.split('@')[0]}:null;if(U&&!was)go('config',{tab:'admin'});else if(!U&&was){S.ps=null;go('home')}else draw()})}
+au.onAuthStateChanged(u=>{const was=U;U=u?{u:u.email.split('@')[0]}:null;if(U&&!was){ajListen();go('config',{tab:'admin'})}else if(!U&&was){ajStop();ajRestore();S.ps=null;go('home')}else draw()})}
 else{const p=JSON.parse(localStorage.jk||'null');if(p){const ks=Object.keys(p).filter(t=>/^\d{4}-\d\d-\d\d$/.test(t)&&t>=MIN_START&&Object.keys(UK).every(k=>p[t][k]&&Array.isArray(p[t][k].st)));if(ks.length){Object.keys(ALL).forEach(t=>delete ALL[t]);ks.forEach(t=>ALL[t]=p[t])}}}
 }catch(e){}}
 async function logOpen(){open('<h3 class="pt">Activity Log</h3><p class="sub">Loading…</p>');let L=[];
 try{if(FBon){const q=await db.collection('log').orderBy('waktu','desc').limit(30).get();L=q.docs.map(d=>{const v=d.data();return{...v,w:v.waktu&&v.waktu.toDate?v.waktu.toDate():new Date()}})}else L=JSON.parse(localStorage.jl||'[]').map(v=>({...v,w:new Date(v.waktu)}))}
 catch(e){return open('<h3 class="pt">Activity Log</h3><p class="sub">Could not load the log: '+esc(e.message||String(e))+'</p>')}
 const rg=t=>{const a=new Date(t+'T00:00'),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+13);return a.getDate()+' '+MON[a.getMonth()]+' – '+b.getDate()+' '+MON[b.getMonth()]};
-open('<h3 class="pt">Activity Log</h3>'+(L.length?'<div style="max-height:56vh;overflow:auto">'+L.map(v=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(v.by[0].toUpperCase()+v.by.slice(1))}</b><small style="color:var(--mute)">${v.w.toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><small style="color:var(--mute)">${esc((v.divs||[]).join(', '))} · ${(v.ps||[]).map(rg).join(', ')}</small></div>`).join('')+'</div>':'<p class="sub">No changes recorded yet.</p>'))}
+open('<h3 class="pt">Activity Log</h3>'+(L.length?'<div style="max-height:56vh;overflow:auto">'+L.map(v=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(v.by[0].toUpperCase()+v.by.slice(1))}</b><small style="color:var(--mute)">${v.w.toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><small style="color:var(--mute)">${esc((v.divs||[]).join(', '))} · ${(v.ps||[]).map(rg).join(', ')}${v.act?' · '+({lapor:'Reported',confirm:'Confirmed',reject:'Rejected'}[v.act]||''):''}</small></div>`).join('')+'</div>':'<p class="sub">No changes recorded yet.</p>'))}
 const IC=(p,z=16)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICU=IC('<path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',16),ICO=IC('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',16);
 const IH=IC('<path d="M4 7h16M9 12h11M4 17h16"/>',24),IX=IC('<path d="M6 6l12 12M18 6L6 18"/>',24),CHV=IC('<path d="M9 6l6 6-6 6"/>',16);
+const IBELL22=IC('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',24);
+const IBELL=IC('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>');
 const ISUN=IC('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),IMOON=IC('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
 function menuOpen(o){$('#mnu').classList.toggle('open',o);$('#mbk').style.display=o?'block':'none';const b=$('#mb');b.setAttribute('aria-expanded',o);$('#mnu').setAttribute('aria-hidden',!o);b.innerHTML=o?IX:IH}
 function menuSync(){const lt=document.documentElement.dataset.theme=='light';
 const g=$('#mlg');g.className='mi'+(U?' dg':'');g.innerHTML=`<i class="mic">${U?ICO:ICU}</i><span class="mt"><strong>${U?'Logout':'Login'}</strong><small>${U?'End your session':'Sign in to manage schedules'}</small></span>${CHV}`;
-const lo=$('#mlo');lo.style.display=U?'':'none';lo.innerHTML=`<i class="mic">${IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}</i><span class="mt"><strong>Activity Log</strong><small>Recent schedule changes</small></span>${CHV}`;$('#mti').innerHTML=lt?ISUN:IMOON;$('#mtm').textContent=lt?'Light Mode':'Dark Mode'}
+const lo=$('#mlo');lo.style.display=U?'':'none';lo.innerHTML=`<i class="mic">${IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}</i><span class="mt"><strong>Activity Log</strong><small>Recent schedule changes</small></span>${CHV}`;$('#mti').innerHTML=lt?ISUN:IMOON;$('#mtm').textContent=lt?'Light Mode':'Dark Mode';
+$('#map').innerHTML=`<i class="mic">${IBELL}</i><span class="mt"><strong>Schedule Approval</strong><small>Review schedules from divisions</small></span><span class="nb"></span>${CHV}`;bell()}
 function loginOpen(){if(U)return open(`<h3 class="pt">Keluar?</h3><p class="sub">${DIRTY?'Ada perubahan yang belum disimpan.':'Kamu akan kembali ke Ringkasan.'}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="doLogout()">Keluar</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`);
 open(`<h3 class="pt">Login</h3><input type="text" id="lu" placeholder="Username" autocapitalize="off" autocomplete="username"><input type="password" id="lp" placeholder="Password" autocomplete="current-password" style="margin-top:8px" onkeydown="if(event.key=='Enter')doLogin()"><p class="sub" id="le" style="color:#ff8080;margin:8px 0"></p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="doLogin()">Masuk</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`);setTimeout(()=>{const e=$('#lu');e&&e.focus()},60)}
 async function doLogin(){const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;try{
@@ -741,11 +826,11 @@ if(FBon)await au.signInWithEmailAndPassword(u+'@jadwal.local',p);
 else{if(DEMO[u]!==p)throw 0;U={u};closeSheet();go('config',{tab:'admin'});return}
 closeSheet()}catch(e){$('#le').textContent='Username atau password salah'}}
 function doLogout(){closeSheet();DIRTY=0;sv();if(FBon)au.signOut();else{U=null;go('home')}}
-function gate(){if(!U&&S.view!='home'&&S.view!='jadwal')S.view='home';PER();if(U&&!isA()){if(S.tab=='print')S.tab='admin';if(S.view=='div'&&!vis().includes(S.div))S.view='config'}
+function gate(){if(!U&&S.view!='home'&&S.view!='jadwal')S.view='home';if(S.view=='approval'&&!isA())S.view='config';PER();if(U&&!isA()){if(S.tab=='print')S.tab='admin';if(S.view=='div'&&!vis().includes(S.div))S.view='config'}
 const b=$('#bd');if(b)b.textContent=U?(isA()?'ADMIN':D[own()].t.toUpperCase()):'Read Only';menuSync();sv()}
 $('#mb').onclick=()=>menuOpen(!$('#mnu').classList.contains('open'));$('#mbk').onclick=()=>menuOpen(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')menuOpen(false)});
-$('#mlg').onclick=()=>{menuOpen(false);loginOpen()};$('#mlo').onclick=()=>{menuOpen(false);logOpen()};
+$('#mlg').onclick=()=>{menuOpen(false);loginOpen()};$('#mlo').onclick=()=>{menuOpen(false);logOpen()};$('#map').onclick=()=>{menuOpen(false);go('approval',{ap:null})};$('#bn').onclick=()=>menuOpen(true);
 $('#mth').onclick=e=>{if(!e.target.closest('#tg'))$('#tg').click()};
 $('#mth').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();$('#tg').click()}};
 $('#mb').innerHTML=IH;menuSync();
@@ -789,7 +874,7 @@ const hdA=()=>{const n=Object.keys(D).length,t=Object.values(D).reduce((a,d)=>a+
 const DAYL=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 /* Tab Settings: tanggal periode */
 function cfgBody(){const[y,m,d]=S.start.split('-').map(Number),op=(v,t,s)=>`<option value="${v}"${v==s?' selected':''}>${t}</option>`;
-return`${perCard()}<section class="pc"><div class="pc-h"><b>Tanggal mulai</b><small>Periode berjalan 14 hari dari tanggal ini</small></div><div class="cfg"><label>Tanggal<select id="cd" onchange="cfgSet()">${[...Array(31)].map((_,i)=>op(i+1,i+1,d)).join('')}</select></label><label>Bulan<select id="cm" onchange="cfgSet()">${MONL.map((n,i)=>op(i+1,n,m)).join('')}</select></label><label>Tahun<select id="cy" onchange="cfgSet()">${Array.from({length:Math.max(2040,y)-Math.min(2025,y)+1},(_,i)=>Math.min(2025,y)+i).map(v=>op(v,v,y)).join('')}</select></label></div><div class="pc-v"><b id="ch">${DAYL[new Date(y,m-1,d).getDay()]}, ${d} ${MONL[m-1]} ${y}</b><span class="ok" id="ck">${ico('ok',16)}Sesuai kalender</span></div></section>${isA()?impBox():''}`}
+return`${perCard()}<section class="pc"><div class="pc-h"><b>Tanggal mulai</b><small>Periode berjalan 14 hari dari tanggal ini</small></div><div class="cfg"><label>Tanggal<select id="cd" onchange="cfgSet()">${[...Array(31)].map((_,i)=>op(i+1,i+1,d)).join('')}</select></label><label>Bulan<select id="cm" onchange="cfgSet()">${MONL.map((n,i)=>op(i+1,n,m)).join('')}</select></label><label>Tahun<select id="cy" onchange="cfgSet()">${Array.from({length:Math.max(2040,y)-Math.min(2025,y)+1},(_,i)=>Math.min(2025,y)+i).map(v=>op(v,v,y)).join('')}</select></label></div><div class="pc-v"><b id="ch">${DAYL[new Date(y,m-1,d).getDay()]}, ${d} ${MONL[m-1]} ${y}</b><span class="ok" id="ck">${ico('ok',16)}Sesuai kalender</span></div></section>${isA()&&FBon?waBox():''}${isA()?impBox():''}`}
 function cfgSet(){const d=+$('#cd').value,m=+$('#cm').value,y=+$('#cy').value,t=new Date(y,m-1,d),v=t.getFullYear()==y&&t.getMonth()==m-1&&t.getDate()==d;
 $('#ch').textContent=v?DAYL[t.getDay()]+', '+d+' '+MONL[m-1]+' '+y:'–';$('#ck').className='ok'+(v?'':' no');$('#ck').innerHTML=v?ico('ok',16)+'Sesuai kalender':'Tanggal tidak valid';
 if(v){const n=iso(t);if(n<MIN_START){toast('Tanggal mulai paling awal 5 Des 2026',2500);draw();return}ensure(n);S.ps=n;draw()}}
@@ -802,17 +887,18 @@ ${Object.keys(D).map(k=>`<section class="dc ${k}"><div class="dc-h"><i>${ico(k,1
 config(){let b;if(S.tab=='config')b=cfgBody();
 
 else if(S.tab=='print')b=prBody();
-else b=`${hdA()}<div class="dvs">${vis().map(k=>`<button class="dv ${k}" onclick="go('div',{div:'${k}',wk:0})"><i>${ico(k,34)}</i><span class="tx"><b>${esc(D[k].t)}</b><span class="av">${avs(k)}<em>${D[k].st.length} STAFF</em></span></span><em class="go">${ico('chev',22)}</em></button>`).join('')}</div>`;
+else b=`${hdA()}${stBanner()}<div class="dvs">${vis().map(k=>`<button class="dv ${k}" onclick="go('div',{div:'${k}',wk:0})"><i>${ico(k,34)}</i><span class="tx"><b>${esc(D[k].t)}</b><span class="av">${avs(k)}<em>${D[k].st.length} STAFF</em></span></span><em class="go">${ico('chev',22)}</em></button>`).join('')}</div>`;
 return`${periodFull()}${tabs()}${b}`},
 jadwal(){return xv('gl','g')},
 /* Halaman divisi */
-div(){const k=S.div,t=D[k].t;return`${periodFull()}<div class="crumb"><a href="#" onclick="go('config',{tab:'admin'});return false" aria-label="Home">${ico('home',22)}</a><em></em><a href="#" onclick="go('config',{tab:'admin'});return false">Administrator</a><i>/</i><span>${t}</span></div>
+div(){const k=S.div,t=D[k].t;return`${periodFull()}<div class="crumb"><a href="#" onclick="go('config',{tab:'admin'});return false" aria-label="Home">${ico('home',22)}</a><em></em><a href="#" onclick="go('config',{tab:'admin'});return false">Administrator</a><i>/</i><span>${t}</span></div>${stBanner(S.start)}
 ${isA()?`<div class="seg">${vis().map(x=>`<button class="${x==k?'on':''}" onclick="go('div',{div:'${x}'})">${D[x].t}</button>`).join('')}</div>`:''}
 ${xv('adm','pv',k)}
-<div class="ab cp"><button class="btn gn" onclick="staff(-1)">${ico('plus',20)}TAMBAH STAFF</button><button class="btn gy" onclick="rstAsk()">${ico('rst',20)}RESET JADWAL</button><button class="btn dg" onclick="delList()">${ico('minus',20)}HAPUS STAFF</button></div>
+<div class="ab cp"><button class="btn gn" onclick="staff(-1)">${ico('plus',20)}TAMBAH STAFF</button><button class="btn gy" onclick="rstAsk()"${rstOk()?'':' disabled'}>${ico('rst',20)}RESET JADWAL</button><button class="btn dg" onclick="delList()">${ico('minus',20)}HAPUS STAFF</button></div>
 ${isA()?`<div class="ab cp g2" style="margin-top:8px"><button class="btn" onclick="genAsk()">${ico('dice',20)}GENERATE RANDOM SHIFT</button><button class="btn gy" onclick="genUndo()"${(UN[k]||[]).length?'':' disabled'}>${ico('undo',20)}UNDO GENERATE</button></div>`:''}
-<div class="ab cp" style="margin-top:8px"><button class="btn gn" onclick="saveCloud()">${ico('ok',20)}SIMPAN</button></div>`},
+<div class="ab cp" style="margin-top:8px"><button class="btn bl" onclick="saveCloud()">${ico('ok',20)}${rptOn()?'SIMPAN &amp; LAPORKAN':'SIMPAN'}</button></div>`},
 };
+V.approval=apView;
 /* Gambar halaman dan nav bawah */
 let _lv='',_sig='';
 function draw(){gate();if(S.view=='home'&&_lv!='home')S.sel=todayIdx();_lv=S.view;_sig=liveSig();$('#main').innerHTML=V[S.view]();const q=$('.rd-s');if(q)q.scrollLeft=Math.floor(S.sel/7)*q.clientWidth;const cur=S.view=='home'||S.view=='jadwal'?S.view:'config';
@@ -863,7 +949,7 @@ const impPk=l=>`<button class="btn w" onclick="$('#imf').click()">${ico('up',18)
 function impIn(){
 if(IM.st=='load')return impHd('Membaca file…',esc(IM.name))+`<div class="imp-ld"><span class="spn"></span>Mohon tunggu sebentar</div>`;
 if(IM.st=='err')return impHd('Import Excel','Tidak bisa dibaca')+`<div class="imp-e">${ico('x',16)}<span>${esc(IM.msg)}</span></div>`+impPk('Pilih file lain');
-if(IM.st=='done')return impHd('Berhasil diimpor','Jadwal sudah diperbarui')+`<div class="imp-ok">${ico('ok',16)}<span>${esc(IM.sum)}</span></div><button class="btn gn w" onclick="saveCloud()">${ico('ok',16)}SIMPAN</button><div class="imp-b"><button class="btn gy" onclick="impUndo()">${ico('rst',16)}Urungkan</button><button class="btn" onclick="impReset(1)">Import file lain</button></div><p class="imp-n">Urungkan mengembalikan jadwal ke kondisi sebelum impor, termasuk perubahan yang kamu buat sesudahnya.</p>`;
+if(IM.st=='done')return impHd('Berhasil diimpor','Jadwal sudah diperbarui')+`<div class="imp-ok">${ico('ok',16)}<span>${esc(IM.sum)}</span></div><button class="btn bl w" onclick="saveCloud()">${ico('ok',16)}SIMPAN</button><div class="imp-b"><button class="btn gy" onclick="impUndo()">${ico('rst',16)}Urungkan</button><button class="btn" onclick="impReset(1)">Import file lain</button></div><p class="imp-n">Urungkan mengembalikan jadwal ke kondisi sebelum impor, termasuk perubahan yang kamu buat sesudahnya.</p>`;
 if(IM.st=='prev')return impPrev();
 return impHd('Import Excel','Ambil jadwal dari file .xlsx')+impPk('Select File')+`<p class="imp-n">Bisa membaca file jadwal Excel: sheet Administrator (semua divisi) atau satu sheet per divisi. Tanggal mulai dibaca dari judul periode. Setelah diterapkan, tekan SIMPAN.</p>`}
 function impTot(){return IM.info.divisions.reduce((o,d)=>({s:o.s+d.staff,f:o.f+d.filled,c:o.c+d.cells}),{s:0,f:0,c:0})}
