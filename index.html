@@ -255,7 +255,8 @@ nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on
 #pr{display:none}
 #sv{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));display:none;text-align:center;z-index:9;pointer-events:none}
 #sv .btn{pointer-events:auto;box-shadow:0 4px 14px #0006;padding:0 18px}
-#bn{margin-left:auto;color:#e5252a;position:relative}#mb.nt{margin-left:0}#bn .bc{position:absolute;top:1px;right:0;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e5252a;color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;border:1.5px solid var(--bg);box-sizing:border-box;line-height:1}#bn svg{margin:4px 3px 0 0}
+.mw{margin-left:auto;position:relative;display:inline-grid;flex:none}.mw #mb{margin-left:0}
+#bn{position:absolute;top:11px;right:calc(100% - 13px);z-index:1;display:none;place-items:center;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#e5252a;color:#fff;font-size:9px;font-weight:700;line-height:1;border:1.5px solid var(--hd);box-sizing:border-box;pointer-events:none}#mb[aria-expanded=true]~#bn{visibility:hidden}
 .mi .nb{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e5252a;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .dv .aps{font-size:calc(11.5px*var(--u));color:var(--mute)}
 .stb{border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:calc(12.5px*var(--u))}.stb b{display:flex;align-items:center;gap:6px;font-size:calc(13px*var(--u))}.stb p{margin:0;line-height:1.4;overflow-wrap:anywhere}.stb small{color:var(--mute)}
@@ -308,7 +309,7 @@ body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav na
 </style>
 </head>
 <body>
-<div id="app"><header><div class="logo" id="lg"></div><b>California Pool &amp; Cafe</b><span class="badge" id="bd">Read Only</span><button type="button" class="mn" id="bn" aria-label="Schedules waiting for approval" style="display:none"></button><button type="button" class="mn" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="mnu"></button>
+<div id="app"><header><div class="logo" id="lg"></div><b>California Pool &amp; Cafe</b><span class="badge" id="bd">Read Only</span><span class="mw"><button type="button" class="mn" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="mnu"></button><span id="bn" aria-hidden="true"></span></span>
 <div id="mnu" role="menu" aria-hidden="true">
 <button type="button" class="mi" id="mlg" role="menuitem"></button><button type="button" class="mi" id="mlo" role="menuitem" style="display:none"></button><button type="button" class="mi" id="map" role="menuitem" style="display:none"></button><div class="ms"></div>
 <div class="mi" id="mth" role="menuitem" tabindex="0"><i class="mic" id="mti"></i><span class="mt"><strong>Appearance</strong><small id="mtm"></small></span><button type="button" class="tg" id="tg" aria-label="Ganti tema"><span class="pl"><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5.5" stroke-width="1.8"/><circle cx="12" cy="12" r="9.5" stroke-width="3" pathLength="24" stroke-dasharray=".3 .7"/></svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 4.5A8 8 0 1 0 19.5 16A7.2 7.2 0 0 1 11 4.5Z"/><path d="M17 2.5Q17 6 20.5 6Q17 6 17 9.5Q17 6 13.5 6Q17 6 17 2.5ZM21 9Q21 11.5 23.5 11.5Q21 11.5 21 14Q21 11.5 18.5 11.5Q21 11.5 21 9Z"/></svg><span class="kn"></span></span></button></div>
@@ -754,10 +755,10 @@ function ajRestore(){Object.keys(OV).forEach(id=>{const t=id.split('_')[0],k=doc
 if(PUB[id]){const j=JSON.parse(PUB[id]);o.h=j.h;o.st=j.st.map(p=>({n:p.n,s:[...p.s]}))}else o.st=o.st.map(p=>({n:p.n,s:Array(14).fill('-')}));
 BASE[t+'|'+k]=JSON.stringify(dm(o));delete OV[id]});Object.keys(AJ).forEach(i=>delete AJ[i]);WA={sv:'',mg:''}}
 /* Titik merah di ikon menu dan angka di pilihan Schedule Approval (hanya Admin) */
-function bell(){const n=isA()?apList().length:0,m=$('#map'),bn=$('#bn');$('#mb').classList.toggle('nt',n>0);bn.style.display=n>0?'':'none';bn.innerHTML=n>0?`${IBELL22}<span class="bc">${n}</span>`:'';
+function bell(){const n=isA()?apList().length:0,m=$('#map'),bn=$('#bn');bn.style.display=n>0?'grid':'none';bn.textContent=n>99?'99+':n;$('#mb').setAttribute('aria-label',n>0?'Menu, '+n+' schedules waiting for approval':'Menu');
 if(m){m.style.display=isA()?'':'none';const b=m.querySelector('.nb');if(b){b.textContent=n;b.style.display=n?'':'none'}}}
 /* Pesan WhatsApp setelah SIMPAN & LAPORKAN: dua tujuan (Supervisor dan Manager); pesan terisi, pengirim tinggal menekan Kirim */
-const msgTxt=(dv,ps)=>`Halo, jadwal kerja divisi ${dv} periode ${ps.map(perTxt).join(' dan ')} telah diperbarui dan menunggu persetujuan. Mohon dicek dan dikonfirmasi melalui website. Terima kasih.`;
+const msgTxt=(dv,ps)=>`Jadwal kerja divisi *${dv}* periode ${ps.map(p=>'_'+perTxt(p)+'_').join(' dan ')} telah diperbarui dan menunggu persetujuan.\n\nMohon *Check* dan *Confirm* melalui panel Admin di website, terima kasih.`;
 function waPop(dv,ps){WAM=msgTxt(dv,ps);const n=[['Supervisor',WA.sv],['Manager',WA.mg]].filter(x=>x[1]);
 open(`<h3 class="pt">Laporkan lewat WhatsApp</h3><p class="sub">Jadwal ${esc(dv)} sudah tersimpan dan menunggu persetujuan Admin. Kirim pemberitahuan ke:</p>${n.length?`<div class="wal">${n.map(([l,v])=>`<a class="btn gn" href="https://wa.me/${v}?text=${encodeURIComponent(WAM)}">${ico('wa',20)}${l}</a>`).join('')}</div>`:'<p class="sub">Nomor WhatsApp belum diatur. Minta Admin mengisinya di Settings.</p>'}<div style="display:flex;gap:8px;margin-top:8px"><button class="btn gy" style="flex:1" onclick="waCopy()">SALIN PESAN</button><button class="btn gy" style="flex:1" onclick="closeSheet()">NANTI SAJA</button></div>`)}
 function waCopy(){try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(WAM);else throw 0}catch(e){const t=document.createElement('textarea');t.value=WAM;t.style.cssText='position:fixed;left:-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}toast('Pesan disalin')}
@@ -830,7 +831,7 @@ function gate(){if(!U&&S.view!='home'&&S.view!='jadwal')S.view='home';if(S.view=
 const b=$('#bd');if(b)b.textContent=U?(isA()?'ADMIN':D[own()].t.toUpperCase()):'Read Only';menuSync();sv()}
 $('#mb').onclick=()=>menuOpen(!$('#mnu').classList.contains('open'));$('#mbk').onclick=()=>menuOpen(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')menuOpen(false)});
-$('#mlg').onclick=()=>{menuOpen(false);loginOpen()};$('#mlo').onclick=()=>{menuOpen(false);logOpen()};$('#map').onclick=()=>{menuOpen(false);go('approval',{ap:null})};$('#bn').onclick=()=>menuOpen(true);
+$('#mlg').onclick=()=>{menuOpen(false);loginOpen()};$('#mlo').onclick=()=>{menuOpen(false);logOpen()};$('#map').onclick=()=>{menuOpen(false);go('approval',{ap:null})};
 $('#mth').onclick=e=>{if(!e.target.closest('#tg'))$('#tg').click()};
 $('#mth').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();$('#tg').click()}};
 $('#mb').innerHTML=IH;menuSync();
