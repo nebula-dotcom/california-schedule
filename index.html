@@ -38,11 +38,11 @@ button,input,select{font:inherit;color:inherit}svg{flex:none}
 .btn{border:0;background:var(--pri);color:#fff;font-weight:600;font-size:calc(12.5px*var(--u));border-radius:9px;padding:0 12px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.w{width:100%}.btn.dg{background:#fde8ea;color:#b4232f}.btn.gn{background:#15803d}.btn.gy{background:#e5e7eb;color:#374151}
 /* Menu tab Home: Settings, Admin, Jadwal, Print */
-.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:4px}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:4px;overflow:hidden}
 .tb button{width:100%;min-width:0;border:0;background:none;min-height:42px;padding:0;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:5px;position:relative;font-size:calc(clamp(11px,3.3vw,12px)*var(--u));line-height:1;white-space:nowrap}
 .tb svg{display:block;flex:none}.tb span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .tb .ti{display:flex;align-items:center;justify-content:center;gap:5px;align-self:stretch;position:relative;min-width:0;font-style:normal}
-.tb button.on{color:var(--pri)}.tb button.on .ti::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--pri)}
+.tb button.on{color:var(--pri)}.tb button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--pri)}.tb button:focus-visible{outline-offset:-2px}
 
 /* Tab Administrator: daftar divisi */
 .hda{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 14px;padding-bottom:14px;border-bottom:1px solid #cfd8ec}
@@ -115,7 +115,7 @@ nav button.on{color:var(--pri);font-weight:600}nav button.on::after{content:"";p
 /* Tabel jadwal ala Excel */
 .xs{overflow:auto;-webkit-overflow-scrolling:touch;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .xw{width:max-content}
-.g{margin:0 -14px;--ox:0px}.g .xw{padding:0 14px 6px}
+.g{margin:16px -14px 0;--ox:0px}.g .xw{padding:0 14px 6px}
 .pv{background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:72vh;margin-bottom:10px;--ox:0px}.pv .xw{padding:8px}
 table.xt{border-collapse:separate;border-spacing:0;table-layout:fixed;width:auto;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:calc(10.5px*var(--u));line-height:1.1;color:#000;margin:0}
 .xt td{padding:0 3px;border:0;white-space:nowrap;overflow:hidden;text-overflow:clip;vertical-align:middle;box-sizing:border-box}
@@ -223,7 +223,7 @@ button.pr,a.pr{transform:scale(var(--ps));transition-duration:.09s;transition-ti
 [data-theme=light] .dc-s{background:#fafbfe}[data-theme=light] .dv .a.p{background:#eef1f8;color:#4a5673}
 [data-theme=light] .dc-c:not(.no){color:var(--pri);background:var(--soft)}
 .btn,.seg button.on,.rd-s button.on,.rd-s button.on b{color:#000}[data-theme=light] .btn,[data-theme=light] .seg button.on,[data-theme=light] .rd-s button.on,[data-theme=light] .rd-s button.on b{color:#fff}.btn.gn{color:#fff}.btn.dg{color:#b4232f}.btn.gy{color:#374151}
-nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on::after,.tb button.on .ti::after{background:var(--pt)}
+nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on::after,.tb button.on::after{background:var(--pt)}
 .pv:not(.pi),.g .xw{background:#fff}   /* pratinjau tabel tetap putih ala Excel; kartu info (.pi) ikut tema */
 .dc-c:not(.no){color:var(--k);background:var(--c)}
 :root .BAR{--t:#87d1ff1f;--b:#87d1ff40;--c:#87d1ff29;--k:#87d1ff}:root .FLOOR{--t:#7dff951f;--b:#7dff9540;--c:#7dff9529;--k:#7dff95}:root .CASHIER{--t:#dcafc31f;--b:#dcafc340;--c:#dcafc329;--k:#dcafc3}:root .KITCHEN{--t:#ffbc5e1f;--b:#ffbc5e40;--c:#ffbc5e29;--k:#ffbc5e}
@@ -379,7 +379,8 @@ $('#tg').onclick=async()=>{$('#tg').blur();const r=document.documentElement,t=r.
 try{localStorage.jt=t}catch(e){}menuSync()};
 /* Simpan dan gambar ulang tab */
 function rx(){persist();close();const o=$('.xs'),l=o?o.scrollLeft:0,t=o?o.scrollTop:0,y=scrollY;draw();const n=$('.xs');if(n){n.scrollLeft=l;n.scrollTop=t}scrollTo(0,y)}
-function setS(i,j,c){D[S.div].st[i].s[j]=c;rx()}
+/* Libur, Izin, dan Sakit hanya bisa dipilih dan diubah oleh Admin */
+function setS(i,j,c){if(!isA()&&('LIK'.includes(c)||'LIK'.includes(D[S.div].st[i].s[j])))return;D[S.div].st[i].s[j]=c;rx()}
 /* Popup Jam kerja */
 function hrs(q){if(!isA())return;const v=D[S.div].h[q],m=v.match(/(\d{1,2})[.:](\d{2})\s*[–-]\s*(\d{1,2})[.:](\d{2})/),p=n=>String(n).padStart(2,'0');
 open(`<h3 class="pt">Jam kerja ${SH[q][0]}</h3>`+(q=='L'?`<input type="text" id="h1" value="${esc(v)}">`:`<div style="display:flex;gap:8px"><input type="time" id="h1" value="${m?p(m[1])+':'+m[2]:'09:00'}"><input type="time" id="h2" value="${m?p(m[3])+':'+m[4]:'17:00'}"></div>`)+`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1" onclick="saveH('${q}')">Simpan</button><button class="btn dg" onclick="clrH('${q}')">Kosongkan</button></div>`)}
@@ -391,18 +392,22 @@ function saveS(i){const n=$('#nm').value.trim();if(!n)return;if(i<0)D[S.div].st.
 function delS(i){D[S.div].st.splice(i,1);rx()}
 
 /* Generate Random Shift: mulai (fungsi murni, tidak menyentuh tampilan) */
-/* m = minimal orang per shift, nw = libur tidak boleh Sabtu/Minggu */
+/* Aturan: posisi Libur (L) di jadwal TETAP dan tidak diacak; Izin/Sakit tidak dihitung. Hari kerja dibagi blok 3 hari, tiap blok shift berbeda (acak), boleh maju berapa pun tetapi mundur hanya 1 shift (Malam tidak langsung ke Pagi) */
+/* m = minimal orang per shift, nw = libur baru tidak boleh Sabtu/Minggu (hanya untuk staff yang belum punya Libur) */
 const GN={BAR:{m:1,nw:1},FLOOR:{m:2,nw:0},KITCHEN:{m:2,nw:0},CASHIER:{m:1,nw:1}};
 const gRange=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o};
 const gShuf=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gComb=(a,k)=>k==0?[[]]:a.flatMap((x,i)=>gComb(a.slice(i+1),k-1).map(t=>[x,...t]));
+/* Pindah antar blok: shift harus berganti; boleh maju (Pagi→Siang→Malam, termasuk loncat), mundur hanya 1 (Malam→Pagi dilarang). Bila di antara dua blok ada hari libur (gap), boleh pindah ke mana saja */
+const gTr=(p,c,gap)=>!p||(p!=c&&(gap||!(p=='R'&&c=='P')));
+let GRD=.7;const gSig=rw=>rw.map(x=>x.join('')).join('|');
 /* Ekor periode lalu satu staff (kode shift sampai kemarin): sisa hari kerja berturut-turut, shift terakhir, hitungan shift */
 function gTail(t){if(!t||!t.length||t[t.length-1]=='-')return null;
 let s=0;for(let i=t.length-1;i>=0&&'PSR'.includes(t[i]);i--)s++;
 let pb=null;for(let i=t.length-1;i>=0;i--)if('PSR'.includes(t[i])){pb=t[i];break}
 const cnt={P:0,S:0,R:0};for(const c of t)if(c in cnt)cnt[c]++;
 return{s,last:s?t[t.length-1]:null,pb,cnt}}
-/* Pilihan hari libur satu staff: 1 libur per minggu, kerja berturut-turut maksimal 6 hari (termasuk sisa periode lalu) */
+/* Pilihan hari libur BARU satu staff (fx = Libur yang sudah ada, tidak diubah): 1 libur per minggu, kerja berturut-turut maksimal 6 hari (termasuk sisa periode lalu) */
 function gOpts(fx,gMin,gMax,nw,we,h,lim=6){
 const s0=h?Math.min(h.s,lim):0;
 const ok=d=>!fx.has(d)&&!(nw&&we[d]);
@@ -415,29 +420,45 @@ if(p!==null&&q!==null&&(q-p<gMin||q-p>gMax))continue;
 if(adj(L)||!runsOk(new Set([...fx,...L])))continue;
 out.push(L)}
 if(!out.length){const c=gRange(0,13).filter(ok);
-for(let k=1;k<=3&&!out.length;k++)for(const L of gComb(c,k)){if(!adj(L)&&runsOk(new Set([...fx,...L]))){out.push(L);if(out.length>=60)break}}}
+for(let k=0;k<=3&&!out.length;k++)for(const L of gComb(c,k)){if(!adj(L)&&runsOk(new Set([...fx,...L]))){out.push(L);if(out.length>=60)break}}}
 return out}
-/* Pilih libur semua staff acak, maksimal cap orang libur per hari */
-function gPick(opts,cap,r,pf,bo){const used=Array(14).fill(0),res=[];
+/* Pilih libur baru semua staff acak, maksimal cap orang libur per hari (b0 = jumlah libur tetap per hari) */
+function gPick(opts,cap,r,pf,bo,b0){const used=b0?b0.slice():Array(14).fill(0),res=[];
 for(const i of gShuf(opts.map((_,i)=>i),r)){
 const c=opts[i].filter(L=>L.every(d=>used[d]<cap));if(!c.length)return null;
 const w=c.map(L=>(L.length==2&&L[1]-L[0]==7?(bo>100?1e3:3):1)*(pf&&pf[i]!=null&&L[0]===pf[i]?bo:1));let t=r()*w.reduce((a,b)=>a+b,0),k=0;
 while(k<c.length-1&&(t-=w[k])>=0)k++;
 res[i]=c[k];c[k].forEach(d=>used[d]++)}
 return res}
-/* Blok kerja: deretan hari kerja tanpa libur; satu blok = satu shift. Blok pertama yang menyambung dari periode lalu dikunci */
-function gSegs(offs,hist){const o=[];offs.forEach((O,i)=>{let a=-1;for(let d=0;d<=14;d++){if(d<14&&!O.has(d)){if(a<0)a=d}else if(a>=0){const g={i,a,b:d-1};if(a==0&&hist&&hist[i]&&hist[i].s>0)g.fixed=hist[i].last;o.push(g);a=-1}}});return o}
-/* Minimal orang per shift pada satu hari; lv = tingkat pelonggaran */
+/* Blok kerja: deretan hari kerja tanpa libur dibagi blok 3 hari (sisa 1 hari digabung ke blok sebelumnya); satu blok = satu shift.
+   Blok yang menyambung dari periode lalu hanya dikunci sisanya saja. g.p = blok sebelumnya staff yang sama, g.ps = shift terakhir periode lalu */
+function gSegs(offs,hist){const o=[];offs.forEach((O,i)=>{const h=hist&&hist[i];let prev=null;
+for(let d=0,a=-1;d<=14;d++){if(d<14&&!O.has(d)){if(a<0)a=d;continue}
+if(a<0)continue;
+const b=d-1,s0=a==0&&h&&h.s>0?h.s:0,run=[];let x=a;
+if(s0%3){const n=Math.min(3-s0%3,b-a+1);run.push({i,a:x,b:x+n-1,fixed:h.last});x+=n}
+while(x<=b){const n=Math.min(3,b-x+1);run.push({i,a:x,b:x+n-1});x+=n}
+if(run.length>1){const l=run[run.length-1];if(l.a==l.b){run.pop();run[run.length-1].b=l.b}}
+run.forEach(g=>{g.p=prev;g.ps=prev?null:(h&&h.pb)||null;g.gap=prev?g.a-prev.b>1:!!(h&&h.pb&&(h.s==0||g.a>0));prev=g;o.push(g)});
+a=-1}});
+return o}
+/* Minimal orang per shift pada satu hari; lv = pelonggaran (target 2 orang turun jadi minimal 1 orang per shift) */
 const gReq=(key,m,w,lv)=>{if(key=='CASHIER')return w>=2?{P:lv>0?0:1,S:0,R:1}:{P:0,S:0,R:w?1:0};
-const q=Math.max(0,Math.min(m,Math.floor(w/3))-lv);return{P:q,S:q,R:q}};
+const f=Math.min(m,Math.floor(w/3)),q=Math.max(Math.min(1,f),f-lv);return{P:q,S:q,R:q}};
 /* Cari pembagian shift per blok; kekurangan orang per shift maksimal bud (jumlah seluruh hari), dipangkas lebih awal */
-function gDfs(segs,w,req,r,cap,want,bud){
+function gDfs(segs,w,req,r,cap,want,bud,opt=['P','S','R'],tr=gTr){
+segs.forEach((g,k)=>{g.k=k});
 const cnt=gRange(0,13).map(()=>({P:0,S:0,R:0})),rem=w.slice(),lb=Array(14).fill(0),as=[],out=[];let nodes=0,tot=0;
 const upd=(a,b)=>{for(let d=a;d<=b;d++){const q=req[d],c=cnt[d],df=Math.max(0,q.P-c.P)+Math.max(0,q.S-c.S)+Math.max(0,q.R-c.R),m=Math.max(0,df-rem[d]);tot+=m-lb[d];lb[d]=m}return tot<=bud};
 (function rec(k){if(out.length>=want||nodes>cap)return;
 if(k==segs.length){out.push({as:as.slice(),df:tot});return}
-const g=segs[k];
-for(const c of(g.fixed?[g.fixed]:gShuf(['P','S','R'],r))){nodes++;as[k]=c;
+const g=segs[k],pr=g.p?as[g.p.k]:g.ps;
+let cs=g.fixed?[g.fixed]:gShuf(opt.slice(),r);
+/* sering pilih shift yang paling kekurangan orang pada hari-hari blok ini (tetap acak agar hasil bervariasi) */
+if(cs.length>1&&r()<GRD){const nd=c=>{let t=0;for(let d=g.a;d<=g.b;d++)t+=Math.max(0,req[d][c]-cnt[d][c]);return t+r()*.9};cs=cs.map(c=>[nd(c),c]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])}
+for(const c of cs){
+if(!g.fixed&&!tr(pr,c,g.gap))continue;
+nodes++;as[k]=c;
 const sv=lb.slice(g.a,g.b+1),st0=tot;
 for(let d=g.a;d<=g.b;d++){cnt[d][c]++;rem[d]--}
 if(upd(g.a,g.b))rec(k+1);
@@ -445,26 +466,26 @@ for(let d=g.a;d<=g.b;d++){cnt[d][c]--;rem[d]++}
 sv.forEach((v,j)=>{lb[g.a+j]=v});tot=st0;
 if(out.length>=want||nodes>cap)return}})(0);
 return out}
-/* Nilai hasil: makin kecil makin baik (jumlah Pagi/Siang/Malam seimbang termasuk periode lalu, hindari shift sama dua blok berturut-turut) */
-function gScore(rows,segs,as,hist){let sc=0;
+/* Nilai hasil: makin kecil makin baik (jumlah Pagi/Siang/Malam seimbang per staff, termasuk periode lalu) */
+function gScore(rows,hist){let sc=0;
 for(const c of 'PSR'){const t=rows.map((x,i)=>x.filter(v=>v==c).length+(hist&&hist[i]?hist[i].cnt[c]:0)),m=t.reduce((a,b)=>a+b,0)/t.length;sc+=t.reduce((a,b)=>a+(b-m)**2,0)/t.length}
-const last={};if(hist)hist.forEach((h,i)=>{if(h&&!h.s)last[i]=h.pb});
-segs.forEach((g,k)=>{if(last[g.i]==as[k])sc+=3;last[g.i]=as[k]});
 return sc}
 function gRows(st,offs,L,segs,as){
 const rows=st.map((p,i)=>gRange(0,13).map(d=>L[i].includes(d)?'L':offs[i].has(d)?p.s[d]:null));
 segs.forEach((g,k)=>{for(let d=g.a;d<=g.b;d++)rows[g.i][d]=as[k]});
 return rows}
-/* Cashier 2 orang: yang jaga sendirian wajib Malam; bila berdua, satu Pagi satu Malam. Shift berganti setelah libur (urutan libur bergantian tiap minggu, jarak libur 6-8 hari). Pindah shift tanpa libur hanya jalan terakhir dan hanya boleh maju ke Malam */
-function gCash2(st,fx,we,r,hist){
+/* Cashier 2 orang: yang jaga sendirian wajib Malam; bila berdua, satu Pagi satu Malam. Libur yang sudah ada tidak diubah. Pindah shift tanpa libur hanya boleh maju ke Malam. avoid = pola yang dihindari (jadwal sekarang) */
+function gCash2(st,fx,we,r,hist,avoid){
 const h0=hist&&hist[0],h1=hist&&hist[1];
-const o=[gOpts(fx[0],6,8,1,we,h0,7),gOpts(fx[1],6,8,1,we,h1,7)];let best=null,bc=1e9;
+const o=[gOpts(fx[0],6,8,1,we,h0,7),gOpts(fx[1],6,8,1,we,h1,7)];
 const okT=(p,x)=>!p||p==x||x=='R',chg=(p,x)=>p&&p!=x?1:0;
+const run=av=>{let best=null,bc=1e9;
 for(const La of o[0])for(const Lb of o[1]){
 const off=[new Set([...fx[0],...La]),new Set([...fx[1],...Lb])],ass=[];
 (function rec(d,pa,pb,cost,sw,ra,rb){
 if(cost>bc)return;
-if(d==14){const t=cost+Math.abs(ra-rb)*1.5+r()*.5;if(t<bc){bc=t;best={La,Lb,sw,ass:ass.map(x=>x.slice())}}return}
+if(d==14){if(av&&[0,1].map(i=>gRange(0,13).map(x=>(i?Lb:La).includes(x)?'L':fx[i].has(x)?st[i].s[x]:ass[x][i]).join('')).join('|')==av)return;
+const t=cost+Math.abs(ra-rb)*1.5+r()*.5;if(t<bc){bc=t;best={La,Lb,sw,ass:ass.map(x=>x.slice())}}return}
 const a=!off[0].has(d),b=!off[1].has(d);
 if(!a&&!b){ass[d]=[null,null];rec(d+1,null,null,cost+100,sw,ra,rb);return}
 if(a!=b){const pv=a?pa:pb,c=chg(pv,'R');ass[d]=a?['R',null]:[null,'R'];
@@ -473,39 +494,47 @@ for(const[x,y]of[['P','R'],['R','P']]){
 if(!okT(pa,x)||!okT(pb,y))continue;
 const c=chg(pa,x)+chg(pb,y);ass[d]=[x,y];rec(d+1,x,y,cost+c*20,sw+c,ra+(x=='R'?1:0),rb+(y=='R'?1:0))}
 })(0,h0&&h0.s>0?h0.last:null,h1&&h1.s>0?h1.last:null,0,0,h0?h0.cnt.R:0,h1?h1.cnt.R:0)}
-return best?{best,bc}:null}
-/* Hasil: {rows, notes} atau {err}; st = staff divisi, we = penanda Sabtu/Minggu 14 hari, hist = ekor periode lalu per staff (gTail) atau null */
-function genRandom(key,st,we,r=Math.random,hist=null){
+return best?{best,bc}:null};
+return(avoid&&run(avoid))||run('')}
+/* Hasil: {rows, notes} atau {err}; st = staff divisi (s berisi 'L' untuk libur tetap, selain itu '-'), we = penanda Sabtu/Minggu 14 hari, hist = ekor periode lalu per staff (gTail) atau null, avoid = pola jadwal sekarang yang dihindari */
+function genRandom(key,st,we,r=Math.random,hist=null,avoid=''){
 const n=st.length;if(!n)return{err:'Belum ada staff.'};
 const cfg=GN[key]||{m:1,nw:0};
-const fx=st.map(p=>new Set(p.s.map((x,d)=>x=='I'||x=='K'?d:-1).filter(d=>d>=0)));
+const fx=st.map(p=>new Set(p.s.map((x,d)=>x=='L'?d:-1).filter(d=>d>=0)));
+const b0=gRange(0,13).map(d=>fx.filter(F=>F.has(d)).length),ca=key=='CASHIER',opt=ca?['P','R']:['P','S','R'],tr=ca?(()=>true):gTr;/* Cashier hanya Pagi/Malam, boleh bolak-balik; tetap di shift yang sama hanya dipilih bila perlu (sedikit penalti) */
 const solve=hs=>{const notes=[];let rows=null;
-if(key=='CASHIER'&&n==2){const c=gCash2(st,fx,we,r,hs);
+if(key=='CASHIER'&&n==2){const c=gCash2(st,fx,we,r,hs,avoid);
 if(c){const{best,bc}=c;
 rows=st.map((p,i)=>{const l=i?best.Lb:best.La;return gRange(0,13).map(d=>l.includes(d)?'L':fx[i].has(d)?p.s[d]:best.ass[d][i])});
 if(bc>=100)notes.push('Ada hari tanpa Cashier yang bertugas.');
 else if(best.sw>0)notes.push('Aturan Cashier (yang jaga sendirian harus Malam) hanya bisa dipenuhi dengan '+best.sw+'× pindah shift ke Malam tanpa libur.')}}
-if(!rows){const cap0=Math.max(1,Math.ceil(n/(cfg.nw?5:7))),opts=st.map((_,i)=>gOpts(fx[i],6,7,cfg.nw,we,hs&&hs[i])),pf=st.map((_,i)=>hs&&hs[i]?6-Math.min(hs[i].s,6):null);
+if(!rows){const cap0=Math.max(1,Math.ceil(n/(cfg.nw?5:7)),...b0),opts=st.map((_,i)=>gOpts(fx[i],6,7,cfg.nw,we,hs&&hs[i])),pf=st.map((_,i)=>hs&&hs[i]?6-Math.min(hs[i].s,6):null);
 /* Apakah periode berikutnya masih bisa menyambung dari jadwal ini tanpa melanggar aturan */
 const look=rw=>{const h2=rw.map(x=>gTail(x.join('')));
 const o2=st.map((_,i)=>gOpts(new Set(),6,7,cfg.nw,we,h2[i])),p2=h2.map(h=>h?6-Math.min(h.s,6):null),L2=gPick(o2,cap0,r,p2,1e6);if(!L2)return false;
 const offs=L2.map(l=>new Set(l)),segs=gSegs(offs,h2).sort((a,b)=>a.a-b.a),w=gRange(0,13).map(d=>offs.filter(O=>!O.has(d)).length);
-return gDfs(segs,w,w.map(x=>gReq(key,cfg.m,x,0)),r,3000,1,0).length>0};
-let best=null;
-for(const[cp,bud]of[[cap0,0],[cap0,1],[cap0,2],[cap0,4],[cap0+1,4],[cap0+1,12]]){if(best)break;const t0=Date.now(),cands=[];
+return gDfs(segs,w,w.map(x=>gReq(key,cfg.m,x,0)),r,3000,1,0,opt,tr).length>0};
+const pick=cs=>{cs.forEach(c=>{if(!look(c.rw))c.sc+=40});const m=Math.min(...cs.map(c=>c.sc)),pool=cs.filter(c=>c.sc<=m+2);return pool[Math.floor(r()*pool.length)]};
+let best=null,fb=null;
+/* [maks libur per hari, kekurangan shift yang ditoleransi, pelonggaran target]; tahap lebih longgar dipakai bila tahap ketat tidak punya pola yang berbeda dari jadwal sekarang */
+const tiers=[];for(const[cp,bud,l0]of[[cap0,0,0],[cap0,0,1],[cap0,1,0],[cap0,1,1],[cap0,2,1],[cap0,4,1],[cap0+1,4,1],[cap0+1,12,1]]){const lv=ca||cfg.m<2?0:l0;if(!tiers.some(t=>t[0]==cp&&t[1]==bud&&t[2]==lv))tiers.push([cp,bud,lv])}
+for(const[cp,bud,lv]of tiers){if(best)break;const t0=Date.now(),cands=[];
 for(let at=0;at<80&&cands.length<40&&Date.now()-t0<300;at++){
-const Lc=gPick(opts,cp,r,pf,at==0?1e6:at<10?50:6);if(!Lc)continue;
+const Lc=gPick(opts,cp,r,pf,at==0?1e6:at<10?50:6,b0);if(!Lc)continue;
 const offs=st.map((_,i)=>new Set([...fx[i],...Lc[i]]));
 const segs=gShuf(gSegs(offs,hs),r).sort((a,b)=>a.a-b.a);
-const w=gRange(0,13).map(d=>offs.filter(O=>!O.has(d)).length),req=w.map(x=>gReq(key,cfg.m,x,0));
-for(const o of gDfs(segs,w,req,r,5000,4,bud)){const rw=gRows(st,offs,Lc,segs,o.as);
+const w=gRange(0,13).map(d=>offs.filter(O=>!O.has(d)).length),req=w.map(x=>gReq(key,cfg.m,x,lv));
+for(const o of gDfs(segs,w,req,r,5000,4,bud,opt,tr)){const rw=gRows(st,offs,Lc,segs,o.as);
 const ov=gRange(0,13).reduce((a,d)=>a+Math.max(0,Lc.filter(l=>l.includes(d)).length-cap0),0),sh=key=='CASHIER'?0:gRange(0,13).reduce((a,d)=>{const c={P:0,S:0,R:0};rw.forEach(x=>{if(x[d] in c)c[x[d]]++});return a+Math.max(0,cfg.m-c.P)+Math.max(0,cfg.m-c.S)+Math.max(0,cfg.m-c.R)},0);
-cands.push({rw,df:o.df,sc:gScore(rw,segs,o.as,hs)+100*ov+5*sh+200*o.df})}}
-if(cands.length){cands.forEach(c=>{if(!look(c.rw))c.sc+=40});const m=Math.min(...cands.map(c=>c.sc)),pool=cands.filter(c=>c.sc<=m+2);best=pool[Math.floor(r()*pool.length)]}}
+const stay=ca?segs.reduce((a,g,k)=>a+(!g.fixed&&(g.p?o.as[g.p.k]:g.ps)==o.as[k]?1:0),0):0;
+cands.push({rw,df:o.df,sg:avoid?gSig(rw):'',sc:gScore(rw,hs)+100*ov+5*sh+200*o.df+stay})}}
+if(cands.length){const pl=avoid?cands.filter(c=>c.sg!=avoid):cands;if(avoid&&!pl.length){fb=fb||cands;continue}best=pick(pl)}}
+if(!best&&fb)best=pick(fb);/* hanya ada satu pola: sama dengan jadwal sekarang */
 if(!best)return null;
 rows=best.rw;if(key=='CASHIER'&&best.df)notes.push('Aturan Cashier (Pagi dan Malam masing-masing minimal 1 bila bekerja berdua) tidak terpenuhi pada '+best.df+' shift.')}
+if(rows.some((x,i)=>x.filter(c=>c=='L').length>Math.max(fx[i].size,2)))notes.push('Libur tambahan dibuat untuk staff yang dengan Libur sekarang bekerja lebih dari 6 hari berturut-turut.');
 if(key!='CASHIER'){const bad=gRange(0,13).filter(d=>{const c={P:0,S:0,R:0};rows.forEach(x=>{if(x[d] in c)c[x[d]]++});return c.P<cfg.m||c.S<cfg.m||c.R<cfg.m});
-if(bad.length)notes.push('Target '+cfg.m+' orang per shift tidak tercapai pada '+bad.length+' hari karena staff yang tersedia terbatas (libur, Izin, atau Sakit).')}
+if(bad.length)notes.push('Target '+cfg.m+' orang per shift tidak tercapai pada '+bad.length+' hari karena staff yang tersedia terbatas (libur).')}
 return{rows,notes}};
 const has=hist&&hist.some(Boolean);
 let res=solve(has?hist:null);
@@ -514,7 +543,7 @@ return res||{err:'Belum menemukan pola yang cocok. Coba lagi.'}}
 /* Generate Random Shift: selesai */
 
 /* Riwayat periode lalu (maksimal 4 periode) dan tumpukan Undo per divisi (maksimal 5), ikut tersimpan di state aplikasi */
-let PV=[],UN={},GD={};  /* GD: divisi yang jadwal periode ini hasil Generate (bukan periode lalu) */
+let PV=[],UN={};
 const dayN=s=>Math.round(new Date(s+'T00:00:00Z')/864e5);
 const cur=()=>({start:S.start,divisions:Object.keys(D).map(k=>({key:k,title:D[k].t,hours:D[k].h,staff:D[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}))});
 const sigOf=c=>JSON.stringify(c.divisions.map(v=>v.staff));
@@ -524,7 +553,9 @@ const sg=sigOf(c);if(PV.some(x=>sigOf(x)==sg))return;
 PV=PV.filter(x=>x.start!=c.start);PV.push(c);if(PV.length>4)PV.shift()}
 function setStart(n){if(!n||n==S.start)return;if(n<MIN_START){toast('Tanggal mulai paling awal 5 Des 2026',2500);return}snapPrev();S.start=n;persist()}
 /* Periode lalu yang tepat sebelum tanggal mulai sekarang: {snap, k} dengan k = jumlah hari yang diketahui */
-function gPrevFor(){const n=dayN(S.start);let b=null,bk=99;PV.forEach(x=>{const kk=n-dayN(x.start);if(kk>=1&&kk<=14&&kk<bk){b=x;bk=kk}});return b?{snap:b,k:bk}:null}
+function gPrevFor(){const pt=addD(S.start,-14),o=ALL[pt];
+if(o&&Object.keys(o).some(k=>o[k].st.some(p=>/[PSR]/.test(p.s.join('')))))return{snap:{start:pt,divisions:Object.keys(o).map(k=>({key:k,title:o[k].t,hours:o[k].h,staff:o[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}))},k:14};
+const n=dayN(S.start);let b=null,bk=99;PV.forEach(x=>{const kk=n-dayN(x.start);if(kk>=1&&kk<=14&&kk<bk){b=x;bk=kk}});return b?{snap:b,k:bk}:null}
 function gHist(key){const p=gPrevFor();if(!p)return null;const v=p.snap.divisions.find(x=>x.key==key);if(!v)return null;
 const h=D[key].st.map(s=>{const m=v.staff.find(x=>x.name==s.n);return m?gTail(m.shifts.slice(0,p.k)):null});
 return h.some(Boolean)?h:null}
@@ -545,29 +576,26 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>alignBtns(
 
 /* Tombol Generate Random Shift dan Undo Generate */
 const gPer=()=>{const a=days(),s=a[0].d,e=a[13].d;return s.getDate()+' '+MON[s.getMonth()]+' – '+e.getDate()+' '+MON[e.getMonth()]+' '+e.getFullYear()};
-/* Jadwal yang sudah ada dianggap periode sebelumnya bila belum ada salinan periode lalu yang tepat sebelum tanggal mulai */
-function gEnsurePrev(){if(gPrevFor())return;const c=cur();c.divisions.forEach(v=>{if(GD[S.start+'|'+v.key])v.staff.forEach(x=>{x.shifts='-'.repeat(14)})});if(!c.divisions.some(v=>v.staff.some(x=>/[PSR]/.test(x.shifts))))return;
-const t=new Date(S.start+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-14);c.start=t.toISOString().slice(0,10);
-const sg=sigOf(c);PV=PV.filter(x=>x.start!=c.start&&sigOf(x)!=sg);PV.push(c);if(PV.length>4)PV.shift()}
 function genAsk(){if(!isA())return;const k=S.div,d=D[k];if(!d.st.length){toast('Belum ada staff');return}
-open(`<h3 class="pt">Generate shift ${esc(d.t)}</h3><p class="sub">Jadwal ${esc(d.t)} periode ${gPer()} dibuat ulang secara acak!</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="genDiv()">Generate</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
-function genDiv(){if(!isA())return;const k=S.div,d=D[k];gEnsurePrev();
-const base=d.st.map(p=>({n:p.n,s:Array(14).fill('-')})),hs=gHist(k),wk=days().map(x=>x.we),now=d.st.map(p=>p.s.join('')).join('|'),same=q=>q.rows.map(x=>x.join('')).join('|')==now;
-let r;for(let t=0;t<8;t++){r=genRandom(k,base,wk,Math.random,hs);if(r.err||!same(r))break}
+open(`<h3 class="pt">Generate shift ${esc(d.t)}</h3><p class="sub">Pagi, Siang, dan Malam ${esc(d.t)} periode ${gPer()} dibuat ulang secara acak. Hari Libur tetap di tempatnya; Izin dan Sakit tidak dihitung (ikut terganti).</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="genDiv()">Generate</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
+function genDiv(){if(!isA())return;const k=S.div,d=D[k];
+/* hanya Libur yang dipertahankan; sel lain dikosongkan lalu diacak ulang */
+const base=d.st.map(p=>({n:p.n,s:p.s.map(x=>x=='L'?'L':'-')})),hs=gHist(k),wk=days().map(x=>x.we),now=d.st.map(p=>p.s.join('')).join('|');
+const r=genRandom(k,base,wk,Math.random,hs,now);
 if(r.err){close();toast(r.err);return}
-const dup=same(r);if(dup)r.notes.push('Hanya ada satu pola yang memenuhi semua aturan dan sambungan dari periode lalu, jadi hasilnya sama dengan jadwal sebelumnya.');
+if(r.rows.map(x=>x.join('')).join('|')==now)r.notes.push('Dengan Libur yang tetap (dan sambungan dari periode lalu), hanya ada satu pola yang memenuhi semua aturan, jadi hasilnya sama dengan jadwal sebelumnya. Untuk ikut mengacak Libur, ubah dulu sel Libur menjadi Kosong.');
 else{(UN[k]=UN[k]||[]).push(d.st.map(p=>({name:p.n,shifts:p.s.join('')})));if(UN[k].length>5)UN[k].shift();
-d.st.forEach((p,i)=>{p.s=r.rows[i]});GD[S.start+'|'+k]=1}
+d.st.forEach((p,i)=>{p.s=r.rows[i]})}
 rx();
 if(r.notes.length)open(`<h3 class="pt">Catatan jadwal ${esc(d.t)}</h3><p class="sub">${r.notes.map(esc).join('<br><br>')}</p><button class="btn w" onclick="closeSheet()">OK</button>`);
 else toast('Shift '+d.t+' diacak')}
 /* Kembalikan shift divisi ke kondisi sebelum Generate terakhir; staff yang namanya tidak ada di salinan tidak diubah */
 function genUndo(){if(!isA())return;const k=S.div,d=D[k],u=UN[k]||[];if(!u.length){toast('Belum ada Generate yang bisa di-undo');return}
-const snap=u.pop();d.st.forEach(p=>{const m=snap.find(x=>x.name==p.n);if(m)p.s=[...m.shifts]});if(!u.length)delete GD[S.start+'|'+k];rx();
+const snap=u.pop();d.st.forEach(p=>{const m=snap.find(x=>x.name==p.n);if(m)p.s=[...m.shifts]});rx();
 toast('Shift '+d.t+' dikembalikan'+(u.length?' ('+u.length+' undo tersisa)':''))}
 /* Tombol Reset Jadwal */
-function rstAsk(){open(`<h3 class="pt">Reset jadwal ${esc(D[S.div].t)}?</h3><p class="sub">${isA()?'Semua shift dan jam kerja divisi ini dikosongkan.':'Semua shift divisi ini dikosongkan. Jam kerja tidak berubah.'}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="rstDiv()">Reset</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
-function rstDiv(){const d=D[S.div];delete GD[S.start+'|'+S.div];d.st.forEach(p=>{p.s=Array(14).fill('-')});if(isA())d.h={P:'',S:'',R:'',L:'Tidak bertugas'};rx()}
+function rstAsk(){open(`<h3 class="pt">Reset jadwal ${esc(D[S.div].t)}?</h3><p class="sub">${isA()?'Semua shift dan jam kerja divisi ini dikosongkan.':'Shift Pagi, Siang, dan Malam divisi ini dikosongkan. Libur, Izin, Sakit, dan jam kerja tidak berubah.'}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="rstDiv()">Reset</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
+function rstDiv(){const d=D[S.div];d.st.forEach(p=>{p.s=isA()?Array(14).fill('-'):p.s.map(x=>'LIK'.includes(x)?x:'-')});if(isA())d.h={P:'',S:'',R:'',L:'Tidak bertugas'};rx()}
 /* Tombol Hapus Staff */
 function delList(){const l=D[S.div].st;open(`<h3 class="pt">Hapus staff</h3>${l.length?`<div class="dl">${l.map((p,i)=>`<button class="btn dg w" onclick="delAsk(${i})">${esc(p.n)}</button>`).join('')}</div>`:'<p class="sub">Belum ada staff.</p>'}`)}
 function delAsk(i){open(`<h3 class="pt">Hapus ${esc(D[S.div].st[i].n)}?</h3><p class="sub">Jadwal staff ini ikut terhapus.</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="delS(${i})">Ya, hapus</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
@@ -632,7 +660,7 @@ const bd=(x,T,M)=>x.nb?'':(x.nr?'':`border-right:${x.fr?M:T} solid ${LN};`)+`bor
 
 function bar(x,T,M){const s=`background:${x.bg};color:${x.fg};font-weight:${x.b?700:400};`;
 return`<td colspan="2" class="fz sp bx" style="${s}font-size:calc(${x.fs}px*var(--ub));left:var(--ox);${bd({...x,nr:1},T,M)}"><span class="bl">${esc(x.t)}</span></td><td colspan="${x.cs-2}" style="${s}${bd({...x,fl:0},T,M)}"></td>`}
-const edx=(M,x)=>{if(!M.ed||!x.ed||(x.ed.t=='h'&&!isA()))return['','',''];const o=x.ed;return[' ed',o.t=='n'?` onclick="staff(${o.i})"`:o.t=='h'?` onclick="hrs('${o.q}')"`:'',o.t=='s'?`<select class="ds" aria-label="Pilih shift" onchange="setS(${o.i},${o.j},this.value)">${[...KS,'-',...KA].map(c=>`<option value="${c}"${c==o.v?' selected':''}>${c=='-'?'Kosong':SH[c][0]}</option>`).join('')}</select>`:'']};
+const edx=(M,x)=>{if(!M.ed||!x.ed||(x.ed.t=='h'&&!isA()))return['','',''];const o=x.ed;if(o.t=='s'&&!isA()&&'LIK'.includes(o.v))return['','',''];return[' ed',o.t=='n'?` onclick="staff(${o.i})"`:o.t=='h'?` onclick="hrs('${o.q}')"`:'',o.t=='s'?`<select class="ds" aria-label="Pilih shift" onchange="setS(${o.i},${o.j},this.value)">${[...KS,'-',...KA].filter(c=>isA()||!'LIK'.includes(c)).map(c=>`<option value="${c}"${c==o.v?' selected':''}>${c=='-'?'Kosong':SH[c][0]}</option>`).join('')}</select>`:'']};
 
 function xt(M,stk){const T1=stk?'var(--tn)':'1px',T2=stk?'var(--md)':'2px',FS=stk?(v=>`calc(${v}px*var(--u))`):(v=>v+'px'),by={},occ=new Set(),NC=M.W.length,TW=M.W.reduce((p,q)=>p+q,0);
 M.cells.forEach(x=>{(by[x.r]=by[x.r]||{})[x.c]=x;for(let i=0;i<x.rs;i++)for(let j=0;j<x.cs;j++)if(i||j)occ.add((x.r+i)+','+(x.c+j))});
@@ -776,7 +804,7 @@ config(){let b;if(S.tab=='config')b=cfgBody();
 else if(S.tab=='print')b=prBody();
 else b=`${hdA()}<div class="dvs">${vis().map(k=>`<button class="dv ${k}" onclick="go('div',{div:'${k}',wk:0})"><i>${ico(k,34)}</i><span class="tx"><b>${esc(D[k].t)}</b><span class="av">${avs(k)}<em>${D[k].st.length} STAFF</em></span></span><em class="go">${ico('chev',22)}</em></button>`).join('')}</div>`;
 return`${periodFull()}${tabs()}${b}`},
-jadwal(){return`${periodFull()}${xv('gl','g')}`},
+jadwal(){return xv('gl','g')},
 /* Halaman divisi */
 div(){const k=S.div,t=D[k].t;return`${periodFull()}<div class="crumb"><a href="#" onclick="go('config',{tab:'admin'});return false" aria-label="Home">${ico('home',22)}</a><em></em><a href="#" onclick="go('config',{tab:'admin'});return false">Administrator</a><i>/</i><span>${t}</span></div>
 ${isA()?`<div class="seg">${vis().map(x=>`<button class="${x==k?'on':''}" onclick="go('div',{div:'${x}'})">${D[x].t}</button>`).join('')}</div>`:''}
