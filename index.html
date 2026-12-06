@@ -262,7 +262,7 @@ nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on
 .stb{border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:calc(12.5px*var(--u))}.stb b{display:flex;align-items:center;gap:6px;font-size:calc(13px*var(--u))}.stb p{margin:0;line-height:1.4;overflow-wrap:anywhere}.stb small{color:var(--mute)}
 .stb.wt{background:var(--soft);color:var(--pt)}.stb.no{background:#fde8ea;color:#b4232f}.stb.no small{color:#b4232f}:root:not([data-theme=light]) .stb.no{background:#ff808026;color:#ff9b99}:root:not([data-theme=light]) .stb.no small{color:#ff9b99}
 .wi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.wi label{display:flex;flex-direction:column;gap:4px;font-size:calc(10.5px*var(--u));color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.3px}.wi input{width:100%;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink);font:inherit;font-size:calc(13px*var(--u))}
-.wal{display:flex;flex-direction:column;gap:8px}.wal a.btn{text-decoration:none}
+.wal{display:flex;flex-direction:row;gap:8px}.wal a.btn{flex:1 1 0;min-width:0;text-decoration:none}
 @media print{#app,#shade,#sheet,#toast,#sv{display:none!important}#pr{display:block!important}html,body{background:#fff!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#pr table{width:100%}}
 body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav nav{display:none}
 #mb{margin-left:auto;border-radius:12px;transition:background .2s}#mb[aria-expanded=true]{background:var(--soft);color:var(--pri)}
@@ -706,7 +706,10 @@ const blank=()=>{const o={};Object.keys(UK).forEach(k=>o[k]={t:TT[k],h:JSON.pars
 function curStart(){const t=iso(workDay()),ks=Object.keys(ALL).sort();let r=ks.find(x=>x<=t&&t<=addD(x,13));if(!r){const p=ks.filter(x=>x<=t);r=p.length?p[p.length-1]:ks[0]}return r}
 function usePeriod(t){if(!ALL[t])return;S.start=t;Object.keys(D).forEach(k=>D[k]=ALL[t][k])}
 function ensure(t){if(ALL[t])return;const ks=Object.keys(ALL).sort(),p=ks.filter(x=>x<t).pop()||ks[0],o=blank();Object.keys(o).forEach(k=>{const b=ALL[p][k];o[k].h=JSON.parse(JSON.stringify(b.h));o[k].st=b.st.map(x=>({n:x.n,s:Array(14).fill('-')}))});ALL[t]=o}
-function PER(){if(S.view!='home'&&!S.ps)S.ps=curStart();if(S.view!='home')ensure(S.ps);usePeriod(S.view=='home'?curStart():S.ps)}
+function PER(){if(S.view!='home'&&!S.ps)S.ps=curStart();if(S.view!='home')ensure(S.ps);usePeriod(S.view=='home'?curStart():S.ps);pubView()}
+/* Ringkasan dan Jadwal adalah tampilan publik: akun divisi melihat versi yang sudah di-Confirm, bukan jadwal pengajuannya yang masih menunggu */
+function pubView(){if(isA()||!own()||(S.view!='home'&&S.view!='jadwal'))return;const k=own(),id=S.start+'_'+UK[k],o=D[k];if(!o||!OV[id])return;
+const j=PUB[id]?JSON.parse(PUB[id]):null;D[k]=j?{t:o.t,h:{...j.h},st:j.st.map(p=>({n:p.n,s:[...p.s]}))}:{t:o.t,h:{...o.h},st:o.st.map(p=>({n:p.n,s:Array(14).fill('-')}))}}
 function perGo(n){const t=n?addD(S.ps,n):curStart();if(t<MIN_START)return;ensure(t);S.ps=t;draw()}
 function perCard(){const a=days(),s=a[0].d,e=a[13].d,c=curStart(),k=S.ps==c?'cur':S.ps>c?'next':'past',
 l={cur:'Periode berjalan',next:'Periode mendatang',past:'Periode lalu'}[k],y=s.getFullYear()==e.getFullYear()?'':' '+s.getFullYear(),lock=addD(S.ps,-14)<MIN_START;
@@ -760,7 +763,7 @@ if(m){m.style.display=isA()?'':'none';const b=m.querySelector('.nb');if(b){b.tex
 /* Pesan WhatsApp setelah SIMPAN & LAPORKAN: dua tujuan (Supervisor dan Manager); pesan terisi, pengirim tinggal menekan Kirim */
 const msgTxt=(dv,ps)=>`Jadwal kerja divisi *${dv}* periode ${ps.map(p=>'_'+perTxt(p)+'_').join(' dan ')} telah diperbarui dan menunggu persetujuan.\n\nMohon *Check* dan *Confirm* melalui panel Admin di website, terima kasih.`;
 function waPop(dv,ps){WAM=msgTxt(dv,ps);const n=[['Supervisor',WA.sv],['Manager',WA.mg]].filter(x=>x[1]);
-open(`<h3 class="pt">Laporkan lewat WhatsApp</h3><p class="sub">Jadwal ${esc(dv)} sudah tersimpan dan menunggu persetujuan Admin. Kirim pemberitahuan ke:</p>${n.length?`<div class="wal">${n.map(([l,v])=>`<a class="btn gn" href="https://wa.me/${v}?text=${encodeURIComponent(WAM)}">${ico('wa',20)}${l}</a>`).join('')}</div>`:'<p class="sub">Nomor WhatsApp belum diatur. Minta Admin mengisinya di Settings.</p>'}<div style="display:flex;gap:8px;margin-top:8px"><button class="btn gy" style="flex:1" onclick="waCopy()">SALIN PESAN</button><button class="btn gy" style="flex:1" onclick="closeSheet()">NANTI SAJA</button></div>`)}
+open(`<h3 class="pt">Laporkan lewat WhatsApp</h3><p class="sub">Jadwal ${esc(dv)} sudah tersimpan dan menunggu persetujuan Admin. Kirim pemberitahuan ke:</p>${n.length?`<div class="wal">${n.map(([l,v])=>`<a class="btn gn" href="https://wa.me/${v}?text=${encodeURIComponent(WAM)}">${l.toUpperCase()}</a>`).join('')}</div>`:'<p class="sub">Nomor WhatsApp belum diatur. Minta Admin mengisinya di Settings.</p>'}<div style="display:flex;gap:8px;margin-top:8px"><button class="btn gy" style="flex:1" onclick="waCopy()">SALIN PESAN</button><button class="btn gy" style="flex:1" onclick="closeSheet()">NANTI SAJA</button></div>`)}
 function waCopy(){try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(WAM);else throw 0}catch(e){const t=document.createElement('textarea');t.value=WAM;t.style.cssText='position:fixed;left:-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}toast('Pesan disalin')}
 /* Nomor WhatsApp (Settings, Admin): 08xx / +62xx jadi format 62xx */
 const waNorm=s=>{let d=String(s||'').replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);return d},waShow=n=>n.startsWith('62')?'0'+n.slice(2):n;
