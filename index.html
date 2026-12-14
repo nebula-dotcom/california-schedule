@@ -224,7 +224,6 @@ nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on
 :root:not([data-theme=light]) .ok{background:#7dff951f;color:#9dffac}
 :root:not([data-theme=light]) .ok.no{background:#ff808026;color:#ff9b99}
 :root:not([data-theme=light]) #shade{background:#000a}
-#pr{display:none}
 #sv{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));display:none;text-align:center;z-index:9;pointer-events:none}
 #sv .btn{pointer-events:auto;box-shadow:0 4px 14px #0006;padding:0 18px}
 .mw{margin-left:auto;position:relative;display:inline-grid;flex:none}.mw #mb{margin-left:0}
@@ -235,7 +234,6 @@ nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on
 .stb.wt{background:var(--soft);color:var(--pt)}.stb.no{background:#fde8ea;color:#b4232f}.stb.no small{color:#b4232f}:root:not([data-theme=light]) .stb.no{background:#ff808026;color:#ff9b99}:root:not([data-theme=light]) .stb.no small{color:#ff9b99}
 .wi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.wi label{display:flex;flex-direction:column;gap:4px;font-size:calc(10.5px*var(--u));color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.3px}.wi input{width:100%;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink);font:inherit;font-size:calc(13px*var(--u))}
 .wal{display:flex;flex-direction:row;gap:8px}.wal a.btn{flex:1 1 0;min-width:0;text-decoration:none}
-@media print{html,body{margin:0!important;padding:0!important}nav,#mbk,#rp{display:none!important}#pr .pp{box-sizing:border-box;width:297mm;height:209mm;padding-top:1mm;display:flex;align-items:center;justify-content:center;overflow:hidden;break-after:page;page-break-after:always}#pr .pp.pt{width:210mm;height:296mm}#pr .pp:last-child{break-after:auto;page-break-after:auto}#app,#shade,#sheet,#toast,#sv{display:none!important}#pr{display:block!important}html,body{background:#fff!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#pr table{width:100%}}
 body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav nav{display:none}
 #mb{margin-left:auto;border-radius:12px;transition:background .2s}#mb[aria-expanded=true]{background:var(--soft);color:var(--pri)}
 #mbk{display:none;position:fixed;inset:0;z-index:4}
@@ -286,7 +284,7 @@ body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav na
 <div class="mi" id="mth" role="menuitem" tabindex="0"><i class="mic" id="mti"></i><span class="mt"><strong>Appearance</strong><small id="mtm"></small></span><button type="button" class="tg" id="tg" aria-label="Ganti tema"><span class="pl"><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5.5" stroke-width="1.8"/><circle cx="12" cy="12" r="9.5" stroke-width="3" pathLength="24" stroke-dasharray=".3 .7"/></svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 4.5A8 8 0 1 0 19.5 16A7.2 7.2 0 0 1 11 4.5Z"/><path d="M17 2.5Q17 6 20.5 6Q17 6 17 9.5Q17 6 13.5 6Q17 6 17 2.5ZM21 9Q21 11.5 23.5 11.5Q21 11.5 21 14Q21 11.5 18.5 11.5Q21 11.5 21 9Z"/></svg><span class="kn"></span></span></button></div>
 </div></header><div id="mbk"></div><main id="main"></main></div>
 <nav><div id="nav"></div></nav>
-<div id="pr"></div><div id="shade"></div><div id="sheet" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div>
+<div id="shade"></div><div id="sheet" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div>
 <script>
 const I={dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',term:'<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7.5 10 3 2.5-3 2.5M13 15h3.5"/>',
 chk:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/>',
@@ -763,15 +761,31 @@ const box=document.createElement('div');box.style.cssText='position:fixed;left:-
 box.innerHTML=kinds.map(k=>xt(model(k,undefined,false),false)).join('<div style="height:16px"></div>');document.body.appendChild(box);
 const w=box.offsetWidth,h=box.offsetHeight;let sc=Math.min(4,Math.max(2,Math.round(3500/w*2)/2));while(sc>1&&w*sc*h*sc>32e6)sc-=.5;
 const c=await html2canvas(box,{scale:sc,backgroundColor:'#fff',logging:false});box.remove();c.toBlob(b=>save(b,'jadwal_'+S.start+'.png'),'image/png')}
-else{const pt=S.pr=='adm'&&orient!='landscape';$('#pr').innerHTML=pdfPages(S.pr,orient);let st=$('#pst');if(!st){st=document.createElement('style');st.id='pst';document.head.appendChild(st)}
-st.textContent='@page{size:A4 '+(pt?'portrait':'landscape')+';margin:0}';closeSheet();setTimeout(()=>print(),150)}
+else{const f=pdfFile(S.pr,orient);closeSheet();save(f.blob,f.name)}
 }catch(e){open('<h3>Gagal membuat file</h3><p style="margin:8px 0 0;line-height:1.5">'+esc(String(e.message||e))+'</p>')}}
 const PM=10;
-function pdfPages(kind,orient){const ks=Object.keys(D),pt=kind=='adm'&&orient!='landscape',two=kind=='adm'&&!pt,h2=Math.ceil(ks.length/2),
-sub=two?[ks.slice(0,h2),ks.slice(h2)]:[null],K=96/25.4,aw=((pt?210:297)-2*PM)*K,ah=((pt?297:210)-2*PM)*K,sm=a=>a.reduce((p,q)=>p+(q||0),0),
-Ms=sub.map(u=>model(kind,undefined,false,u)),z=Math.min(1.25,...Ms.map(M=>Math.min(aw/sm(M.W),ah/sm(M.H))));
-return Ms.map(M=>{const fx=Math.min(aw/(sm(M.W)*z),1.6),fy=Math.min(ah/(sm(M.H)*z),2);M.W=M.W.map(v=>v*fx);M.H=M.H.map(v=>v*fy);const w=sm(M.W),h=sm(M.H);
-return`<div class="pp${pt?' pt':''}"><div style="width:${w*z}px;height:${h*z}px;flex:none"><div style="width:${w}px;height:${h}px;transform:scale(${z});transform-origin:0 0">${xt(M,false)}</div></div></div>`}).join('')}
+const PA4=[595.276,841.89],PEDGE=72/2.54,PWR=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],PWB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556],PCP={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+const pfmt=v=>String(+v.toFixed(3)),
+pcodes=t=>[...t.normalize('NFC')].map(ch=>{const c=ch.codePointAt(0);if(c>31&&c<127||c>159&&c<256)return c;if(PCP[ch])return PCP[ch];const b=ch.normalize('NFD').codePointAt(0);return b>31&&b<127?b:63}),
+pesc=a=>a.map(c=>c==40||c==41||c==92?'\\'+String.fromCharCode(c):String.fromCharCode(c)).join(''),
+prg=h=>{h=h.replace('#','');if(h.length==3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255||0).toFixed(3)).join(' ')};
+function pdfFile(kind,orient){const ks=Object.keys(D),pt=kind=='adm'&&orient!='landscape',two=kind=='adm'&&!pt,h2=Math.ceil(ks.length/2),
+sub=two?[ks.slice(0,h2),ks.slice(h2)]:[null],PW=pt?PA4[0]:PA4[1],PH=pt?PA4[1]:PA4[0],aw=PW-2*PEDGE,ah=PH-2*PEDGE,sm=a=>a.reduce((p,q)=>p+(q||0),0),
+Ms=sub.map(u=>model(kind,undefined,false,u)),z=Math.min(.9375,...Ms.map(M=>Math.min(aw/sm(M.W),ah/sm(M.H))));
+const pages=Ms.map(M=>{const fx=Math.min(aw/(sm(M.W)*z),1.6),fy=Math.min(ah/(sm(M.H)*z),2),W=M.W.map(v=>v*fx),H=Array.from(M.H,v=>(v||0)*fy),xs=[0],ys=[0];
+W.forEach(v=>xs.push(xs[xs.length-1]+v));H.forEach(v=>ys.push(ys[ys.length-1]+v));
+const ox=(PW-xs[xs.length-1]*z)/2,oy=(PH-ys[ys.length-1]*z)/2,o=[];let cur='';
+const col=c=>{if(c!=cur){o.push(prg(c)+' rg');cur=c}},rc=(x,y,w,h,c)=>{col(c);o.push(pfmt(x)+' '+pfmt(y)+' '+pfmt(w)+' '+pfmt(h)+' re f')};
+M.cells.forEach(x=>{const l=ox+xs[x.c]*z,w=(xs[x.c+x.cs]-xs[x.c])*z,h=(ys[x.r+x.rs]-ys[x.r])*z,y=PH-oy-ys[x.r]*z-h;rc(l,y,w,h,x.bg);
+if(x.t!==''){const a=pcodes(x.t),tb=x.b?PWB:PWR,left=x.al=='l',av=w-(left?9:4)*z;let sz=x.fs*z,tw=a.reduce((p,c)=>p+tb[c-32],0)*sz/1000;if(tw>av){sz*=av/tw;tw=av}
+col(x.fg);o.push('BT /F'+(x.b?2:1)+' '+pfmt(sz)+' Tf '+pfmt(left?l+7*z:l+(w-tw)/2)+' '+pfmt(y+h/2-.35*sz)+' Td ('+pesc(a)+') Tj ET')}
+if(!x.nb){const rw=(x.fr?2:1)*z,bw=(x.fb?2:1)*z;rc(l+w-rw,y,rw,h,LN);rc(l,y,w,bw,LN);if(x.fl)rc(l,y,2*z,h,LN);if(x.ft)rc(l,y+h-2*z,w,2*z,LN)}});
+return o.join('\n')});
+const ob=['','<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+']>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
+pages.forEach((c,i)=>{const a=5+i*2;ob[a]='<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+pfmt(PW)+' '+pfmt(PH)+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+(a+1)+' 0 R>>';ob[a+1]='<</Length '+c.length+'>>\nstream\n'+c+'\nendstream'});
+let f='%PDF-1.4\n';const off=[];for(let i=1;i<ob.length;i++){off[i]=f.length;f+=i+' 0 obj\n'+ob[i]+'\nendobj\n'}
+const xr=f.length;f+='xref\n0 '+ob.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+ob.length+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';
+return{blob:new Blob([Uint8Array.from(f,c=>c.charCodeAt(0))],{type:'application/pdf'}),name:'jadwal_'+S.start+'_'+(kind=='adm'?(pt?'administrator_potrait':'administrator_landscape'):'global')+'.pdf'}}
 const xls=()=>exportFile('xlsx'),png=()=>exportFile('png');
 function pdf(){if(S.pr!='adm')return exportFile('pdf','landscape');
 open(`<div class="sph"><h3>PDF - A4</h3><button class="spx" type="button" aria-label="Tutup" onclick="closeSheet()">${ico('x',24)}</button></div><div style="display:grid;gap:8px"><button class="btn w" onclick="exportFile('pdf','portrait')">Potrait (1 lembar)</button><button class="btn w" onclick="exportFile('pdf','landscape')">Landscape (2 lembar)</button></div>`)}
