@@ -235,7 +235,7 @@ nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on
 .stb.wt{background:var(--soft);color:var(--pt)}.stb.no{background:#fde8ea;color:#b4232f}.stb.no small{color:#b4232f}:root:not([data-theme=light]) .stb.no{background:#ff808026;color:#ff9b99}:root:not([data-theme=light]) .stb.no small{color:#ff9b99}
 .wi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.wi label{display:flex;flex-direction:column;gap:4px;font-size:calc(10.5px*var(--u));color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.3px}.wi input{width:100%;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink);font:inherit;font-size:calc(13px*var(--u))}
 .wal{display:flex;flex-direction:row;gap:8px}.wal a.btn{flex:1 1 0;min-width:0;text-decoration:none}
-@media print{html,body{margin:0!important;padding:0!important}nav,#mbk,#rp{display:none!important}#pr .pp{width:297mm;height:209mm;display:flex;align-items:center;justify-content:center;overflow:hidden;break-after:page;page-break-after:always}#pr .pp:last-child{break-after:auto;page-break-after:auto}#app,#shade,#sheet,#toast,#sv{display:none!important}#pr{display:block!important}html,body{background:#fff!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#pr table{width:100%}}
+@media print{html,body{margin:0!important;padding:0!important}nav,#mbk,#rp{display:none!important}#pr .pp{box-sizing:border-box;width:297mm;height:209mm;padding-top:1mm;display:flex;align-items:center;justify-content:center;overflow:hidden;break-after:page;page-break-after:always}#pr .pp.pt{width:210mm;height:296mm}#pr .pp:last-child{break-after:auto;page-break-after:auto}#app,#shade,#sheet,#toast,#sv{display:none!important}#pr{display:block!important}html,body{background:#fff!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#pr table{width:100%}}
 body.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.nonav nav{display:none}
 #mb{margin-left:auto;border-radius:12px;transition:background .2s}#mb[aria-expanded=true]{background:var(--soft);color:var(--pri)}
 #mbk{display:none;position:fixed;inset:0;z-index:4}
@@ -763,17 +763,18 @@ const box=document.createElement('div');box.style.cssText='position:fixed;left:-
 box.innerHTML=kinds.map(k=>xt(model(k,undefined,false),false)).join('<div style="height:16px"></div>');document.body.appendChild(box);
 const w=box.offsetWidth,h=box.offsetHeight;let sc=Math.min(4,Math.max(2,Math.round(3500/w*2)/2));while(sc>1&&w*sc*h*sc>32e6)sc-=.5;
 const c=await html2canvas(box,{scale:sc,backgroundColor:'#fff',logging:false});box.remove();c.toBlob(b=>save(b,'jadwal_'+S.start+'.png'),'image/png')}
-else{$('#pr').innerHTML=pdfPages(S.pr);let st=$('#pst');if(!st){st=document.createElement('style');st.id='pst';document.head.appendChild(st)}
-st.textContent='@page{size:A4 landscape;margin:0}';closeSheet();setTimeout(()=>print(),150)}
+else{const pt=S.pr=='adm'&&orient!='landscape';$('#pr').innerHTML=pdfPages(S.pr,orient);let st=$('#pst');if(!st){st=document.createElement('style');st.id='pst';document.head.appendChild(st)}
+st.textContent='@page{size:A4 '+(pt?'portrait':'landscape')+';margin:0}';closeSheet();setTimeout(()=>print(),150)}
 }catch(e){open('<h3>Gagal membuat file</h3><p style="margin:8px 0 0;line-height:1.5">'+esc(String(e.message||e))+'</p>')}}
 const PM=10;
-function pdfPages(kind){const ks=Object.keys(D),h2=Math.ceil(ks.length/2),sub=kind=='adm'?[ks.slice(0,h2),ks.slice(h2)]:[null],K=96/25.4,aw=(297-2*PM)*K,ah=(210-2*PM)*K;
-return sub.map(u=>{const M=model(kind,undefined,false,u),sm=a=>a.reduce((p,q)=>p+(q||0),0);let w=sm(M.W),h=sm(M.H),z=Math.min(aw/w,ah/h,1.25);
-if(z==aw/w&&h*z<ah){const f=Math.min(ah/(h*z),2);M.H=M.H.map(v=>v*f)}else if(z==ah/h&&w*z<aw){const f=Math.min(aw/(w*z),1.6);M.W=M.W.map(v=>v*f)}
-w=sm(M.W);h=sm(M.H);z=Math.min(aw/w,ah/h,1.25);
-return`<div class="pp"><div style="width:${w*z}px;height:${h*z}px;flex:none"><div style="width:${w}px;height:${h}px;transform:scale(${z});transform-origin:0 0">${xt(M,false)}</div></div></div>`}).join('')}
+function pdfPages(kind,orient){const ks=Object.keys(D),pt=kind=='adm'&&orient!='landscape',two=kind=='adm'&&!pt,h2=Math.ceil(ks.length/2),
+sub=two?[ks.slice(0,h2),ks.slice(h2)]:[null],K=96/25.4,aw=((pt?210:297)-2*PM)*K,ah=((pt?297:210)-2*PM)*K,sm=a=>a.reduce((p,q)=>p+(q||0),0),
+Ms=sub.map(u=>model(kind,undefined,false,u)),z=Math.min(1.25,...Ms.map(M=>Math.min(aw/sm(M.W),ah/sm(M.H))));
+return Ms.map(M=>{const fx=Math.min(aw/(sm(M.W)*z),1.6),fy=Math.min(ah/(sm(M.H)*z),2);M.W=M.W.map(v=>v*fx);M.H=M.H.map(v=>v*fy);const w=sm(M.W),h=sm(M.H);
+return`<div class="pp${pt?' pt':''}"><div style="width:${w*z}px;height:${h*z}px;flex:none"><div style="width:${w}px;height:${h}px;transform:scale(${z});transform-origin:0 0">${xt(M,false)}</div></div></div>`}).join('')}
 const xls=()=>exportFile('xlsx'),png=()=>exportFile('png');
-function pdf(){exportFile('pdf')}
+function pdf(){if(S.pr!='adm')return exportFile('pdf','landscape');
+open(`<div class="sph"><h3>PDF - A4</h3><button class="spx" type="button" aria-label="Tutup" onclick="closeSheet()">${ico('x',24)}</button></div><div style="display:grid;gap:8px"><button class="btn w" onclick="exportFile('pdf','portrait')">Potrait (1 lembar)</button><button class="btn w" onclick="exportFile('pdf','landscape')">Landscape (2 lembar)</button></div>`)}
 const PR=[['adm','Administrator'],['gl','Jadwal Global'],['all','Semua Sheet']];
 const prAll=()=>`<div class="pv pi" style="padding:14px 14px 4px"><div class="kh">Semua Sheet</div><p class="sub" style="margin:8px 0 10px;line-height:1.5">Satu file Excel (<b>jadwal_kerja.xlsx</b>) berisi 3 Sheet: <b>Config</b>, <b>Administrator</b>, dan <b>Jadwal Global</b>. Rumus dan Dropdown Shift tetap ada, jadi bisa diedit di komputer.</p></div>`;
 function prBody(){const all=S.pr=='all';return`<div class="seg" style="margin-top:14px">${PR.map(([k,l])=>`<button class="${S.pr==k?'on':''}" onclick="go('config',{pr:'${k}'})">${l}</button>`).join('')}</div>${all?prAll():xv(S.pr,'pv')}<div class="ab"><button class="btn" onclick="xls()">${ico('dl',20)}Download Excel</button>${all?'':`<button class="btn" onclick="png()">${ico('img',20)}Save PNG</button>`}</div>${all?'':`<div class="ab"><button class="btn" onclick="pdf()">${ico('pdf',20)}PDF - A4</button></div>`}`}
