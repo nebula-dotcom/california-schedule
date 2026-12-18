@@ -317,7 +317,6 @@ const days=()=>{const b=new Date(S.start+'T00:00');return[...Array(PN())].map((_
 const f=d=>d.getDate()+' '+MON[d.getMonth()],rng=(a,b)=>a.getMonth()==b.getMonth()?a.getDate()+'–'+f(b):f(a)+'–'+f(b);
 const cnt=(k,i)=>{const c={P:0,S:0,R:0,L:0};D[k].st.forEach(p=>{const x=p.s[i];if(x in c)c[x]++;else if(KA.includes(x))c.L++});return c};
 const KS=[...'PSRL'],KA=[...'IK'];
-// Shift kerja (P/S/R) yang dihapus per divisi disimpan di D[k].h.off, mis. 'R'. Ikut tersimpan lewat field hours.
 const offOf=k=>String((D[k]&&D[k].h&&D[k].h.off)||'').replace(/[^PSR]/g,'');
 
 function closeSheet(){$('#sheet').classList.remove('open');$('#shade').style.display='none'}
@@ -540,12 +539,14 @@ function rstAsk(){if(!rstOk())return;open(`<h3 class="pt">Reset jadwal ${esc(D[S
 function rstDiv(){const d=D[S.div];d.st.forEach(p=>{p.s=isA()?Array(PN()).fill('-'):p.s.map(x=>'LIK'.includes(x)?x:'-')});if(isA())d.h={P:'',S:'',R:'',L:'Tidak bertugas',off:offOf(S.div)};rx()}
 const OFFQ=['P','S','R'];
 function offAsk(){if(!isA())return;const k=S.div,d=D[k],off=offOf(k),act=OFFQ.filter(q=>!off.includes(q));
-open(`<h3 class="pt">Hapus shift kerja ${esc(d.t)}</h3>`+(act.length>1?`<p class="sub">Pilih shift yang dihapus dari divisi ini.</p><div class="dl">${act.map(q=>`<button class="btn dg w" onclick="offConfirm('${q}')">${SH[q][0]}</button>`).join('')}</div>`:'<p class="sub">Minimal satu shift kerja harus tersisa.</p>')+(off?`<p class="sub" style="margin-top:14px">Shift yang sudah dihapus</p><div class="dl">${[...off].map(q=>`<button class="btn gy w" onclick="offBack('${q}')">Pulihkan ${SH[q][0]}</button>`).join('')}</div>`:'')+`<button class="btn w" style="margin-top:10px" onclick="closeSheet()">Batal</button>`)}
+open(`<h3 class="pt">Hapus shift kerja ${esc(d.t)}</h3>`+(act.length>1?`<p class="sub">Pilih shift yang dihapus dari divisi ini.</p><div class="dl">${act.map(q=>`<button class="btn dg w" onclick="offConfirm('${q}')">${SH[q][0]}</button>`).join('')}</div>`:'<p class="sub">Minimal satu shift kerja harus tersisa.</p>')+`<button class="btn w" style="margin-top:10px" onclick="closeSheet()">Batal</button>`)}
+function addAsk(){if(!isA())return;const k=S.div,off=offOf(k);
+open(`<h3 class="pt">Tambah shift kerja ${esc(D[k].t)}</h3>`+(off?`<p class="sub">Pilih shift yang ingin ditambahkan lagi.</p><div class="dl">${[...off].map(q=>`<button class="btn gn w" onclick="addDo('${q}')">${SH[q][0]}</button>`).join('')}</div>`:'<p class="sub">Belum ada shift kerja yang dihapus.</p>')+`<button class="btn w" style="margin-top:10px" onclick="closeSheet()">Batal</button>`)}
 function offConfirm(q){if(!isA())return;const d=D[S.div],n=d.st.reduce((a,p)=>a+p.s.filter(x=>x==q).length,0),nm=SH[q][0];
 open(`<h3 class="pt">Hapus shift ${nm}?</h3><p class="sub">Pilihan ${nm}, kolom ${nm} di Rekap Shift, baris ${nm} di Jumlah Staff Per Shift, dan Jam Kerja ${nm} dihapus dari ${esc(d.t)}.${n?` ${n} sel jadwal yang berisi ${nm} ikut dikosongkan.`:''}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="offDo('${q}')">Ya, hapus</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
 function offDo(q){if(!isA())return;const d=D[S.div],off=offOf(S.div);if(!OFFQ.includes(q)||off.includes(q)||OFFQ.filter(c=>!off.includes(c)).length<2)return;
 d.st.forEach(p=>{p.s=p.s.map(x=>x==q?'-':x)});d.h.off=[...off,q].sort().join('');rx();toast('Shift '+SH[q][0]+' dihapus')}
-function offBack(q){if(!isA())return;const d=D[S.div];d.h.off=[...offOf(S.div)].filter(c=>c!=q).join('');rx();toast('Shift '+SH[q][0]+' dipulihkan')}
+function addDo(q){if(!isA())return;const d=D[S.div],off=offOf(S.div);if(!off.includes(q))return;d.h.off=[...off].filter(c=>c!=q).join('');rx();toast('Shift '+SH[q][0]+' ditambahkan')}
 function delList(){const l=D[S.div].st;open(`<h3 class="pt">Hapus staff</h3>${l.length?`<div class="dl">${l.map((p,i)=>`<button class="btn dg w" onclick="delAsk(${i})">${esc(p.n)}</button>`).join('')}</div>`:'<p class="sub">Belum ada staff.</p>'}`)}
 function delAsk(i){open(`<h3 class="pt">Hapus ${esc(D[S.div].st[i].n)}?</h3><p class="sub">Jadwal staff ini ikut terhapus.</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="delS(${i})">Ya, hapus</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
 function per(){open(`<h3>Ubah periode</h3><label for="sd" class="mut" style="font-size:calc(13px*var(--u));color:var(--mute)">Tanggal mulai</label><input type="date" id="sd" min="${MIN_START}" value="${S.start}" style="margin-top:6px"><button class="btn w" onclick="setStart($('#sd').value);S.sel=todayIdx();closeSheet();draw()">Simpan periode</button>`)}
@@ -706,7 +707,8 @@ return`${cr(`<a href="#" onclick="go('approval',{ap:null});return false">Schedul
 <div class="xs pv" style="margin-top:12px"><div class="xw">${withDraft(a,()=>xt(model('adm',a.k,false),true))}</div></div>
 <div class="ab cp" style="margin-top:12px"><button class="btn dg" onclick="apNoAsk('${id}')">${ico('x',20)}REJECT</button><button class="btn gn" onclick="apOk('${id}')">${ico('ok',20)}CONFIRM</button></div>`}
 async function apOk(id){const a=AJ[id];if(!a||!isA())return;if(DIRTY)return toast('Save your current changes first',2500);
-try{if(FBon){const bt=db.batch(),o=a.o;bt.set(db.collection('jadwal').doc(id),{start:a.start,len:(o.st[0]&&o.st[0].s.length)||plen(a.start),div:UK[a.k],title:o.t,hours:o.h,staff:o.st.map(p=>({name:p.n,shifts:p.s.join('')}))});bt.delete(db.collection('ajuan').doc(id));
+try{const cur=ALL[a.start]&&ALL[a.start][a.k],oo=String((cur?cur.h.off:a.o.h.off)||'').replace(/[^PSR]/g,'');a.o.h.off=oo;if(oo)a.o.st.forEach(p=>{p.s=p.s.map(x=>oo.includes(x)?'-':x)});
+if(FBon){const bt=db.batch(),o=a.o;bt.set(db.collection('jadwal').doc(id),{start:a.start,len:(o.st[0]&&o.st[0].s.length)||plen(a.start),div:UK[a.k],title:o.t,hours:o.h,staff:o.st.map(p=>({name:p.n,shifts:p.s.join('')}))});bt.delete(db.collection('ajuan').doc(id));
 bt.set(db.collection('log').doc(),{by:U.u,ps:[a.start],divs:[o.t],act:'confirm',waktu:firebase.firestore.FieldValue.serverTimestamp()});await bt.commit()}
 ALL[a.start]=ALL[a.start]||blank();const t=ALL[a.start][a.k];t.t=a.o.t;t.h=Object.assign(t.h,a.o.h);t.st=a.o.st.map(p=>({n:p.n,s:[...p.s]}));
 BASE[a.start+'|'+a.k]=JSON.stringify(dm(t));PUB[id]=BASE[a.start+'|'+a.k];delete AJ[id];bell();toast('Schedule confirmed');go('approval',{ap:null})}
@@ -725,7 +727,7 @@ const lo=addD(iso(new Date()),-28),q=db.collection('jadwal').where('start','>=',
 await new Promise(ok=>{let f=0;q.onSnapshot(x=>{if(!DIRTY){x.forEach(applyDoc);ajOverlay()}if(!f){f=1;ok()}else refresh()},()=>ok())});
 if(Object.keys(BASE).length)Object.keys(ALL).forEach(t=>{if(!Object.keys(UK).some(k=>BASE[t+'|'+k]))delete ALL[t]});
 au.onAuthStateChanged(u=>{const was=U;U=u?{u:u.email.split('@')[0]}:null;if(U&&!was){ajListen();go('config',{tab:'admin'})}else if(!U&&was){ajStop();ajRestore();S.ps=null;go('home')}else draw()})}
-else{const p=JSON.parse(localStorage.jk||'null');if(p){const ks=Object.keys(p).filter(t=>/^\d{4}-\d\d-\d\d$/.test(t)&&t>=MIN_START&&Object.keys(UK).every(k=>p[t][k]&&Array.isArray(p[t][k].st)));if(ks.length){Object.keys(ALL).forEach(t=>delete ALL[t]);ks.forEach(t=>ALL[t]=p[t])}}}
+else{const p=JSON.parse(localStorage.jk||'null');if(p){const ks=Object.keys(p).filter(t=>/^\d{4}-\d\d-\d\d$/.test(t)&&t>=MIN_START&&Object.keys(UK).some(k=>p[t]&&p[t][k]&&Array.isArray(p[t][k].st)));if(ks.length){Object.keys(ALL).forEach(t=>delete ALL[t]);ks.forEach(t=>{ALL[t]=p[t];Object.keys(UK).forEach(k=>{if(!ALL[t][k]||!Array.isArray(ALL[t][k].st))ALL[t][k]={t:TT[k],h:JSON.parse(HH[k]),st:[]}})})}}}
 }catch(e){}}
 const lgHd=()=>`<div class="sph lg"><h3 class="pt">Activity Log</h3><button class="spx" type="button" aria-label="Tutup" onclick="closeSheet()">${ico('x',24)}</button></div>`;
 async function logOpen(){open(lgHd()+'<p class="sub">Loading…</p>');let L=[];
@@ -837,7 +839,7 @@ ${isA()?`<div class="seg dsg">${vis().map(x=>`<button class="${x==k?'on':''}" on
 ${xv('adm','pv',k)}
 <div class="ab cp"><button class="btn gn" onclick="staff(-1)">${ico('plus',20)}TAMBAH STAFF</button><button class="btn gy" onclick="rstAsk()"${rstOk()?'':' disabled'}>${ico('rst',20)}RESET JADWAL</button><button class="btn dg" onclick="delList()">${ico('minus',20)}HAPUS STAFF</button></div>
 ${isA()?`<div class="ab cp g2" style="margin-top:8px"><button class="btn" onclick="genAsk()">${ico('dice',20)}GENERATE RANDOM SHIFT</button><button class="btn gy" onclick="genUndo()"${(UN[k]||[]).length?'':' disabled'}>${ico('undo',20)}UNDO GENERATE</button></div>`:''}
-${isA()?`<div class="ab cp" style="margin-top:8px"><button class="btn dg" onclick="offAsk()">${ico('trash',20)}HAPUS SHIFT KERJA</button></div>`:''}
+${isA()?`<div class="ab cp g2" style="margin-top:8px"><button class="btn gn" onclick="addAsk()"${offOf(k)?'':' disabled'}>${ico('plus',20)}TAMBAH SHIFT KERJA</button><button class="btn dg" onclick="offAsk()">${ico('trash',20)}HAPUS SHIFT KERJA</button></div>`:''}
 <div class="ab cp" style="margin-top:8px"><button class="btn bl" onclick="saveCloud()">${ico('ok',20)}${rptOn()?'SIMPAN &amp; LAPORKAN':'SIMPAN'}</button></div>`},
 };
 V.approval=apView;
