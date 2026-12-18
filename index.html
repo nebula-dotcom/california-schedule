@@ -57,13 +57,14 @@ button,input,select{font:inherit;color:inherit}svg{flex:none}
 .dv .a{width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--k);border:2px solid var(--card);display:grid;place-items:center;font-size:calc(10px*var(--u));font-weight:700;margin-left:-8px}.dv .a:first-child{margin-left:0}.dv .a.p{background:var(--alt);color:var(--mute)}
 .dv .go{width:32px;height:32px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px #e6ebf6;display:grid;place-items:center;color:var(--k);flex:none}
 .BAR{--t:#eef4ff;--b:#cfe0fb;--c:#d5e5fc;--k:#1f5fd0}.FLOOR{--t:#edf9f3;--b:#c9ebdc;--c:#d1f0e1;--k:#119468}
-.CASHIER{--t:#f6f0fe;--b:#e0d5f7;--c:#e6dcf9;--k:#6b3fc8}.KITCHEN{--t:#fff6ec;--b:#f8e1c6;--c:#fde6cc;--k:#dd7710}
+.CASHIER{--t:#f6f0fe;--b:#e0d5f7;--c:#e6dcf9;--k:#6b3fc8}.KITCHEN{--t:#fff6ec;--b:#f8e1c6;--c:#fde6cc;--k:#dd7710}.HOUSEKEEPING{--t:#ecfbfd;--b:#c4eef4;--c:#d0f1f6;--k:#0e8aa0}
 .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--dP)}.dot.sS{background:var(--dS)}.dot.sR{background:var(--dR)}.dot.sL{background:var(--dL)}.dot.sI{background:var(--dI)}.dot.sK{background:var(--dK)}
 .crumb{display:flex;align-items:center;gap:8px;color:var(--pri);font-weight:600;font-size:calc(12px*var(--u));line-height:1;margin:2px 0 12px}
 .crumb a{color:var(--pri);text-decoration:none;display:flex;align-items:center;min-height:24px}.crumb svg{display:block}.crumb i{font-style:normal;color:var(--mute)}.crumb span{color:var(--ink)}.crumb em{width:1px;height:13px;background:var(--line)}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:12px}
 .seg button{flex:1;min-width:0;padding:0 2px;border:0;background:none;min-height:34px;border-radius:8px;font-weight:600;color:var(--mute);font-size:calc(11px*var(--u));letter-spacing:.3px;text-transform:uppercase}
 .seg button.on{background:var(--pri);color:#fff}
+.seg.dsg{overflow-x:auto;scrollbar-width:none}.seg.dsg::-webkit-scrollbar{display:none}.seg.dsg button{flex:1 0 auto;padding:0 6px;white-space:nowrap}
 .kh{display:flex;align-items:center;gap:8px;font-size:calc(15px*var(--u));font-weight:700}.kh em{margin-left:auto;font-style:normal;color:var(--mute);font-size:calc(12.5px*var(--u));font-weight:500}
 .ab{display:flex;gap:8px;margin-top:10px}.ab .btn{flex:1}.btn:disabled{opacity:.4}.btn svg{display:block}.lb{display:block;text-box:trim-both cap alphabetic}.ab.cp .btn svg{width:1.25em;height:1.25em}.ab.cp.g2 .btn{flex:1 1 0;white-space:normal;line-height:1.15;padding:5px 6px;text-align:center}
 .ab.cp{justify-content:center;margin-top:16px}.ab.cp .btn{flex:1 1 0;min-width:0;min-height:32px;padding:0 4px;font-size:calc(10px*var(--u));letter-spacing:.3px;border-radius:8px;gap:4px;white-space:nowrap}.ab.cp .btn svg{width:12px;height:12px;flex:none}
@@ -199,8 +200,8 @@ button.pr,a.pr{transform:scale(var(--ps));transition-duration:.09s;transition-ti
 nav button.on,.tb button.on,.crumb,.crumb a,.badge{color:var(--pt)}nav button.on::after,.tb button.on::after{background:var(--pt)}
 .pv:not(.pi),.g .xw{background:#fff}
 .dc-c:not(.no){color:var(--k);background:var(--c)}
-:root .BAR{--t:#87d1ff1f;--b:#87d1ff40;--c:#87d1ff29;--k:#87d1ff}:root .FLOOR{--t:#7dff951f;--b:#7dff9540;--c:#7dff9529;--k:#7dff95}:root .CASHIER{--t:#dcafc31f;--b:#dcafc340;--c:#dcafc329;--k:#dcafc3}:root .KITCHEN{--t:#ffbc5e1f;--b:#ffbc5e40;--c:#ffbc5e29;--k:#ffbc5e}
-[data-theme=light] .BAR{--t:#eef4ff;--b:#cfe0fb;--c:#d5e5fc;--k:#1f5fd0}[data-theme=light] .FLOOR{--t:#edf9f3;--b:#c9ebdc;--c:#d1f0e1;--k:#119468}[data-theme=light] .CASHIER{--t:#f6f0fe;--b:#e0d5f7;--c:#e6dcf9;--k:#6b3fc8}[data-theme=light] .KITCHEN{--t:#fff6ec;--b:#f8e1c6;--c:#fde6cc;--k:#dd7710}
+:root .BAR{--t:#87d1ff1f;--b:#87d1ff40;--c:#87d1ff29;--k:#87d1ff}:root .FLOOR{--t:#7dff951f;--b:#7dff9540;--c:#7dff9529;--k:#7dff95}:root .CASHIER{--t:#dcafc31f;--b:#dcafc340;--c:#dcafc329;--k:#dcafc3}:root .KITCHEN{--t:#ffbc5e1f;--b:#ffbc5e40;--c:#ffbc5e29;--k:#ffbc5e}:root .HOUSEKEEPING{--t:#6ee7f91f;--b:#6ee7f940;--c:#6ee7f929;--k:#6ee7f9}
+[data-theme=light] .BAR{--t:#eef4ff;--b:#cfe0fb;--c:#d5e5fc;--k:#1f5fd0}[data-theme=light] .FLOOR{--t:#edf9f3;--b:#c9ebdc;--c:#d1f0e1;--k:#119468}[data-theme=light] .CASHIER{--t:#f6f0fe;--b:#e0d5f7;--c:#e6dcf9;--k:#6b3fc8}[data-theme=light] .KITCHEN{--t:#fff6ec;--b:#f8e1c6;--c:#fde6cc;--k:#dd7710}[data-theme=light] .HOUSEKEEPING{--t:#ecfbfd;--b:#c4eef4;--c:#d0f1f6;--k:#0e8aa0}
 :root:not([data-theme=light]) .logo{border-radius:50%;box-shadow:0 0 0 1px #666}
 .tg,.tg *{-webkit-tap-highlight-color:transparent}
 .tg{margin-left:auto;flex:none;position:relative;display:block;width:54px;height:28px;padding:0;border:0;border-radius:99px;background:none;-webkit-appearance:none;appearance:none;outline:0!important;box-shadow:none!important;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -296,6 +297,7 @@ ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',minus:'<path d="M5
 BAR:'<path d="M4 5h16l-8 9zM12 14v6M8 20h8"/>',FLOOR:'<path d="M4 9h16M6 9v10M18 9v10M4 5v4M20 5v4M9 13h6"/>',
 CASHIER:'<rect x="5" y="4" width="14" height="6" rx="1.5"/><path d="M3.5 10h17v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1zM8 14h8"/>',
 KITCHEN:'<path d="M7 20v-5a4 4 0 0 1-1-7.7A4 4 0 0 1 12 5a4 4 0 0 1 6 2.3A4 4 0 0 1 17 15v5zM7 17h10"/>',
+HOUSEKEEPING:'<path d="M12 11 16 3"/><path d="M9 11h6l3 10H6z"/><path d="M10 15l-1 6M14 15l1 6"/>',
 up:'<path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',
 xls:'<path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v4h4M9.5 12l5 5M14.5 12l-5 5"/>',
 warn:'<path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.1"/>',
@@ -306,7 +308,7 @@ const BALL='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><
 const SH={P:['Pagi','09.00–17.00'],S:['Siang','11.30–19.30'],R:['Malam','16.30–00.30'],L:['Libur','Tidak bertugas'],I:['Izin','Tidak bertugas'],K:['Sakit','Tidak bertugas'],'-':['','Kosong']};
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sept','Okt','Nov','Des'],MONL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],DAY=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const rows=s=>s.split(',').map(n=>({n,s:Array(14).fill('-')}));
-const D={BAR:{t:'Bar',st:[]},FLOOR:{t:'Floor',st:[]},CASHIER:{t:'Cashier',st:[]},KITCHEN:{t:'Kitchen',st:[]}};
+const D={BAR:{t:'Bar',st:[]},FLOOR:{t:'Floor',st:[]},CASHIER:{t:'Cashier',st:[]},KITCHEN:{t:'Kitchen',st:[]},HOUSEKEEPING:{t:'Housekeeping',st:[]}};
 const S={pr:'adm',view:'home',tab:'admin',div:'FLOOR',wk:0,sel:0,start:'2026-12-05'};const MIN_START='2026-12-05';
 Object.values(D).forEach(d=>d.h={P:'',S:'',R:'',L:'Tidak bertugas'});
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -315,6 +317,8 @@ const days=()=>{const b=new Date(S.start+'T00:00');return[...Array(PN())].map((_
 const f=d=>d.getDate()+' '+MON[d.getMonth()],rng=(a,b)=>a.getMonth()==b.getMonth()?a.getDate()+'–'+f(b):f(a)+'–'+f(b);
 const cnt=(k,i)=>{const c={P:0,S:0,R:0,L:0};D[k].st.forEach(p=>{const x=p.s[i];if(x in c)c[x]++;else if(KA.includes(x))c.L++});return c};
 const KS=[...'PSRL'],KA=[...'IK'];
+// Shift kerja (P/S/R) yang dihapus per divisi disimpan di D[k].h.off, mis. 'R'. Ikut tersimpan lewat field hours.
+const offOf=k=>String((D[k]&&D[k].h&&D[k].h.off)||'').replace(/[^PSR]/g,'');
 
 function closeSheet(){$('#sheet').classList.remove('open');$('#shade').style.display='none'}
 function close(){closeSheet()}
@@ -341,7 +345,7 @@ window.__back=onBack;
 $('#tg').onclick=async()=>{$('#tg').blur();const r=document.documentElement,t=r.dataset.theme=='light'?'dark':'light';r.dataset.theme=t;
 try{localStorage.jt=t}catch(e){}menuSync()};
 function rx(){persist();close();const o=$('.xs'),l=o?o.scrollLeft:0,t=o?o.scrollTop:0,y=scrollY;draw();const n=$('.xs');if(n){n.scrollLeft=l;n.scrollTop=t}scrollTo(0,y)}
-function setS(i,j,c){if(!isA()&&('LIK'.includes(c)||'LIK'.includes(D[S.div].st[i].s[j])))return;D[S.div].st[i].s[j]=c;rx()}
+function setS(i,j,c){if(!isA()&&('IK'.includes(c)||'IK'.includes(D[S.div].st[i].s[j])))return;D[S.div].st[i].s[j]=c;rx()}
 function hrs(q){if(!isA())return;const v=D[S.div].h[q],m=v.match(/(\d{1,2})[.:](\d{2})\s*[–-]\s*(\d{1,2})[.:](\d{2})/),p=n=>String(n).padStart(2,'0');
 open(`<h3 class="pt">Jam kerja ${SH[q][0]}</h3>`+(q=='L'?`<input type="text" id="h1" value="${esc(v)}">`:`<div style="display:flex;gap:8px"><input type="time" id="h1" value="${m?p(m[1])+':'+m[2]:'09:00'}"><input type="time" id="h2" value="${m?p(m[3])+':'+m[4]:'17:00'}"></div>`)+`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1" onclick="saveH('${q}')">Simpan</button><button class="btn dg" onclick="clrH('${q}')">Kosongkan</button></div>`)}
 function clrH(q){if(!isA())return;D[S.div].h[q]='';rx()}
@@ -350,7 +354,7 @@ function staff(i){const p=i<0?{n:''}:D[S.div].st[i];open(`<h3 class="pt">${i<0?'
 function saveS(i){const n=$('#nm').value.trim();if(!n)return;if(i<0)D[S.div].st.push({n,s:Array(PN()).fill('-')});else D[S.div].st[i].n=n;rx()}
 function delS(i){D[S.div].st.splice(i,1);rx()}
 
-const GN={BAR:{m:1,nw:1},FLOOR:{m:2,nw:0},KITCHEN:{m:1,nw:0,ev:2},CASHIER:{m:1,nw:1}};
+const GN={BAR:{m:1,nw:1},FLOOR:{m:2,nw:0},KITCHEN:{m:1,nw:0,ev:2},CASHIER:{m:1,nw:1},HOUSEKEEPING:{m:1,nw:0}};
 const gRange=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o};
 const gShuf=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gComb=(a,k)=>k==0?[[]]:a.flatMap((x,i)=>gComb(a.slice(i+1),k-1).map(t=>[x,...t]));
@@ -444,10 +448,12 @@ return(avoid&&run(avoid))||run('')}
 function genRandom(key,st,we,r=Math.random,hist=null,avoid=''){GD=we.length;
 const n=st.length;if(!n)return{err:'Belum ada staff.'};
 const cfg=GN[key]||{m:1,nw:0};
+const off=offOf(key),act=[...'PSR'].filter(c=>!off.includes(c));if(!act.length)return{err:'Semua shift kerja divisi ini sudah dihapus.'};
 const fx=st.map(p=>new Set(p.s.map((x,d)=>x=='L'?d:-1).filter(d=>d>=0)));
-const b0=gRange(0,GD-1).map(d=>fx.filter(F=>F.has(d)).length),ca=key=='CASHIER',opt=ca?['P','R']:['P','S','R'],tr=ca?(()=>true):gTr;
+const b0=gRange(0,GD-1).map(d=>fx.filter(F=>F.has(d)).length),ca=key=='CASHIER',o0=(ca?['P','R']:['P','S','R']).filter(c=>act.includes(c)),opt=o0.length?o0:act,tr=ca?(()=>true):act.length<3?((p,c)=>!p||act.length<2||p!=c):gTr;
+const rq=(x,lv)=>{if(!off)return gReq(key,cfg.m,x,lv);let q;if(ca)q=gReq(key,cfg.m,x,lv);else{const f=Math.min(cfg.m,Math.floor(x/act.length)),v=Math.max(Math.min(1,f),f-lv);q={P:v,S:v,R:v}}for(const c of off)q[c]=0;return q};
 const solve=hs=>{const notes=[];let rows=null;
-if(key=='CASHIER'&&n==2){const c=gCash2(st,fx,we,r,hs,avoid);
+if(key=='CASHIER'&&n==2&&!off){const c=gCash2(st,fx,we,r,hs,avoid);
 if(c){const{best,bc}=c;
 rows=st.map((p,i)=>{const l=i?best.Lb:best.La;return gRange(0,GD-1).map(d=>l.includes(d)?'L':fx[i].has(d)?p.s[d]:best.ass[d][i])});
 if(bc>=100)notes.push('Ada hari tanpa Cashier yang bertugas.');
@@ -456,7 +462,7 @@ if(!rows){const cap0=Math.max(1,Math.ceil(n/(cfg.nw?5:7)),...b0),opts=st.map((_,
 const look=rw=>{const h2=rw.map(x=>gTail(x.join('')));
 const o2=st.map((_,i)=>gOpts(new Set(),6,7,cfg.nw,we,h2[i])),p2=h2.map(h=>h?6-Math.min(h.s,6):null),L2=gPick(o2,cap0,r,p2,1e6);if(!L2)return false;
 const offs=L2.map(l=>new Set(l)),segs=gSegs(offs,h2).sort((a,b)=>a.a-b.a),w=gRange(0,GD-1).map(d=>offs.filter(O=>!O.has(d)).length);
-return gDfs(segs,w,w.map(x=>gReq(key,cfg.m,x,0)),r,3000,1,0,opt,tr).length>0};
+return gDfs(segs,w,w.map(x=>rq(x,0)),r,3000,1,0,opt,tr).length>0};
 const pick=cs=>{cs.forEach(c=>{if(!look(c.rw))c.sc+=40});const m=Math.min(...cs.map(c=>c.sc)),pool=cs.filter(c=>c.sc<=m+2);return pool[Math.floor(r()*pool.length)]};
 let best=null,fb=null;
 const tiers=[];for(const[cp,bud,l0]of[[cap0,0,0],[cap0,0,1],[cap0,1,0],[cap0,1,1],[cap0,2,1],[cap0,4,1],[cap0+1,4,1],[cap0+1,12,1]]){const lv=ca||cfg.m<2?0:l0;if(!tiers.some(t=>t[0]==cp&&t[1]==bud&&t[2]==lv))tiers.push([cp,bud,lv])}
@@ -465,11 +471,11 @@ for(let at=0;at<80&&cands.length<40&&Date.now()-t0<300;at++){
 const Lc=gPick(opts,cp,r,pf,at==0?1e6:at<10?50:6,b0);if(!Lc)continue;
 const offs=st.map((_,i)=>new Set([...fx[i],...Lc[i]]));
 const segs=gShuf(gSegs(offs,hs),r).sort((a,b)=>a.a-b.a);
-const w=gRange(0,GD-1).map(d=>offs.filter(O=>!O.has(d)).length),req=w.map(x=>gReq(key,cfg.m,x,lv));
-const gq=cfg.ev?w.map(x=>{const q=Math.floor(x/3);return{P:q,S:q,R:q}}):req;
+const w=gRange(0,GD-1).map(d=>offs.filter(O=>!O.has(d)).length),req=w.map(x=>rq(x,lv));
+const gq=cfg.ev?w.map(x=>{const q=Math.floor(x/act.length),o={P:0,S:0,R:0};act.forEach(c=>{o[c]=q});return o}):req;
 for(const o of gDfs(segs,w,req,r,5000,4,bud,opt,tr,gq)){const rw=gRows(st,offs,Lc,segs,o.as);
-const ov=gRange(0,GD-1).reduce((a,d)=>a+Math.max(0,Lc.filter(l=>l.includes(d)).length-cap0),0),sh=key=='CASHIER'?0:gRange(0,GD-1).reduce((a,d)=>{const c={P:0,S:0,R:0};rw.forEach(x=>{if(x[d] in c)c[x[d]]++});return a+Math.max(0,cfg.m-c.P)+Math.max(0,cfg.m-c.S)+Math.max(0,cfg.m-c.R)},0);
-const ev=cfg.ev?cfg.ev*gRange(0,GD-1).reduce((a,d)=>{const c={P:0,S:0,R:0};let w=0;rw.forEach(x=>{if(x[d] in c){c[x[d]]++;w++}});return a+['P','S','R'].reduce((u,q)=>u+(c[q]-w/3)**2,0)},0):0;
+const ov=gRange(0,GD-1).reduce((a,d)=>a+Math.max(0,Lc.filter(l=>l.includes(d)).length-cap0),0),sh=key=='CASHIER'?0:gRange(0,GD-1).reduce((a,d)=>{const c={P:0,S:0,R:0};rw.forEach(x=>{if(x[d] in c)c[x[d]]++});return a+act.reduce((u,q)=>u+Math.max(0,cfg.m-c[q]),0)},0);
+const ev=cfg.ev?cfg.ev*gRange(0,GD-1).reduce((a,d)=>{const c={P:0,S:0,R:0};let w=0;rw.forEach(x=>{if(x[d] in c){c[x[d]]++;w++}});return a+act.reduce((u,q)=>u+(c[q]-w/act.length)**2,0)},0):0;
 const stay=ca?segs.reduce((a,g,k)=>a+(!g.fixed&&(g.p?o.as[g.p.k]:g.ps)==o.as[k]?1:0),0):0;
 cands.push({rw,df:o.df,sg:avoid?gSig(rw):'',sc:gScore(rw,hs)+100*ov+5*sh+200*o.df+stay+ev})}}
 if(cands.length){const pl=avoid?cands.filter(c=>c.sg!=avoid):cands;if(avoid&&!pl.length){fb=fb||cands;continue}best=pick(pl)}}
@@ -477,7 +483,7 @@ if(!best&&fb)best=pick(fb);
 if(!best)return null;
 rows=best.rw;if(key=='CASHIER'&&best.df)notes.push('Aturan Cashier (Pagi dan Malam masing-masing minimal 1 bila bekerja berdua) tidak terpenuhi pada '+best.df+' shift.')}
 if(rows.some((x,i)=>x.filter(c=>c=='L').length>Math.max(fx[i].size,Math.ceil(GD/7))))notes.push('Libur tambahan dibuat untuk staff yang dengan Libur sekarang bekerja lebih dari 6 hari berturut-turut.');
-if(key!='CASHIER'){const bad=gRange(0,GD-1).filter(d=>{const c={P:0,S:0,R:0};rows.forEach(x=>{if(x[d] in c)c[x[d]]++});return c.P<cfg.m||c.S<cfg.m||c.R<cfg.m});
+if(key!='CASHIER'){const bad=gRange(0,GD-1).filter(d=>{const c={P:0,S:0,R:0};rows.forEach(x=>{if(x[d] in c)c[x[d]]++});return act.some(q=>c[q]<cfg.m)});
 if(bad.length)notes.push('Target '+cfg.m+' orang per shift tidak tercapai pada '+bad.length+' hari karena staff yang tersedia terbatas (libur).')}
 return{rows,notes}};
 const has=hist&&hist.some(Boolean);
@@ -517,7 +523,7 @@ const gPer=()=>{const a=days(),s=a[0].d,e=a[a.length-1].d;return s.getDate()+' '
 function genAsk(){if(!isA())return;const k=S.div,d=D[k];if(!d.st.length){toast('Belum ada staff');return}
 open(`<h3 class="pt">Generate shift ${esc(d.t)}</h3><p class="sub">Jadwal ${esc(d.t)} periode ${gPer()} dibuat ulang secara acak, hari Libur tetap di tempatnya.</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="genDiv()">Generate</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
 function genDiv(){if(!isA())return;const k=S.div,d=D[k];
-const base=d.st.map(p=>({n:p.n,s:p.s.map(x=>x=='L'?'L':'-')})),hs=gHist(k),wk=days().map(x=>x.we),now=d.st.map(p=>p.s.join('')).join('|');
+const base=d.st.map(p=>({n:p.n,s:p.s.map(x=>x=='L'?'L':'-')})),hs=(h=>h&&offOf(k)&&h.some(x=>x&&x.last&&offOf(k).includes(x.last))?null:h)(gHist(k)),wk=days().map(x=>x.we),now=d.st.map(p=>p.s.join('')).join('|');
 const r=genRandom(k,base,wk,Math.random,hs,now);
 if(r.err){close();toast(r.err);return}
 if(r.rows.map(x=>x.join('')).join('|')==now)r.notes.push('Dengan Libur yang tetap (dan sambungan dari periode lalu), hanya ada satu pola yang memenuhi semua aturan, jadi hasilnya sama dengan jadwal sebelumnya. Untuk ikut mengacak Libur, ubah dulu sel Libur menjadi Kosong.');
@@ -531,7 +537,15 @@ const snap=u.pop();d.st.forEach(p=>{const m=snap.find(x=>x.name==p.n);if(m)p.s=[
 toast('Shift '+d.t+' dikembalikan'+(u.length?' ('+u.length+' undo tersisa)':''))}
 function rstOk(){const d=D[S.div];return d.st.some(p=>p.s.some(x=>isA()?x!='-':!'LIK-'.includes(x)))||(isA()&&!!(d.h.P||d.h.S||d.h.R||(d.h.L||'Tidak bertugas')!='Tidak bertugas'))}
 function rstAsk(){if(!rstOk())return;open(`<h3 class="pt">Reset jadwal ${esc(D[S.div].t)}?</h3><p class="sub">${isA()?'Semua shift dan jam kerja divisi ini dikosongkan.':'Shift Pagi, Siang, dan Malam divisi ini dikosongkan. Libur, Izin, Sakit, dan jam kerja tidak berubah.'}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="rstDiv()">Reset</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
-function rstDiv(){const d=D[S.div];d.st.forEach(p=>{p.s=isA()?Array(PN()).fill('-'):p.s.map(x=>'LIK'.includes(x)?x:'-')});if(isA())d.h={P:'',S:'',R:'',L:'Tidak bertugas'};rx()}
+function rstDiv(){const d=D[S.div];d.st.forEach(p=>{p.s=isA()?Array(PN()).fill('-'):p.s.map(x=>'LIK'.includes(x)?x:'-')});if(isA())d.h={P:'',S:'',R:'',L:'Tidak bertugas',off:offOf(S.div)};rx()}
+const OFFQ=['P','S','R'];
+function offAsk(){if(!isA())return;const k=S.div,d=D[k],off=offOf(k),act=OFFQ.filter(q=>!off.includes(q));
+open(`<h3 class="pt">Hapus shift kerja ${esc(d.t)}</h3>`+(act.length>1?`<p class="sub">Pilih shift yang dihapus dari divisi ini.</p><div class="dl">${act.map(q=>`<button class="btn dg w" onclick="offConfirm('${q}')">${SH[q][0]}</button>`).join('')}</div>`:'<p class="sub">Minimal satu shift kerja harus tersisa.</p>')+(off?`<p class="sub" style="margin-top:14px">Shift yang sudah dihapus</p><div class="dl">${[...off].map(q=>`<button class="btn gy w" onclick="offBack('${q}')">Pulihkan ${SH[q][0]}</button>`).join('')}</div>`:'')+`<button class="btn w" style="margin-top:10px" onclick="closeSheet()">Batal</button>`)}
+function offConfirm(q){if(!isA())return;const d=D[S.div],n=d.st.reduce((a,p)=>a+p.s.filter(x=>x==q).length,0),nm=SH[q][0];
+open(`<h3 class="pt">Hapus shift ${nm}?</h3><p class="sub">Pilihan ${nm}, kolom ${nm} di Rekap Shift, baris ${nm} di Jumlah Staff Per Shift, dan Jam Kerja ${nm} dihapus dari ${esc(d.t)}.${n?` ${n} sel jadwal yang berisi ${nm} ikut dikosongkan.`:''}</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="offDo('${q}')">Ya, hapus</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
+function offDo(q){if(!isA())return;const d=D[S.div],off=offOf(S.div);if(!OFFQ.includes(q)||off.includes(q)||OFFQ.filter(c=>!off.includes(c)).length<2)return;
+d.st.forEach(p=>{p.s=p.s.map(x=>x==q?'-':x)});d.h.off=[...off,q].sort().join('');rx();toast('Shift '+SH[q][0]+' dihapus')}
+function offBack(q){if(!isA())return;const d=D[S.div];d.h.off=[...offOf(S.div)].filter(c=>c!=q).join('');rx();toast('Shift '+SH[q][0]+' dipulihkan')}
 function delList(){const l=D[S.div].st;open(`<h3 class="pt">Hapus staff</h3>${l.length?`<div class="dl">${l.map((p,i)=>`<button class="btn dg w" onclick="delAsk(${i})">${esc(p.n)}</button>`).join('')}</div>`:'<p class="sub">Belum ada staff.</p>'}`)}
 function delAsk(i){open(`<h3 class="pt">Hapus ${esc(D[S.div].st[i].n)}?</h3><p class="sub">Jadwal staff ini ikut terhapus.</p><div style="display:flex;gap:8px"><button class="btn dg" style="flex:1" onclick="delS(${i})">Ya, hapus</button><button class="btn" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
 function per(){open(`<h3>Ubah periode</h3><label for="sd" class="mut" style="font-size:calc(13px*var(--u));color:var(--mute)">Tanggal mulai</label><input type="date" id="sd" min="${MIN_START}" value="${S.start}" style="margin-top:6px"><button class="btn w" onclick="setStart($('#sd').value);S.sel=todayIdx();closeSheet();draw()">Simpan periode</button>`)}
@@ -553,7 +567,7 @@ let r=0;if(!only){H[0]=32;add(0,0,'JADWAL KERJA',{cs:E+5,bg:NAVY,fg:'#fff',b:1,f
 H[1]=24;add(1,0,ptxt(),{cs:E+5,bg:'#dce6f1',fg:NAVY,b:1,fs:11,al:'l',nb:1,sp:1});H[2]=12;r=3}
 (only?[only]:(sub||Object.keys(D))).forEach((k,bi)=>{
 if(bi){H[r]=14;r++}
-const st=D[k].st,n=st.length,rows=adm?3+n:Math.max(3+n,5),t=D[k].t.toUpperCase(),nv={bg:NAVY,fg:'#fff',b:1,fs:10};
+const st=D[k].st,n=st.length,off=offOf(k),ks=KS.filter(q=>!off.includes(q)),ak=ks.filter(q=>q!='L'),rows=adm?3+n:Math.max(3+n,1+ks.length),t=D[k].t.toUpperCase(),nv={bg:NAVY,fg:'#fff',b:1,fs:10};
 H[r]=H[r+1]=H[r+2]=20;
 add(r,0,t,{rs:2,cs:2,bg:TEAL,fg:'#fff',b:1,fs:11});
 mspans(a).forEach(m=>add(r,2+m.i,m.n<2?MON[m.m].toUpperCase():MONL[m.m].toUpperCase(),{cs:m.n,bg:m.m%2?SL2:SL1,fg:'#fff',b:1,fs:8.5}));
@@ -562,33 +576,33 @@ add(r+2,0,'NO',nv);add(r+2,1,'NAMA',nv);
 st.forEach((p,i)=>{const y=r+3+i,c={P:0,S:0,R:0,L:0};p.s.forEach(x=>{if(x in c)c[x]++;else if(KA.includes(x))c.L++});
 add(y,0,i+1);add(y,1,p.n,{al:'l',ed:{t:'n',i}});
 p.s.forEach((x,j)=>add(y,2+j,SH[x][0],{bg:SC[x][0],fg:SC[x][1],b:x!='L'?1:0,ed:{t:'s',i,j,v:x}}));
-if(adm){add(y,E,c.P);add(y,E+1,c.S);add(y,E+2,c.R);add(y,E+3,c.P+c.S+c.R,{bg:'#f2f2f2',b:1});add(y,E+4,c.L)}});
+if(adm){ak.forEach((q,i)=>add(y,E+i,c[q]));add(y,E+ak.length,c.P+c.S+c.R,{cs:4-ak.length,bg:'#f2f2f2',b:1});add(y,E+4,c.L)}});
 for(let y=r+3;y<r+rows;y++)H[y]=22;
 fr(r,0,r+2+n,E-1);
 if(adm){
 add(r,E,'REKAP SHIFT ('+(N==14?'2 MINGGU':N+' HARI')+')',{cs:5,bg:SL1,fg:'#fff',b:1});
-['P','S','R'].forEach((q,i)=>add(r+1,E+i,SH[q][0],{rs:2,bg:SC[q][0],fg:SC[q][1],b:1}));
-add(r+1,E+3,'Total Shift',{rs:2,...nv});add(r+1,E+4,'Libur',{rs:2,bg:SC.L[0],fg:SC.L[1],b:1});
+ak.forEach((q,i)=>add(r+1,E+i,SH[q][0],{rs:2,bg:SC[q][0],fg:SC[q][1],b:1}));
+add(r+1,E+ak.length,'Total Shift',{rs:2,cs:4-ak.length,...nv});add(r+1,E+4,'Libur',{rs:2,bg:SC.L[0],fg:SC.L[1],b:1});
 fr(r,E,r+2+n,E+4);
 const e=r+3+n;H[e]=22;
 add(e,0,'JUMLAH STAFF PER SHIFT',{cs:E,bg:'#d9d9d9',fg:'#404040',b:1,al:'l',sp:1});
 add(e,E,'SHIFT',{cs:3,bg:SL1,fg:'#fff',b:1});add(e,E+3,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1});
-KS.forEach((q,i)=>{const y=e+1+i,[bg,fg]=SC[q];H[y]=22;
+ks.forEach((q,i)=>{const y=e+1+i,[bg,fg]=SC[q];H[y]=22;
 add(y,0,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});
 a.forEach((d,j)=>{const z=cnt(k,j)[q],bad=!z&&q!='L';add(y,2+j,z,{bg:bad?'#ffc7ce':bg,fg:bad?'#9c0006':fg,b:1})});
 add(y,E,SH[q][0],{cs:3,bg,fg,b:1,al:'l'});add(y,E+3,hh(D[k].h[q]),{cs:2,bg,fg,ed:{t:'h',q}})});
-fr(e,0,e+4,E-1);fr(e,E,e+4,E+4);cells.forEach(x=>{if(x.c==E)x.fl=0;if(x.r==e)x.ft=0});r=e+5}
+fr(e,0,e+ks.length,E-1);fr(e,E,e+ks.length,E+4);cells.forEach(x=>{if(x.c==E)x.fl=0;if(x.r==e)x.ft=0});r=e+ks.length+1}
 else{
 add(r,E+1,'SHIFT '+t,{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});add(r,E+3,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});
-KS.forEach((q,i)=>{const[bg,fg]=SC[q];add(r+1+i,E+1,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});add(r+1+i,E+3,hh(D[k].h[q]),{cs:2,bg,fg})});
-fr(r,E+1,r+4,E+4);r+=rows}
+ks.forEach((q,i)=>{const[bg,fg]=SC[q];add(r+1+i,E+1,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});add(r+1+i,E+3,hh(D[k].h[q]),{cs:2,bg,fg})});
+fr(r,E+1,r+ks.length,E+4);r+=rows}
 });
 return{W,H,cells,ed:!!ed}}
 const bd=(x,T,M)=>x.nb?'':(x.nr?'':`border-right:${x.fr?M:T} solid ${LN};`)+`border-bottom:${x.fb?M:T} solid ${LN};`+(x.fl?`border-left:${M} solid ${LN};`:'')+(x.ft?`border-top:${M} solid ${LN};`:'');
 
 function bar(x,T,M){const s=`background:${x.bg};color:${x.fg};font-weight:${x.b?700:400};`;
 return`<td colspan="2" class="fz sp bx" style="${s}font-size:calc(${x.fs}px*var(--ub));left:var(--ox);${bd({...x,nr:1},T,M)}"><span class="bl">${esc(x.t)}</span></td><td colspan="${x.cs-2}" style="${s}${bd({...x,fl:0},T,M)}"></td>`}
-const edx=(M,x)=>{if(!M.ed||!x.ed||(x.ed.t=='h'&&!isA()))return['','',''];const o=x.ed;if(o.t=='s'&&!isA()&&'LIK'.includes(o.v))return['','',''];return[' ed',o.t=='n'?` onclick="staff(${o.i})"`:o.t=='h'?` onclick="hrs('${o.q}')"`:'',o.t=='s'?`<select class="ds" aria-label="Pilih shift" onchange="setS(${o.i},${o.j},this.value)">${[...KS,'-',...KA].filter(c=>isA()||!'LIK'.includes(c)).map(c=>`<option value="${c}"${c==o.v?' selected':''}>${c=='-'?'Kosong':SH[c][0]}</option>`).join('')}</select>`:'']};
+const edx=(M,x)=>{if(!M.ed||!x.ed||(x.ed.t=='h'&&!isA()))return['','',''];const o=x.ed;if(o.t=='s'&&!isA()&&'IK'.includes(o.v))return['','',''];return[' ed',o.t=='n'?` onclick="staff(${o.i})"`:o.t=='h'?` onclick="hrs('${o.q}')"`:'',o.t=='s'?`<select class="ds" aria-label="Pilih shift" onchange="setS(${o.i},${o.j},this.value)">${[...KS,'-',...KA].filter(c=>(isA()||!'IK'.includes(c))&&!offOf(S.div).includes(c)).map(c=>`<option value="${c}"${c==o.v?' selected':''}>${c=='-'?'Kosong':SH[c][0]}</option>`).join('')}</select>`:'']};
 
 function xt(M,stk){const T1=stk?'var(--tn)':'1px',T2=stk?'var(--md)':'2px',FS=stk?(v=>`calc(${v}px*var(--u))`):(v=>v+'px'),by={},occ=new Set(),NC=M.W.length,TW=M.W.reduce((p,q)=>p+q,0);
 M.cells.forEach(x=>{(by[x.r]=by[x.r]||{})[x.c]=x;for(let i=0;i<x.rs;i++)for(let j=0;j<x.cs;j++)if(i||j)occ.add((x.r+i)+','+(x.c+j))});
@@ -607,8 +621,8 @@ const xv=(kind,cls,only)=>`<div class="xs ${cls}"><div class="xw">${xt(model(kin
 function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},1500)}
 
 const payload=()=>({start:S.start,n:PN(),divisions:Object.keys(D).map(k=>({key:k,title:D[k].t,hours:D[k].h,staff:D[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}))});
-const FB={apiKey:"AIzaSyCoh9L9XM2eaNBcDnMu9L8_GJvI3cG25q0",authDomain:"california-schedule.firebaseapp.com",projectId:"california-schedule",appId:"1:650591346430:web:42f5fc0dda7a383b524faf"},UK={BAR:'barista',FLOOR:'floor',CASHIER:'cashier',KITCHEN:'kitchen'};
-const DEMO={admin:'Admin',barista:'Barista',floor:'Floor',cashier:'Cashier',kitchen:'Kitchen'};
+const FB={apiKey:"AIzaSyCoh9L9XM2eaNBcDnMu9L8_GJvI3cG25q0",authDomain:"california-schedule.firebaseapp.com",projectId:"california-schedule",appId:"1:650591346430:web:42f5fc0dda7a383b524faf"},UK={BAR:'barista',FLOOR:'floor',CASHIER:'cashier',KITCHEN:'kitchen',HOUSEKEEPING:'housekeeping'};
+const DEMO={admin:'Admin',barista:'Barista',floor:'Floor',cashier:'Cashier',kitchen:'Kitchen',housekeeping:'Housekeeping'};
 const FBon=!!FB.apiKey;let db,au,U=null,DIRTY=0;
 try{document.documentElement.dataset.theme=localStorage.jt||'light'}catch(e){document.documentElement.dataset.theme='light'}
 const isA=()=>!!U&&U.u=='admin',own=()=>Object.keys(UK).find(k=>UK[k]==(U&&U.u)),vis=()=>isA()?Object.keys(D):(own()?[own()]:[]);
@@ -811,7 +825,7 @@ $('#ch').textContent=v?DAYL[t.getDay()]+', '+d+' '+MONL[m-1]+' '+y:'–';$('#ck'
 if(v){const n=iso(t);if(n<MIN_START){toast('Tanggal mulai paling awal 5 Des 2026',2500);draw();return}ensure(n);S.ps=n;draw()}}
 const V={
 home(){const a=days(),x=a[S.sel];return`<div class="rd"><div class="rd-h">${DAYL[x.d.getDay()]}, ${x.x} ${MONL[x.d.getMonth()]} ${x.d.getFullYear()}</div><div class="rd-s">${[...Array(Math.ceil(a.length/7))].map((_,g)=>`<div class="rd-g">${a.slice(g*7,g*7+7).map((y,i)=>{const n=g*7+i;return`<button class="${n==S.sel?'on':''}${y.we?' we':''}" onclick="go('home',{sel:${n}})">${y.n}<b>${y.x}</b></button>`}).join('')}</div>`).join('')}</div></div>
-${Object.keys(D).map(k=>`<section class="dc ${k}"><div class="dc-h"><i>${ico(k,19)}</i><b>${D[k].t}</b><span>${D[k].st.length} staff</span></div>${KS.map(c=>{const n=D[k].st.filter(p=>{const x=p.s[S.sel];return x==c||(c=='L'&&KA.includes(x))}).map(p=>esc(p.n));return`<div class="dc-r"><div class="dc-s"><i class="dot s${c}"></i><div><b>${SH[c][0]}</b>${c=='L'||!D[k].h[c]?'':`<small>${hh(D[k].h[c])}</small>`}</div></div><div class="dc-n">${n.join(', ')||'–'}</div><span class="slot">${n.length&&isLive(k,c,S.sel)?liveDot():''}</span><em class="dc-c">${n.length}</em></div>`}).join('')}</section>`).join('')}`},
+${Object.keys(D).map(k=>`<section class="dc ${k}"><div class="dc-h"><i>${ico(k,19)}</i><b>${D[k].t}</b><span>${D[k].st.length} staff</span></div>${KS.filter(c=>!offOf(k).includes(c)).map(c=>{const n=D[k].st.filter(p=>{const x=p.s[S.sel];return x==c||(c=='L'&&KA.includes(x))}).map(p=>esc(p.n));return`<div class="dc-r"><div class="dc-s"><i class="dot s${c}"></i><div><b>${SH[c][0]}</b>${c=='L'||!D[k].h[c]?'':`<small>${hh(D[k].h[c])}</small>`}</div></div><div class="dc-n">${n.join(', ')||'–'}</div><span class="slot">${n.length&&isLive(k,c,S.sel)?liveDot():''}</span><em class="dc-c">${n.length}</em></div>`}).join('')}</section>`).join('')}`},
 config(){let b;if(S.tab=='config')b=cfgBody();
 
 else if(S.tab=='print')b=prBody();
@@ -819,10 +833,11 @@ else b=`${hdA()}${stBanner()}<div class="dvs">${vis().map(k=>`<button class="dv 
 return`${periodFull()}${tabs()}${b}`},
 jadwal(){return xv('gl','g')},
 div(){const k=S.div,t=D[k].t;return`${periodFull()}<div class="crumb"><a href="#" onclick="go('config',{tab:'admin'});return false" aria-label="Home">${ico('home',22)}</a><em></em><a href="#" onclick="go('config',{tab:'admin'});return false">Administrator</a><i>/</i><span>${t}</span></div>${stBanner(S.start)}
-${isA()?`<div class="seg">${vis().map(x=>`<button class="${x==k?'on':''}" onclick="go('div',{div:'${x}'})">${D[x].t}</button>`).join('')}</div>`:''}
+${isA()?`<div class="seg dsg">${vis().map(x=>`<button class="${x==k?'on':''}" onclick="go('div',{div:'${x}'})">${D[x].t}</button>`).join('')}</div>`:''}
 ${xv('adm','pv',k)}
 <div class="ab cp"><button class="btn gn" onclick="staff(-1)">${ico('plus',20)}TAMBAH STAFF</button><button class="btn gy" onclick="rstAsk()"${rstOk()?'':' disabled'}>${ico('rst',20)}RESET JADWAL</button><button class="btn dg" onclick="delList()">${ico('minus',20)}HAPUS STAFF</button></div>
 ${isA()?`<div class="ab cp g2" style="margin-top:8px"><button class="btn" onclick="genAsk()">${ico('dice',20)}GENERATE RANDOM SHIFT</button><button class="btn gy" onclick="genUndo()"${(UN[k]||[]).length?'':' disabled'}>${ico('undo',20)}UNDO GENERATE</button></div>`:''}
+${isA()?`<div class="ab cp" style="margin-top:8px"><button class="btn dg" onclick="offAsk()">${ico('trash',20)}HAPUS SHIFT KERJA</button></div>`:''}
 <div class="ab cp" style="margin-top:8px"><button class="btn bl" onclick="saveCloud()">${ico('ok',20)}${rptOn()?'SIMPAN &amp; LAPORKAN':'SIMPAN'}</button></div>`},
 };
 V.approval=apView;
@@ -910,7 +925,7 @@ if(!blk&&k){const staff=[];
 if(!NN){const n=(rows[0]||[]).slice(1).filter(x=>/^\S+\s+\d{1,2}\/\d{1,2}$/.test(tx(x))).length;NN=n==31?31:14}
 if(!start){const m=tx(rows[0]&&rows[0][1]).match(/^(\S+)\s+(\d{1,2})\/(\d{1,2})/);if(m){const y0=new Date().getFullYear();for(const y of[y0,y0-1,y0+1]){const t=new Date(y,m[3]-1,+m[2]);if(t.getMonth()==m[3]-1&&DAY[t.getDay()].toLowerCase()==m[1].toLowerCase()){start=iso(t);src='judul kolom';break}}}}
 rows.slice(1).forEach(r=>{const nm=tx(r[0]);if(nm)staff.push({name:nm.slice(0,40),shifts:shifts(r,1,sn,nm)})});add(k,staff,null,sn)}});
-if(!divs.length)throw new Error('Tidak ada jadwal divisi yang bisa dibaca. Pakai file hasil Download Excel: sheet Administrator, atau satu sheet per divisi (Bar, Floor, Cashier, Kitchen).');
+if(!divs.length)throw new Error('Tidak ada jadwal divisi yang bisa dibaca. Pakai file hasil Download Excel: sheet Administrator, atau satu sheet per divisi (Bar, Floor, Cashier, Kitchen, Housekeeping).');
 if(!start){start=S.start;src='periode saat ini';warn.push('Tanggal mulai tidak terbaca dari file, memakai periode saat ini.')}
 if(NN!=14&&NN!=31)throw new Error('Periode di file ini '+NN+' hari. Yang didukung hanya 14 atau 31 hari.');
 if(start<MIN_START)throw new Error('Periode di file ini dimulai sebelum 5 Des 2026, batas paling awal. Periode sebelum tanggal itu tidak bisa diimpor.');
@@ -925,7 +940,7 @@ impDraw()}
 function impTab(k){IM.tab=k;impDraw()}
 function impReset(go){IM={st:'idle'};impDraw();if(go){const e=$('#imf');if(e)e.click()}}
 
-function impSet(p){snapPrev();S.start=p.start;PLEN[p.start]=p.n||14;p.divisions.forEach(v=>{const d=D[v.key];if(!d)return;d.st=v.staff.map(x=>({n:x.name,s:[...x.shifts]}));if(v.hours)Object.assign(d.h,v.hours)});S.sel=todayIdx()}
+function impSet(p){snapPrev();S.start=p.start;PLEN[p.start]=p.n||14;p.divisions.forEach(v=>{const d=D[v.key];if(!d)return;d.st=v.staff.map(x=>({n:x.name,s:[...x.shifts]}));if(v.hours)Object.assign(d.h,v.hours);const o=offOf(v.key);if(o)d.st.forEach(p=>{p.s=p.s.map(x=>o.includes(x)?'-':x)})});S.sel=todayIdx()}
 function impApply(){if(IM.st!='prev')return;const t=impTot(),n=IM.payload.divisions.length;
 {const t0=IM.payload.start,n0=IM.payload.n||14,x=Object.keys(ALL).filter(k=>k>=MIN_START&&k>t0&&k<=addD(t0,n0-1)).sort()[0];if(x)return toast('Bentrok dengan periode yang mulai '+perTxt(x).split(' – ')[0]+'. Ubah atau hapus periode itu dulu.',3800);ensure(t0);PLEN[t0]=n0;Object.keys(UK).forEach(k=>fixLen(ALL[t0][k],n0))}
 S.ps=IM.payload.start;usePeriod(S.ps);const bk=JSON.stringify(payload());impSet(IM.payload);IM={st:'done',bk,sum:n+' divisi · '+t.s+' staff · '+t.f+' shift terisi'};persist();draw()}

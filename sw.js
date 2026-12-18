@@ -1,4 +1,4 @@
-const CACHE='jadwal-kerja-v3';
+const CACHE='jadwal-kerja-v4';
 const SHELL=['./','index.html','pwa/manifest.webmanifest','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png','assets/apple-touch-icon.png'];
 const LIBS=['www.gstatic.com','cdnjs.cloudflare.com'];
 self.addEventListener('install',e=>{
