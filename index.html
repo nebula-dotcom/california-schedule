@@ -6,6 +6,7 @@
 <title>Belajar JavaScript dari Nol | nebula-dotcom.js</title>
 <meta name="description" content="Belajar dasar JavaScript lewat contoh kode yang bisa langsung diubah dan dijalankan di browser.">
 <meta name="theme-color" content="#3740ff">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
@@ -16,17 +17,17 @@ try {
 } catch (e) {}
 </script>
 <style>
-:root{color-scheme:light;--teks:light-dark(#202124,#e8eaed);--sedang:light-dark(#3c4043,#bdc1c6);--redup:light-dark(#5f6368,#9aa0a6);--aksen:light-dark(#3740ff,#a8adff);--garis:light-dark(#dadce0,#3c4043);--latar:light-dark(#fff,#202124);--halaman:light-dark(#f4f6fa,#17181b);--permukaan:light-dark(#e9edf4,#2d2e32);--tint:light-dark(#e5ecff,#262a45);--bayangan:0 1px 2px light-dark(rgba(60,64,67,.3),rgba(0,0,0,.6)),0 1px 3px 1px light-dark(rgba(60,64,67,.15),rgba(0,0,0,.4))}
+:root{color-scheme:only light;--teks:light-dark(#202124,#e8eaed);--sedang:light-dark(#3c4043,#bdc1c6);--redup:light-dark(#5f6368,#9aa0a6);--aksen:light-dark(#3740ff,#a8adff);--garis:light-dark(#dadce0,#3c4043);--latar:light-dark(#fff,#202124);--halaman:light-dark(#f4f6fa,#17181b);--permukaan:light-dark(#e9edf4,#2d2e32);--tint:light-dark(#e5ecff,#262a45);--bayangan:0 1px 2px light-dark(rgba(60,64,67,.3),rgba(0,0,0,.6)),0 1px 3px 1px light-dark(rgba(60,64,67,.15),rgba(0,0,0,.4))}
 :root[data-tema=dark]{color-scheme:dark}
 :root[data-tema=auto]{color-scheme:light dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:80px;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--halaman);color:var(--sedang);font:400 16px/1.6 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+html{font-size:14px;scroll-padding-top:80px;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--halaman);color:var(--sedang);font:400 1rem/1.6 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--aksen)}
 :focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
 h1,h2,h3,.logo,.tab,.btn,.lencana{font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-@media (min-width:900px){.wrap{padding:0 24px}}
+@media (min-width:900px){html{font-size:16px}.wrap{padding:0 24px}}
 
 header{position:sticky;top:0;z-index:5;background:var(--latar);border-bottom:1px solid var(--garis)}
 .bar{display:flex;align-items:center;gap:8px;height:56px}
@@ -73,8 +74,8 @@ header{position:sticky;top:0;z-index:5;background:var(--latar);border-bottom:1px
 
 .hero{display:grid;gap:24px;padding:24px 0 32px}
 .hero img{order:-1;display:block;width:100%;height:auto;border-radius:28px}
-h1{font-size:clamp(2.5rem,9vw,4rem);line-height:1.08;font-weight:500;letter-spacing:-.03em;color:var(--teks);margin:0 0 20px}
-.intro{font-size:1.25rem;line-height:1.6;color:var(--teks);max-width:60ch;margin:0 0 28px}
+h1{font-size:clamp(2rem,8vw,3.5rem);line-height:1.08;font-weight:500;letter-spacing:-.03em;color:var(--teks);margin:0 0 20px}
+.intro{font-size:1.125rem;line-height:1.6;color:var(--teks);max-width:60ch;margin:0 0 28px}
 @media (min-width:900px){.hero{grid-template-columns:1fr 1fr;align-items:center;gap:56px;padding:56px 0}.hero img{order:0}}
 .toc{background:var(--latar);border:1px solid var(--garis);border-radius:16px;padding:20px 24px;margin-bottom:8px}
 .toc h2{font-size:1rem;font-weight:500;margin:0 0 6px;color:var(--teks)}
@@ -89,15 +90,15 @@ h3{font-size:1.125rem;font-weight:500;color:var(--teks);margin:0 0 4px}
 p{margin:0 0 12px}
 code{background:var(--permukaan);border-radius:4px;padding:1px 5px;font:.875em "Roboto Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--teks)}
 
-textarea.kode{display:block;width:100%;background:var(--latar);color:var(--teks);border:1px solid var(--garis);border-radius:12px;padding:14px 16px;font:.875rem/1.6 "Roboto Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;resize:vertical;tab-size:2}
+textarea.kode{display:block;width:100%;background:var(--latar);color:var(--teks);border:1px solid var(--garis);border-radius:12px;padding:14px 16px;font:.9rem/1.6 "Roboto Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;resize:vertical;tab-size:2}
 .aksi{display:flex;gap:8px;margin:12px 0}
-.aksi .btn{height:32px;padding:0 16px;font-size:.8125rem;border-width:1px;border-radius:6px}
+.aksi .btn{height:32px;padding:0 16px;font-size:.875rem;border-width:1px;border-radius:6px}
 .term{background:#0c0c0c;border-radius:12px;overflow:hidden;box-shadow:var(--bayangan);color:#d4d4d4}
-.tb{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:#2b2b2b;font:.7rem "Roboto Mono",ui-monospace,Menlo,Consolas,monospace;color:#9a9a9a}
+.tb{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:#2b2b2b;font:.75rem "Roboto Mono",ui-monospace,Menlo,Consolas,monospace;color:#9a9a9a}
 .tb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}
 .tb i:nth-child(2){background:#febc2e}
 .tb i:nth-child(3){background:#28c840;margin-right:6px}
-.out{margin:0;padding:8px 12px 10px;min-height:3.2em;font:.78rem/1.5 "Roboto Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.out{margin:0;padding:8px 12px 10px;min-height:3.2em;font:.85rem/1.5 "Roboto Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
 .out div{min-height:1.5em}
 .out .u{color:#4ec94e}
 .out .p{color:#5b9dff}
