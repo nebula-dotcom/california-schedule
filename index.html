@@ -594,7 +594,7 @@ a.forEach((d,j)=>{const z=cnt(k,j)[q],bad=!z&&q!='L';add(y,2+j,z,{bg:bad?'#ffc7c
 add(y,E,SH[q][0],{cs:3,bg,fg,b:1,al:'l'});add(y,E+3,hh(D[k].h[q]),{cs:2,bg,fg,ed:{t:'h',q}})});
 fr(e,0,e+ks.length,E-1);fr(e,E,e+ks.length,E+4);cells.forEach(x=>{if(x.c==E)x.fl=0;if(x.r==e)x.ft=0});r=e+ks.length+1}
 else{
-add(r,E+1,'SHIFT '+t,{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});add(r,E+3,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});
+add(r,E+1,t,{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});add(r,E+3,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});
 ks.forEach((q,i)=>{const[bg,fg]=SC[q];add(r+1+i,E+1,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});add(r+1+i,E+3,hh(D[k].h[q]),{cs:2,bg,fg})});
 fr(r,E+1,r+ks.length,E+4);r+=rows}
 });
