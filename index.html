@@ -92,6 +92,16 @@ nav button.on{color:var(--pri);font-weight:600}nav button.on::after{content:"";p
 #sheet h3.pt{color:var(--pri);font-size:calc(13px*var(--u));letter-spacing:.5px;text-transform:uppercase;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 #sheet select{width:100%;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:0 10px;margin-bottom:12px}.seg button:disabled{opacity:.4}
 #sheet input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:0 10px;min-height:40px;margin-bottom:10px}
+.pgw{display:grid;gap:6px;margin-bottom:12px}
+.pgw button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;text-align:left;font-size:calc(13px*var(--u))}
+.pgw .pgr{min-width:0}.pgw .pgr b{font-weight:700}
+.pgw .pgd{flex:none;color:var(--mute);font-size:calc(11px*var(--u));font-weight:600}
+.pgw button.on{border-color:var(--pri);background:var(--soft)}.pgw button.on .pgd{color:var(--pri)}
+.pgs{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:2px 12px;margin-bottom:12px}
+.pgk{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:baseline;padding:9px 0;font-size:calc(12.5px*var(--u));line-height:1.45}
+.pgk+.pgk{border-top:1px solid var(--line)}
+.pgk>span{color:var(--mute);font-weight:600}.pgk>div{color:var(--ink)}.pgk b{font-weight:700}
+.pgk small{display:block;color:var(--mute);font-size:calc(11px*var(--u));margin-top:2px}
 #sheet input.imp-f{width:1px;height:1px;min-height:0;padding:0;margin:0;border:0}
 .dl{display:grid;gap:6px}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
@@ -672,20 +682,24 @@ let f='%PDF-1.4\n';const off=[];for(let i=1;i<ob.length;i++){off[i]=f.length;f+=
 const xr=f.length;f+='xref\n0 '+ob.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+ob.length+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';
 return{blob:new Blob([Uint8Array.from(f,c=>c.charCodeAt(0))],{type:'application/pdf'}),name:'jadwal_'+S.start+'_'+(kind=='adm'?(pt?'administrator_potrait':'administrator_landscape'):'global')+'.pdf'}}
 const xls=()=>exportFile('xlsx');
-const PG={len:7,from:0,mode:'gl'},wait=ms=>new Promise(r=>setTimeout(r,ms));
-const pgN=()=>PG.len==31?PN():PG.len;
-function pgWin(){const n=pgN(),mx=Math.max(0,PN()-n);PG.from=Math.min(Math.max(0,PG.from),mx);return{a:PG.from,n}}
+const PG={len:7,wk:0,mode:'gl'},wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pgL=()=>PG.len==31?PN():PG.len;
+function pgPcs(){const P=PN(),L=pgL(),c=Math.max(1,Math.floor(P/L));return[...Array(c)].map((_,i)=>({a:i*L,n:i==c-1?P-i*L:L}))}
+function pgWin(){const p=pgPcs();PG.wk=Math.min(Math.max(0,PG.wk),p.length-1);return p[PG.wk]}
+const dfb=d=>`<b>${DAYL[d.getDay()]}</b> ${d.getDate()} ${MON[d.getMonth()]}`;
 const pgDate=d=>d.getDate()+'-'+MON[d.getMonth()]+'-'+d.getFullYear();
 function pgName(k,w){const a=days();return'Jadwal_'+(k?D[k].t:'Global').replace(/[^A-Za-z0-9]+/g,'_')+'_'+pgDate(a[w.a].d)+'_sd_'+pgDate(a[w.a+w.n-1].d)+'.png'}
 function png(){if(PG.len==31&&PN()<31)PG.len=14;pgOpen()}
-function pgSet(k,v){PG[k]=v;pgOpen()}
-function pgOpen(){const a=days(),w=pgWin(),mx=PN()-w.n,ks=Object.keys(D).filter(k=>D[k].st.length),nm=PG.mode=='div'?ks.length:1;
-const opt=[...Array(mx+1)].map((_,i)=>`<option value="${i}"${i==w.a?' selected':''}>${dfmt(a[i].d)}</option>`).join('');
+function pgSet(k,v){if(k=='len'){const a=pgWin().a;PG.len=v;PG.wk=Math.max(0,pgPcs().findIndex(x=>a>=x.a&&a<x.a+x.n))}else PG[k]=v;pgOpen()}
+function pgOpen(){const a=days(),w=pgWin(),pcs=pgPcs(),ks=Object.keys(D).filter(k=>D[k].st.length),nm=PG.mode=='div'?ks.length:1,
+s0=a[w.a].d,e0=a[w.a+w.n-1].d,yr=s0.getFullYear()!=e0.getFullYear()?' '+s0.getFullYear():'',
+kv=(l,v)=>`<div class="pgk"><span>${l}</span><div>${v}</div></div>`;
+const opt=pcs.length>1?`<p class="sub" style="margin:0 0 6px">Pilih tanggal</p><div class="pgw">${pcs.map((p,i)=>`<button type="button" class="${i==PG.wk?'on':''}" aria-pressed="${i==PG.wk}" onclick="pgSet('wk',${i})"><span class="pgr">${dfb(a[p.a].d)} – ${dfb(a[p.a+p.n-1].d)}</span><span class="pgd">${p.n} hari</span></button>`).join('')}</div>`:'';
 open(`<div class="sph"><h3>Save PNG</h3><button class="spx" type="button" aria-label="Tutup" onclick="closeSheet()">${ico('x',24)}</button></div>
 <p class="sub" style="margin:0 0 6px">Periode cetak</p><div class="seg">${[[7,'1 Minggu'],[14,'2 Minggu'],[31,'1 Bulan']].map(([n,l])=>`<button class="${PG.len==n?'on':''}"${n==31&&PN()<31?' disabled':''} onclick="pgSet('len',${n})">${l}</button>`).join('')}</div>
-${PG.len==31?'':`<p class="sub" style="margin:0 0 6px">Mulai dari tanggal</p><select id="pgf" onchange="pgSet('from',+this.value)">${opt}</select>`}
+${opt}
 <p class="sub" style="margin:0 0 6px">Hasil</p><div class="seg"><button class="${PG.mode=='gl'?'on':''}" onclick="pgSet('mode','gl')">Jadwal Global</button><button class="${PG.mode=='div'?'on':''}" onclick="pgSet('mode','div')">Tiap Divisi</button></div>
-<p class="sub" style="margin:0 0 12px;line-height:1.5">${dfmt(a[w.a].d)} – ${dfmt(a[w.a+w.n-1].d)} ${a[w.a+w.n-1].d.getFullYear()} (${w.n} hari)<br>${PG.mode=='div'?nm+' file PNG, satu per divisi, diunduh otomatis berurutan.':'1 file PNG berisi semua divisi.'}<br>Tampilan: ${S.pr=='adm'?'Administrator':'Jadwal Global'}</p>
+<div class="pgs">${kv('Periode',`${dfb(s0)}${yr} – ${dfb(e0)} ${e0.getFullYear()}`)}${kv('Durasi',w.n+' hari')}${kv('File',PG.mode=='div'?nm+' file PNG, satu per divisi<small>Diunduh otomatis berurutan</small>':'1 file PNG, berisi semua divisi')}${kv('Tampilan',S.pr=='adm'?'Administrator':'Jadwal Global')}</div>
 <div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="pgGo()">Simpan PNG</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
 async function shot(html){const box=document.createElement('div');box.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:20px';box.innerHTML=html;document.body.appendChild(box);
 try{const w=box.offsetWidth,h=box.offsetHeight;let sc=Math.min(4,Math.max(2,Math.round(3500/w*2)/2));while(sc>1&&w*sc*h*sc>32e6)sc-=.5;
