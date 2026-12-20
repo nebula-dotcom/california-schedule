@@ -90,6 +90,7 @@ nav button.on{color:var(--pri);font-weight:600}nav button.on::after{content:"";p
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-width:480px;margin:auto;transform:translateY(110%);transition:transform .2s;max-height:80vh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 #sheet.open{transform:none}#sheet h3{font-size:calc(15px*var(--u));font-weight:700;margin-bottom:10px}
 #sheet h3.pt{color:var(--pri);font-size:calc(13px*var(--u));letter-spacing:.5px;text-transform:uppercase;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#sheet select{width:100%;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:0 10px;margin-bottom:12px}.seg button:disabled{opacity:.4}
 #sheet input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:0 10px;min-height:40px;margin-bottom:10px}
 #sheet input.imp-f{width:1px;height:1px;min-height:0;padding:0;margin:0;border:0}
 .dl{display:grid;gap:6px}
@@ -355,143 +356,6 @@ function staff(i){const p=i<0?{n:''}:D[S.div].st[i];open(`<h3 class="pt">${i<0?'
 function saveS(i){const n=$('#nm').value.trim();if(!n)return;if(i<0)D[S.div].st.push({n,s:Array(PN()).fill('-')});else D[S.div].st[i].n=n;rx()}
 function delS(i){D[S.div].st.splice(i,1);rx()}
 
-const GN={BAR:{m:1,nw:1},FLOOR:{m:2,nw:0},KITCHEN:{m:1,nw:0,ev:2},CASHIER:{m:1,nw:1},HOUSEKEEPING:{m:1,nw:0}};
-const gRange=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o};
-const gShuf=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const gComb=(a,k)=>k==0?[[]]:a.flatMap((x,i)=>gComb(a.slice(i+1),k-1).map(t=>[x,...t]));
-let GD=14;
-const gTr=(p,c,gap)=>!p||(p!=c&&(gap||!(p=='R'&&c=='P')));
-let GRD=.7;const gSig=rw=>rw.map(x=>x.join('')).join('|');
-function gTail(t){if(!t||!t.length||t[t.length-1]=='-')return null;
-let s=0;for(let i=t.length-1;i>=0&&'PSR'.includes(t[i]);i--)s++;
-let pb=null;for(let i=t.length-1;i>=0;i--)if('PSR'.includes(t[i])){pb=t[i];break}
-const cnt={P:0,S:0,R:0};for(const c of t)if(c in cnt)cnt[c]++;
-let bl=0;if(s)for(let i=t.length-1;i>=0&&t[i]==t[t.length-1];i--)bl++;
-return{s,bl,last:s?t[t.length-1]:null,pb,cnt}}
-function gOpts(fx,gMin,gMax,nw,we,h,lim=6){
-const s0=h?Math.min(h.s,lim):0;
-const ok=d=>!fx.has(d)&&!(nw&&we[d]);
-const runsOk=O=>{let r=s0;for(let d=0;d<GD;d++){if(O.has(d))r=0;else if(++r>lim)return false}return true};
-const adj=L=>L.some(d=>fx.has(d-1)||fx.has(d+1)||L.includes(d+1));
-const out=[],Wk=[];for(let i=0;i*7+7<=GD;i++)Wk.push(gRange(i*7,i*7+6));if(GD%7)Wk.push(gRange(GD-GD%7,GD-1));
-const C=Wk.map((w,i)=>w.some(d=>fx.has(d))?[null]:[...(GD%7&&i==Wk.length-1?[null]:[]),...w.filter(d=>ok(d)&&(i||!h||(s0+d<=lim&&s0+d+1>=gMin)))]);
-(function rec(i,L,last){if(i==C.length){if(!adj(L)&&runsOk(new Set([...fx,...L])))out.push(L);return}
-for(const p of C[i]){if(p!==null&&last!==null&&(p-last<gMin||p-last>gMax))continue;rec(i+1,p===null?L:[...L,p],p===null?last:p)}})(0,[],null);
-if(!out.length){const c=gRange(0,GD-1).filter(ok);
-for(let k=0;k<=3&&!out.length;k++)for(const L of gComb(c,k)){if(!adj(L)&&runsOk(new Set([...fx,...L]))){out.push(L);if(out.length>=60)break}}}
-return out}
-function gPick(opts,cap,r,pf,bo,b0){const used=b0?b0.slice():Array(GD).fill(0),res=[];
-for(const i of gShuf(opts.map((_,i)=>i),r)){
-const c=opts[i].filter(L=>L.every(d=>used[d]<cap));if(!c.length)return null;
-const w=c.map(L=>(L.length>=2&&L.slice(1).every((x,j)=>x-L[j]==7)?(bo>100?1e3:3):1)*(pf&&pf[i]!=null&&L[0]===pf[i]?bo:1));let t=r()*w.reduce((a,b)=>a+b,0),k=0;
-while(k<c.length-1&&(t-=w[k])>=0)k++;
-res[i]=c[k];c[k].forEach(d=>used[d]++)}
-return res}
-function gSegs(offs,hist){const o=[];offs.forEach((O,i)=>{const h=hist&&hist[i];let prev=null;
-for(let d=0,a=-1;d<=GD;d++){if(d<GD&&!O.has(d)){if(a<0)a=d;continue}
-if(a<0)continue;
-const b=d-1,bl=a==0&&h&&h.s>0?h.bl:3,run=[];let x=a;
-if(bl<3){const n=Math.min(3-bl,b-a+1);run.push({i,a:x,b:x+n-1,fixed:h.last});x+=n}
-while(x<=b){const n=Math.min(3,b-x+1);run.push({i,a:x,b:x+n-1});x+=n}
-if(run.length>1){const l=run[run.length-1];if(l.a==l.b){run.pop();run[run.length-1].b=l.b}}
-run.forEach(g=>{g.p=prev;g.ps=prev?null:(h&&h.pb)||null;g.gap=prev?g.a-prev.b>1:!!(h&&h.pb&&(h.s==0||g.a>0));prev=g;o.push(g)});
-a=-1}});
-return o}
-const gReq=(key,m,w,lv)=>{if(key=='CASHIER')return w>=2?{P:lv>0?0:1,S:0,R:1}:{P:0,S:0,R:w?1:0};
-const f=Math.min(m,Math.floor(w/3)),q=Math.max(Math.min(1,f),f-lv);return{P:q,S:q,R:q}};
-function gDfs(segs,w,req,r,cap,want,bud,opt=['P','S','R'],tr=gTr,gq=req){
-segs.forEach((g,k)=>{g.k=k});
-const cnt=gRange(0,GD-1).map(()=>({P:0,S:0,R:0})),rem=w.slice(),lb=Array(GD).fill(0),as=[],out=[];let nodes=0,tot=0;
-const upd=(a,b)=>{for(let d=a;d<=b;d++){const q=req[d],c=cnt[d],df=Math.max(0,q.P-c.P)+Math.max(0,q.S-c.S)+Math.max(0,q.R-c.R),m=Math.max(0,df-rem[d]);tot+=m-lb[d];lb[d]=m}return tot<=bud};
-(function rec(k){if(out.length>=want||nodes>cap)return;
-if(k==segs.length){out.push({as:as.slice(),df:tot});return}
-const g=segs[k],pr=g.p?as[g.p.k]:g.ps;
-let cs=g.fixed?[g.fixed]:gShuf(opt.slice(),r);
-if(cs.length>1&&r()<GRD){const nd=c=>{let t=0;for(let d=g.a;d<=g.b;d++)t+=Math.max(0,gq[d][c]-cnt[d][c]);return t+r()*.9};cs=cs.map(c=>[nd(c),c]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])}
-for(const c of cs){
-if(!g.fixed&&!tr(pr,c,g.gap))continue;
-nodes++;as[k]=c;
-const sv=lb.slice(g.a,g.b+1),st0=tot;
-for(let d=g.a;d<=g.b;d++){cnt[d][c]++;rem[d]--}
-if(upd(g.a,g.b))rec(k+1);
-for(let d=g.a;d<=g.b;d++){cnt[d][c]--;rem[d]++}
-sv.forEach((v,j)=>{lb[g.a+j]=v});tot=st0;
-if(out.length>=want||nodes>cap)return}})(0);
-return out}
-function gScore(rows,hist){let sc=0;
-for(const c of 'PSR'){const t=rows.map((x,i)=>x.filter(v=>v==c).length+(hist&&hist[i]?hist[i].cnt[c]:0)),m=t.reduce((a,b)=>a+b,0)/t.length;sc+=t.reduce((a,b)=>a+(b-m)**2,0)/t.length}
-return sc}
-function gRows(st,offs,L,segs,as){
-const rows=st.map((p,i)=>gRange(0,GD-1).map(d=>L[i].includes(d)?'L':offs[i].has(d)?p.s[d]:null));
-segs.forEach((g,k)=>{for(let d=g.a;d<=g.b;d++)rows[g.i][d]=as[k]});
-return rows}
-function gCash2(st,fx,we,r,hist,avoid){
-const h0=hist&&hist[0],h1=hist&&hist[1];
-const o=[gOpts(fx[0],6,8,1,we,h0,7),gOpts(fx[1],6,8,1,we,h1,7)];
-const okT=(p,x)=>!p||p==x||x=='R',chg=(p,x)=>p&&p!=x?1:0;
-const run=av=>{let best=null,bc=1e9;
-for(const La of o[0])for(const Lb of o[1]){
-const off=[new Set([...fx[0],...La]),new Set([...fx[1],...Lb])],ass=[];
-(function rec(d,pa,pb,cost,sw,ra,rb){
-if(cost>bc)return;
-if(d==GD){if(av&&[0,1].map(i=>gRange(0,GD-1).map(x=>(i?Lb:La).includes(x)?'L':fx[i].has(x)?st[i].s[x]:ass[x][i]).join('')).join('|')==av)return;
-const t=cost+Math.abs(ra-rb)*1.5+r()*.5;if(t<bc){bc=t;best={La,Lb,sw,ass:ass.map(x=>x.slice())}}return}
-const a=!off[0].has(d),b=!off[1].has(d);
-if(!a&&!b){ass[d]=[null,null];rec(d+1,null,null,cost+100,sw,ra,rb);return}
-if(a!=b){const pv=a?pa:pb,c=chg(pv,'R');ass[d]=a?['R',null]:[null,'R'];
-rec(d+1,a?'R':null,b?'R':null,cost+c*20,sw+c,ra+(a?1:0),rb+(b?1:0));return}
-for(const[x,y]of[['P','R'],['R','P']]){
-if(!okT(pa,x)||!okT(pb,y))continue;
-const c=chg(pa,x)+chg(pb,y);ass[d]=[x,y];rec(d+1,x,y,cost+c*20,sw+c,ra+(x=='R'?1:0),rb+(y=='R'?1:0))}
-})(0,h0&&h0.s>0?h0.last:null,h1&&h1.s>0?h1.last:null,0,0,h0?h0.cnt.R:0,h1?h1.cnt.R:0)}
-return best?{best,bc}:null};
-return(avoid&&run(avoid))||run('')}
-function genRandom(key,st,we,r=Math.random,hist=null,avoid=''){GD=we.length;
-const n=st.length;if(!n)return{err:'Belum ada staff.'};
-const cfg=GN[key]||{m:1,nw:0};
-const off=offOf(key),act=[...'PSR'].filter(c=>!off.includes(c));if(!act.length)return{err:'Semua shift kerja divisi ini sudah dihapus.'};
-const fx=st.map(p=>new Set(p.s.map((x,d)=>x=='L'?d:-1).filter(d=>d>=0)));
-const b0=gRange(0,GD-1).map(d=>fx.filter(F=>F.has(d)).length),ca=key=='CASHIER',o0=(ca?['P','R']:['P','S','R']).filter(c=>act.includes(c)),opt=o0.length?o0:act,tr=ca?(()=>true):act.length<3?((p,c)=>!p||act.length<2||p!=c):gTr;
-const rq=(x,lv)=>{if(!off)return gReq(key,cfg.m,x,lv);let q;if(ca)q=gReq(key,cfg.m,x,lv);else{const f=Math.min(cfg.m,Math.floor(x/act.length)),v=Math.max(Math.min(1,f),f-lv);q={P:v,S:v,R:v}}for(const c of off)q[c]=0;return q};
-const solve=hs=>{const notes=[];let rows=null;
-if(key=='CASHIER'&&n==2&&!off){const c=gCash2(st,fx,we,r,hs,avoid);
-if(c){const{best,bc}=c;
-rows=st.map((p,i)=>{const l=i?best.Lb:best.La;return gRange(0,GD-1).map(d=>l.includes(d)?'L':fx[i].has(d)?p.s[d]:best.ass[d][i])});
-if(bc>=100)notes.push('Ada hari tanpa Cashier yang bertugas.');
-else if(best.sw>0)notes.push('Aturan Cashier (yang jaga sendirian harus Malam) hanya bisa dipenuhi dengan '+best.sw+'× pindah shift ke Malam tanpa libur.')}}
-if(!rows){const cap0=Math.max(1,Math.ceil(n/(cfg.nw?5:7)),...b0),opts=st.map((_,i)=>gOpts(fx[i],6,7,cfg.nw,we,hs&&hs[i])),pf=st.map((_,i)=>hs&&hs[i]?6-Math.min(hs[i].s,6):null);
-const look=rw=>{const h2=rw.map(x=>gTail(x.join('')));
-const o2=st.map((_,i)=>gOpts(new Set(),6,7,cfg.nw,we,h2[i])),p2=h2.map(h=>h?6-Math.min(h.s,6):null),L2=gPick(o2,cap0,r,p2,1e6);if(!L2)return false;
-const offs=L2.map(l=>new Set(l)),segs=gSegs(offs,h2).sort((a,b)=>a.a-b.a),w=gRange(0,GD-1).map(d=>offs.filter(O=>!O.has(d)).length);
-return gDfs(segs,w,w.map(x=>rq(x,0)),r,3000,1,0,opt,tr).length>0};
-const pick=cs=>{cs.forEach(c=>{if(!look(c.rw))c.sc+=40});const m=Math.min(...cs.map(c=>c.sc)),pool=cs.filter(c=>c.sc<=m+2);return pool[Math.floor(r()*pool.length)]};
-let best=null,fb=null;
-const tiers=[];for(const[cp,bud,l0]of[[cap0,0,0],[cap0,0,1],[cap0,1,0],[cap0,1,1],[cap0,2,1],[cap0,4,1],[cap0+1,4,1],[cap0+1,12,1]]){const lv=ca||cfg.m<2?0:l0;if(!tiers.some(t=>t[0]==cp&&t[1]==bud&&t[2]==lv))tiers.push([cp,bud,lv])}
-for(const[cp,bud,lv]of tiers){if(best)break;const t0=Date.now(),cands=[];
-for(let at=0;at<80&&cands.length<40&&Date.now()-t0<300;at++){
-const Lc=gPick(opts,cp,r,pf,at==0?1e6:at<10?50:6,b0);if(!Lc)continue;
-const offs=st.map((_,i)=>new Set([...fx[i],...Lc[i]]));
-const segs=gShuf(gSegs(offs,hs),r).sort((a,b)=>a.a-b.a);
-const w=gRange(0,GD-1).map(d=>offs.filter(O=>!O.has(d)).length),req=w.map(x=>rq(x,lv));
-const gq=cfg.ev?w.map(x=>{const q=Math.floor(x/act.length),o={P:0,S:0,R:0};act.forEach(c=>{o[c]=q});return o}):req;
-for(const o of gDfs(segs,w,req,r,5000,4,bud,opt,tr,gq)){const rw=gRows(st,offs,Lc,segs,o.as);
-const ov=gRange(0,GD-1).reduce((a,d)=>a+Math.max(0,Lc.filter(l=>l.includes(d)).length-cap0),0),sh=key=='CASHIER'?0:gRange(0,GD-1).reduce((a,d)=>{const c={P:0,S:0,R:0};rw.forEach(x=>{if(x[d] in c)c[x[d]]++});return a+act.reduce((u,q)=>u+Math.max(0,cfg.m-c[q]),0)},0);
-const ev=cfg.ev?cfg.ev*gRange(0,GD-1).reduce((a,d)=>{const c={P:0,S:0,R:0};let w=0;rw.forEach(x=>{if(x[d] in c){c[x[d]]++;w++}});return a+act.reduce((u,q)=>u+(c[q]-w/act.length)**2,0)},0):0;
-const stay=ca?segs.reduce((a,g,k)=>a+(!g.fixed&&(g.p?o.as[g.p.k]:g.ps)==o.as[k]?1:0),0):0;
-cands.push({rw,df:o.df,sg:avoid?gSig(rw):'',sc:gScore(rw,hs)+100*ov+5*sh+200*o.df+stay+ev})}}
-if(cands.length){const pl=avoid?cands.filter(c=>c.sg!=avoid):cands;if(avoid&&!pl.length){fb=fb||cands;continue}best=pick(pl)}}
-if(!best&&fb)best=pick(fb);
-if(!best)return null;
-rows=best.rw;if(key=='CASHIER'&&best.df)notes.push('Aturan Cashier (Pagi dan Malam masing-masing minimal 1 bila bekerja berdua) tidak terpenuhi pada '+best.df+' shift.')}
-if(rows.some((x,i)=>x.filter(c=>c=='L').length>Math.max(fx[i].size,Math.ceil(GD/7))))notes.push('Libur tambahan dibuat untuk staff yang dengan Libur sekarang bekerja lebih dari 6 hari berturut-turut.');
-if(key!='CASHIER'){const bad=gRange(0,GD-1).filter(d=>{const c={P:0,S:0,R:0};rows.forEach(x=>{if(x[d] in c)c[x[d]]++});return act.some(q=>c[q]<cfg.m)});
-if(bad.length)notes.push('Target '+cfg.m+' orang per shift tidak tercapai pada '+bad.length+' hari karena staff yang tersedia terbatas (libur).')}
-return{rows,notes}};
-const has=hist&&hist.some(Boolean);
-let res=solve(has?hist:null);
-if(!res&&has){res=solve(null);if(res)res.notes.unshift('Sambungan dari periode lalu diabaikan karena tidak bisa dipenuhi bersama aturan lain.')}
-return res||{err:'Belum menemukan pola yang cocok. Coba lagi.'}}
-
 let PV=[],UN={};
 const dayN=s=>Math.round(new Date(s+'T00:00:00Z')/864e5);
 const cur=()=>({start:S.start,divisions:Object.keys(D).map(k=>({key:k,title:D[k].t,hours:D[k].h,staff:D[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}))});
@@ -500,12 +364,6 @@ function snapPrev(){const c=cur();if(!c.divisions.some(v=>v.staff.some(x=>/[PSR]
 const sg=sigOf(c);if(PV.some(x=>sigOf(x)==sg))return;
 PV=PV.filter(x=>x.start!=c.start);PV.push(c);if(PV.length>4)PV.shift()}
 function setStart(n){if(!n||n==S.start)return;if(n<MIN_START){toast('Tanggal mulai paling awal 5 Des 2026',2500);return}snapPrev();S.start=n;persist()}
-function gPrevFor(){const pt=perPrev(S.start),o=addD(pt,plen(pt))==S.start?ALL[pt]:null;
-if(o&&Object.keys(o).some(k=>o[k].st.some(p=>/[PSR]/.test(p.s.join('')))))return{snap:{start:pt,divisions:Object.keys(o).map(k=>({key:k,title:o[k].t,hours:o[k].h,staff:o[k].st.map(p=>({name:p.n,shifts:p.s.join('')}))}))},k:plen(pt)};
-const n=dayN(S.start);let b=null,bk=99;PV.forEach(x=>{const kk=n-dayN(x.start);if(kk>=1&&kk<=31&&kk<bk){b=x;bk=kk}});return b?{snap:b,k:bk}:null}
-function gHist(key){const p=gPrevFor();if(!p)return null;const v=p.snap.divisions.find(x=>x.key==key);if(!v)return null;
-const h=D[key].st.map(s=>{const m=v.staff.find(x=>x.name==s.n);return m?gTail(m.shifts.slice(0,p.k)):null});
-return h.some(Boolean)?h:null}
 
 const TB=!!(window.CSS&&CSS.supports&&CSS.supports('text-box','trim-both cap alphabetic'))&&!window.__noTB;
 function alignBtns(root){try{const cv=alignBtns.c||(alignBtns.c=document.createElement('canvas').getContext('2d'));
@@ -521,18 +379,18 @@ if(Math.abs(dy)>.1){s.style.transform='translateY('+dy.toFixed(2)+'px)';s.datase
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>alignBtns());
 
 const gPer=()=>{const a=days(),s=a[0].d,e=a[a.length-1].d;return s.getDate()+' '+MON[s.getMonth()]+' – '+e.getDate()+' '+MON[e.getMonth()]+' '+e.getFullYear()};
+const dfmt=d=>DAYL[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()];
+function genWeek(k){const d=D[k],n=d.st.length,w0=Math.min(7,PN()),miss=d.st.filter(p=>p.s.slice(0,w0).some(x=>x=='-')).map(p=>p.n);if(miss.length)return{miss};
+const src=d.st.map(p=>p.s.slice(0,w0));
+return{rows:d.st.map((p,i)=>p.s.map((x,j)=>{const w=Math.floor(j/7);if(!w||'IK'.includes(x))return x;const c=src[((i-w)%n+n)%n][j%7];return'IK'.includes(c)?'-':c}))}}
 function genAsk(){if(!isA())return;const k=S.div,d=D[k];if(!d.st.length){toast('Belum ada staff');return}
-open(`<h3 class="pt">Generate shift ${esc(d.t)}</h3><p class="sub">Jadwal ${esc(d.t)} periode ${gPer()} dibuat ulang secara acak, hari Libur tetap di tempatnya.</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="genDiv()">Generate</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
-function genDiv(){if(!isA())return;const k=S.div,d=D[k];
-const base=d.st.map(p=>({n:p.n,s:p.s.map(x=>x=='L'?'L':'-')})),hs=(h=>h&&offOf(k)&&h.some(x=>x&&x.last&&offOf(k).includes(x.last))?null:h)(gHist(k)),wk=days().map(x=>x.we),now=d.st.map(p=>p.s.join('')).join('|');
-const r=genRandom(k,base,wk,Math.random,hs,now);
-if(r.err){close();toast(r.err);return}
-if(r.rows.map(x=>x.join('')).join('|')==now)r.notes.push('Dengan Libur yang tetap (dan sambungan dari periode lalu), hanya ada satu pola yang memenuhi semua aturan, jadi hasilnya sama dengan jadwal sebelumnya. Untuk ikut mengacak Libur, ubah dulu sel Libur menjadi Kosong.');
-else{(UN[k]=UN[k]||[]).push(d.st.map(p=>({name:p.n,shifts:p.s.join('')})));if(UN[k].length>5)UN[k].shift();
-d.st.forEach((p,i)=>{p.s=r.rows[i]})}
-rx();
-if(r.notes.length)open(`<h3 class="pt">Catatan jadwal ${esc(d.t)}</h3><p class="sub">${r.notes.map(esc).join('<br><br>')}</p><button class="btn w" onclick="closeSheet()">OK</button>`);
-else toast('Shift '+d.t+' diacak')}
+const a=days(),rg=dfmt(a[0].d)+' – '+dfmt(a[Math.min(7,a.length)-1].d),r=genWeek(k);
+if(r.miss){open(`<h3 class="pt">Minggu pertama belum lengkap</h3><p class="sub">Isi semua sel 7 hari pertama (${rg}) dulu, tidak boleh Kosong. Belum lengkap: ${r.miss.map(esc).join(', ')}.</p><button class="btn w" onclick="closeSheet()">OK</button>`);return}
+open(`<h3 class="pt">Generate shift ${esc(d.t)}</h3><p class="sub">Jadwal 7 hari pertama (${rg}) dipakai sebagai acuan. Tiap 7 hari berikutnya, jadwal tiap staff turun 1 baris dan jadwal staff terakhir naik ke urutan pertama. Nama staff tetap di urutannya. Minggu ke-2 dan seterusnya ditimpa, Izin dan Sakit tetap.</p><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="genDiv()">Generate</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
+function genDiv(){if(!isA())return;const k=S.div,d=D[k],r=genWeek(k);if(r.miss){close();toast('Minggu pertama belum lengkap');return}
+if(r.rows.map(x=>x.join('')).join('|')==d.st.map(p=>p.s.join('')).join('|')){close();toast('Jadwal tidak berubah');return}
+(UN[k]=UN[k]||[]).push(d.st.map(p=>({name:p.n,shifts:p.s.join('')})));if(UN[k].length>5)UN[k].shift();
+d.st.forEach((p,i)=>{p.s=r.rows[i]});rx();toast('Shift '+d.t+' digenerate')}
 function genUndo(){if(!isA())return;const k=S.div,d=D[k],u=UN[k]||[];if(!u.length){toast('Belum ada Generate yang bisa di-undo');return}
 const snap=u.pop();d.st.forEach(p=>{const m=snap.find(x=>x.name==p.n);if(m)p.s=[...m.shifts]});rx();
 toast('Shift '+d.t+' dikembalikan'+(u.length?' ('+u.length+' undo tersisa)':''))}
@@ -561,13 +419,13 @@ const SC={P:['#bdd7ee','#1f4e79'],S:['#ffe699','#7f6000'],R:['#f6b26b','#7f3f00'
 NAVY='#1f2a44',TEAL='#1b7f79',SL1='#44546a',SL2='#5f7392',RED='#c00000',LN='#7f7f7f',
 hh=s=>s.replace(/\s*–\s*/,' – ');
 const mspans=a=>{const o=[];a.forEach((x,i)=>{const m=x.d.getMonth(),l=o[o.length-1];if(l&&l.m==m)l.n++;else o.push({m,i,n:1})});return o};
-function ptxt(){const a=days(),s=a[0].d,e=a[a.length-1].d;return'Periode: '+DAYL[s.getDay()]+', '+s.getDate()+' '+MONL[s.getMonth()]+(s.getFullYear()!=e.getFullYear()?' '+s.getFullYear():'')+' – '+DAYL[e.getDay()]+', '+e.getDate()+' '+MONL[e.getMonth()]+' '+e.getFullYear()+'  ('+a.length+' hari)'}
-function model(kind,only,ed,sub){
-const adm=kind=='adm',a=days(),N=a.length,E=2+N,cells=[],H=[],W=[30,92,...Array(N).fill(46),...(adm?[42,42,42,56,42]:[12,48,48,48,48])];
+function ptxt(a=days()){const s=a[0].d,e=a[a.length-1].d;return'Periode: '+DAYL[s.getDay()]+', '+s.getDate()+' '+MONL[s.getMonth()]+(s.getFullYear()!=e.getFullYear()?' '+s.getFullYear():'')+' – '+DAYL[e.getDay()]+', '+e.getDate()+' '+MONL[e.getMonth()]+' '+e.getFullYear()+'  ('+a.length+' hari)'}
+function model(kind,only,ed,sub,win){
+const adm=kind=='adm',A=days(),w0=win?win.a:0,a=win?A.slice(w0,w0+win.n):A,N=a.length,E=2+N,cells=[],H=[],W=[30,92,...Array(N).fill(46),...(adm?[42,42,42,56,42]:[12,48,48,48,48])];
 const add=(r,c,t,o)=>cells.push({r,c,rs:1,cs:1,t:String(t),bg:'#fff',fg:'#000',b:0,fs:10.5,al:'c',...o});
 const fr=(r0,c0,r1,c1)=>cells.forEach(x=>{if(x.nb||x.r<r0||x.c<c0||x.r>r1||x.c>c1)return;if(x.r==r0)x.ft=1;if(x.r+x.rs-1==r1)x.fb=1;if(x.c==c0)x.fl=1;if(x.c+x.cs-1==c1)x.fr=1});
 let r=0;if(!only){H[0]=32;add(0,0,'JADWAL KERJA',{cs:E+5,bg:NAVY,fg:'#fff',b:1,fs:15,al:'l',nb:1,sp:1});
-H[1]=24;add(1,0,ptxt(),{cs:E+5,bg:'#dce6f1',fg:NAVY,b:1,fs:11,al:'l',nb:1,sp:1});H[2]=12;r=3}
+H[1]=24;add(1,0,ptxt(a),{cs:E+5,bg:'#dce6f1',fg:NAVY,b:1,fs:11,al:'l',nb:1,sp:1});H[2]=12;r=3}
 (only?[only]:(sub||Object.keys(D))).forEach((k,bi)=>{
 if(bi){H[r]=14;r++}
 const st=D[k].st,n=st.length,off=offOf(k),ks=KS.filter(q=>!off.includes(q)),ak=ks.filter(q=>q!='L'),rows=adm?3+n:Math.max(3+n,1+ks.length),t=D[k].t.toUpperCase(),nv={bg:NAVY,fg:'#fff',b:1,fs:10};
@@ -576,14 +434,14 @@ add(r,0,t,{rs:2,cs:2,bg:TEAL,fg:'#fff',b:1,fs:11});
 mspans(a).forEach(m=>add(r,2+m.i,m.n<2?MON[m.m].toUpperCase():MONL[m.m].toUpperCase(),{cs:m.n,bg:m.m%2?SL2:SL1,fg:'#fff',b:1,fs:8.5}));
 a.forEach((d,j)=>{const o={...nv,bg:d.we?RED:NAVY};add(r+1,2+j,d.n,o);add(r+2,2+j,d.x,o)});
 add(r+2,0,'NO',nv);add(r+2,1,'NAMA',nv);
-st.forEach((p,i)=>{const y=r+3+i,c={P:0,S:0,R:0,L:0};p.s.forEach(x=>{if(x in c)c[x]++;else if(KA.includes(x))c.L++});
+st.forEach((p,i)=>{const y=r+3+i,c={P:0,S:0,R:0,L:0};p.s.slice(w0,w0+N).forEach(x=>{if(x in c)c[x]++;else if(KA.includes(x))c.L++});
 add(y,0,i+1);add(y,1,p.n,{al:'l',ed:{t:'n',i}});
-p.s.forEach((x,j)=>add(y,2+j,SH[x][0],{bg:SC[x][0],fg:SC[x][1],b:x!='L'?1:0,ed:{t:'s',i,j,v:x}}));
+p.s.slice(w0,w0+N).forEach((x,j)=>add(y,2+j,SH[x][0],{bg:SC[x][0],fg:SC[x][1],b:x!='L'?1:0,ed:{t:'s',i,j:j+w0,v:x}}));
 if(adm){ak.forEach((q,i)=>add(y,E+i,c[q]));add(y,E+ak.length,c.P+c.S+c.R,{cs:4-ak.length,bg:'#f2f2f2',b:1});add(y,E+4,c.L)}});
 for(let y=r+3;y<r+rows;y++)H[y]=22;
 fr(r,0,r+2+n,E-1);
 if(adm){
-add(r,E,'REKAP SHIFT ('+(N==14?'2 MINGGU':N+' HARI')+')',{cs:5,bg:SL1,fg:'#fff',b:1});
+add(r,E,'REKAP SHIFT ('+(N==14?'2 MINGGU':N==7?'1 MINGGU':N+' HARI')+')',{cs:5,bg:SL1,fg:'#fff',b:1});
 ak.forEach((q,i)=>add(r+1,E+i,SH[q][0],{rs:2,bg:SC[q][0],fg:SC[q][1],b:1}));
 add(r+1,E+ak.length,'Total Shift',{rs:2,cs:4-ak.length,...nv});add(r+1,E+4,'Libur',{rs:2,bg:SC.L[0],fg:SC.L[1],b:1});
 fr(r,E,r+2+n,E+4);
@@ -592,7 +450,7 @@ add(e,0,'JUMLAH STAFF PER SHIFT',{cs:E,bg:'#d9d9d9',fg:'#404040',b:1,al:'l',sp:1
 add(e,E,'SHIFT',{cs:3,bg:SL1,fg:'#fff',b:1});add(e,E+3,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1});
 ks.forEach((q,i)=>{const y=e+1+i,[bg,fg]=SC[q];H[y]=22;
 add(y,0,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});
-a.forEach((d,j)=>{const z=cnt(k,j)[q],bad=!z&&q!='L';add(y,2+j,z,{bg:bad?'#ffc7ce':bg,fg:bad?'#9c0006':fg,b:1})});
+a.forEach((d,j)=>{const z=cnt(k,j+w0)[q],bad=!z&&q!='L';add(y,2+j,z,{bg:bad?'#ffc7ce':bg,fg:bad?'#9c0006':fg,b:1})});
 add(y,E,SH[q][0],{cs:3,bg,fg,b:1,al:'l'});add(y,E+3,hh(D[k].h[q]),{cs:2,bg,fg,ed:{t:'h',q}})});
 fr(e,0,e+ks.length,E-1);fr(e,E,e+ks.length,E+4);cells.forEach(x=>{if(x.c==E)x.fl=0;if(x.r==e)x.ft=0});r=e+ks.length+1}
 else{
@@ -788,13 +646,7 @@ const row=p=>[p.n,...p.s,...KS.map(c=>p.s.filter(x=>x==c||(c=='L'&&KA.includes(x
 Object.keys(D).forEach(k=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([hd,...D[k].st.map(row)]),D[k].t.slice(0,31)));
 XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Divisi',...hd],...Object.keys(D).flatMap(k=>D[k].st.map(p=>[D[k].t,...row(p)]))]),'Jadwal Global');
 XLSX.writeFile(wb,'jadwal_kerja.xlsx');return}
-const kinds=S.pr=='all'?['adm','gl']:[S.pr];
-if(kind=='png'){
-const box=document.createElement('div');box.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:20px';
-box.innerHTML=kinds.map(k=>xt(model(k,undefined,false),false)).join('<div style="height:16px"></div>');document.body.appendChild(box);
-const w=box.offsetWidth,h=box.offsetHeight;let sc=Math.min(4,Math.max(2,Math.round(3500/w*2)/2));while(sc>1&&w*sc*h*sc>32e6)sc-=.5;
-const c=await html2canvas(box,{scale:sc,backgroundColor:'#fff',logging:false});box.remove();c.toBlob(b=>save(b,'jadwal_'+S.start+'.png'),'image/png')}
-else{const f=pdfFile(S.pr,orient);closeSheet();save(f.blob,f.name)}
+{const f=pdfFile(S.pr,orient);closeSheet();save(f.blob,f.name)}
 }catch(e){open('<h3>Gagal membuat file</h3><p style="margin:8px 0 0;line-height:1.5">'+esc(String(e.message||e))+'</p>')}}
 const PM=10;
 const PA4=[595.276,841.89],PEDGE=72/2.54,PWR=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],PWB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556],PCP={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
@@ -819,7 +671,32 @@ pages.forEach((c,i)=>{const a=5+i*2;ob[a]='<</Type/Page/Parent 2 0 R/MediaBox[0 
 let f='%PDF-1.4\n';const off=[];for(let i=1;i<ob.length;i++){off[i]=f.length;f+=i+' 0 obj\n'+ob[i]+'\nendobj\n'}
 const xr=f.length;f+='xref\n0 '+ob.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+ob.length+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';
 return{blob:new Blob([Uint8Array.from(f,c=>c.charCodeAt(0))],{type:'application/pdf'}),name:'jadwal_'+S.start+'_'+(kind=='adm'?(pt?'administrator_potrait':'administrator_landscape'):'global')+'.pdf'}}
-const xls=()=>exportFile('xlsx'),png=()=>exportFile('png');
+const xls=()=>exportFile('xlsx');
+const PG={len:7,from:0,mode:'gl'},wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pgN=()=>PG.len==31?PN():PG.len;
+function pgWin(){const n=pgN(),mx=Math.max(0,PN()-n);PG.from=Math.min(Math.max(0,PG.from),mx);return{a:PG.from,n}}
+const pgDate=d=>d.getDate()+'-'+MON[d.getMonth()]+'-'+d.getFullYear();
+function pgName(k,w){const a=days();return'Jadwal_'+(k?D[k].t:'Global').replace(/[^A-Za-z0-9]+/g,'_')+'_'+pgDate(a[w.a].d)+'_sd_'+pgDate(a[w.a+w.n-1].d)+'.png'}
+function png(){if(PG.len==31&&PN()<31)PG.len=14;pgOpen()}
+function pgSet(k,v){PG[k]=v;pgOpen()}
+function pgOpen(){const a=days(),w=pgWin(),mx=PN()-w.n,ks=Object.keys(D).filter(k=>D[k].st.length),nm=PG.mode=='div'?ks.length:1;
+const opt=[...Array(mx+1)].map((_,i)=>`<option value="${i}"${i==w.a?' selected':''}>${dfmt(a[i].d)}</option>`).join('');
+open(`<div class="sph"><h3>Save PNG</h3><button class="spx" type="button" aria-label="Tutup" onclick="closeSheet()">${ico('x',24)}</button></div>
+<p class="sub" style="margin:0 0 6px">Periode cetak</p><div class="seg">${[[7,'1 Minggu'],[14,'2 Minggu'],[31,'1 Bulan']].map(([n,l])=>`<button class="${PG.len==n?'on':''}"${n==31&&PN()<31?' disabled':''} onclick="pgSet('len',${n})">${l}</button>`).join('')}</div>
+${PG.len==31?'':`<p class="sub" style="margin:0 0 6px">Mulai dari tanggal</p><select id="pgf" onchange="pgSet('from',+this.value)">${opt}</select>`}
+<p class="sub" style="margin:0 0 6px">Hasil</p><div class="seg"><button class="${PG.mode=='gl'?'on':''}" onclick="pgSet('mode','gl')">Jadwal Global</button><button class="${PG.mode=='div'?'on':''}" onclick="pgSet('mode','div')">Tiap Divisi</button></div>
+<p class="sub" style="margin:0 0 12px;line-height:1.5">${dfmt(a[w.a].d)} – ${dfmt(a[w.a+w.n-1].d)} ${a[w.a+w.n-1].d.getFullYear()} (${w.n} hari)<br>${PG.mode=='div'?nm+' file PNG, satu per divisi, diunduh otomatis berurutan.':'1 file PNG berisi semua divisi.'}<br>Tampilan: ${S.pr=='adm'?'Administrator':'Jadwal Global'}</p>
+<div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="pgGo()">Simpan PNG</button><button class="btn gy" style="flex:1" onclick="closeSheet()">Batal</button></div>`)}
+async function shot(html){const box=document.createElement('div');box.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:20px';box.innerHTML=html;document.body.appendChild(box);
+try{const w=box.offsetWidth,h=box.offsetHeight;let sc=Math.min(4,Math.max(2,Math.round(3500/w*2)/2));while(sc>1&&w*sc*h*sc>32e6)sc-=.5;
+const c=await html2canvas(box,{scale:sc,backgroundColor:'#fff',logging:false});return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('PNG gagal dibuat')),'image/png'))}finally{box.remove()}}
+async function pgGo(){if(!isA())return;const w=pgWin(),kind=S.pr=='gl'?'gl':'adm',ks=PG.mode=='div'?Object.keys(D).filter(k=>D[k].st.length):[null];
+if(!ks.length){toast('Belum ada staff di divisi mana pun');return}
+open('<h3 class="pt">Menyimpan PNG</h3><p class="sub" id="pgp" style="line-height:1.5">Menyiapkan…</p>');
+try{for(let i=0;i<ks.length;i++){const k=ks[i],t=$('#pgp');if(t)t.textContent='Membuat '+(i+1)+' dari '+ks.length+(k?': '+D[k].t:'')+'…';
+const b=await shot(xt(model(kind,undefined,false,k?[k]:undefined,w),false));save(b,pgName(k,w));if(i<ks.length-1)await wait(700)}
+closeSheet();toast(ks.length>1?ks.length+' file PNG diunduh':'PNG diunduh',2600)}
+catch(e){open('<h3>Gagal membuat file</h3><p style="margin:8px 0 0;line-height:1.5">'+esc(String(e.message||e))+'</p>')}}
 function pdf(){if(S.pr!='adm')return exportFile('pdf','landscape');
 open(`<div class="sph"><h3>PDF - A4</h3><button class="spx" type="button" aria-label="Tutup" onclick="closeSheet()">${ico('x',24)}</button></div><div style="display:grid;gap:8px"><button class="btn w" onclick="exportFile('pdf','portrait')">Potrait (1 lembar)</button><button class="btn w" onclick="exportFile('pdf','landscape')">Landscape (2 lembar)</button></div>`)}
 const PR=[['adm','Administrator'],['gl','Jadwal Global'],['all','Semua Sheet']];
