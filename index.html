@@ -430,45 +430,114 @@ NAVY='#1f2a44',TEAL='#1b7f79',SL1='#44546a',SL2='#5f7392',RED='#c00000',LN='#7f7
 hh=s=>s.replace(/\s*–\s*/,' – ');
 const mspans=a=>{const o=[];a.forEach((x,i)=>{const m=x.d.getMonth(),l=o[o.length-1];if(l&&l.m==m)l.n++;else o.push({m,i,n:1})});return o};
 function ptxt(a=days()){const s=a[0].d,e=a[a.length-1].d;return'Periode: '+DAYL[s.getDay()]+', '+s.getDate()+' '+MONL[s.getMonth()]+(s.getFullYear()!=e.getFullYear()?' '+s.getFullYear():'')+' – '+DAYL[e.getDay()]+', '+e.getDate()+' '+MONL[e.getMonth()]+' '+e.getFullYear()+'  ('+a.length+' hari)'}
-function model(kind,only,ed,sub,win){
-const adm=kind=='adm',A=days(),w0=win?win.a:0,a=win?A.slice(w0,w0+win.n):A,N=a.length,E=2+N,cells=[],H=[],W=[30,92,...Array(N).fill(46),...(adm?[42,42,42,56,42]:[12,48,48,48,48])];
-const add=(r,c,t,o)=>cells.push({r,c,rs:1,cs:1,t:String(t),bg:'#fff',fg:'#000',b:0,fs:10.5,al:'c',...o});
-const fr=(r0,c0,r1,c1)=>cells.forEach(x=>{if(x.nb||x.r<r0||x.c<c0||x.r>r1||x.c>c1)return;if(x.r==r0)x.ft=1;if(x.r+x.rs-1==r1)x.fb=1;if(x.c==c0)x.fl=1;if(x.c+x.cs-1==c1)x.fr=1});
-let r=0;if(!only){H[0]=32;add(0,0,'JADWAL KERJA',{cs:E+5,bg:NAVY,fg:'#fff',b:1,fs:15,al:'l',nb:1,sp:1});
-H[1]=24;add(1,0,ptxt(a),{cs:E+5,bg:'#dce6f1',fg:NAVY,b:1,fs:11,al:'l',nb:1,sp:1});H[2]=12;r=3}
-(only?[only]:(sub||Object.keys(D))).forEach((k,bi)=>{
-if(bi){H[r]=14;r++}
-const st=D[k].st,n=st.length,off=offOf(k),ks=KS.filter(q=>!off.includes(q)),ak=ks.filter(q=>q!='L'),rows=adm?3+n:Math.max(3+n,1+ks.length),t=D[k].t.toUpperCase(),nv={bg:NAVY,fg:'#fff',b:1,fs:10};
-H[r]=H[r+1]=H[r+2]=20;
-add(r,0,t,{rs:2,cs:2,bg:TEAL,fg:'#fff',b:1,fs:11});
-mspans(a).forEach(m=>add(r,2+m.i,m.n<2?MON[m.m].toUpperCase():MONL[m.m].toUpperCase(),{cs:m.n,bg:m.m%2?SL2:SL1,fg:'#fff',b:1,fs:8.5}));
-a.forEach((d,j)=>{const o={...nv,bg:d.we?RED:NAVY};add(r+1,2+j,d.n,o);add(r+2,2+j,d.x,o)});
-add(r+2,0,'NO',nv);add(r+2,1,'NAMA',nv);
-st.forEach((p,i)=>{const y=r+3+i,c={P:0,S:0,R:0,L:0};p.s.slice(w0,w0+N).forEach(x=>{if(x in c)c[x]++;else if(KA.includes(x))c.L++});
-add(y,0,i+1);add(y,1,p.n,{al:'l',ed:{t:'n',i}});
-p.s.slice(w0,w0+N).forEach((x,j)=>add(y,2+j,SH[x][0],{bg:SC[x][0],fg:SC[x][1],b:x!='L'?1:0,ed:{t:'s',i,j:j+w0,v:x}}));
-if(adm){ak.forEach((q,i)=>add(y,E+i,c[q]));add(y,E+ak.length,c.P+c.S+c.R,{cs:4-ak.length,bg:'#f2f2f2',b:1});add(y,E+4,c.L)}});
-for(let y=r+3;y<r+rows;y++)H[y]=22;
-fr(r,0,r+2+n,E-1);
-if(adm){
-add(r,E,'REKAP SHIFT ('+(N==14?'2 MINGGU':N==7?'1 MINGGU':N+' HARI')+')',{cs:5,bg:SL1,fg:'#fff',b:1});
-ak.forEach((q,i)=>add(r+1,E+i,SH[q][0],{rs:2,bg:SC[q][0],fg:SC[q][1],b:1}));
-add(r+1,E+ak.length,'Total Shift',{rs:2,cs:4-ak.length,...nv});add(r+1,E+4,'Libur',{rs:2,bg:SC.L[0],fg:SC.L[1],b:1});
-fr(r,E,r+2+n,E+4);
-const e=r+3+n;H[e]=22;
-add(e,0,'JUMLAH STAFF PER SHIFT',{cs:E,bg:'#d9d9d9',fg:'#404040',b:1,al:'l',sp:1});
-add(e,E,'SHIFT',{cs:3,bg:SL1,fg:'#fff',b:1});add(e,E+3,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1});
-ks.forEach((q,i)=>{const y=e+1+i,[bg,fg]=SC[q];H[y]=22;
-add(y,0,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});
-a.forEach((d,j)=>{const z=cnt(k,j+w0)[q],bad=!z&&q!='L';add(y,2+j,z,{bg:bad?'#ffc7ce':bg,fg:bad?'#9c0006':fg,b:1})});
-add(y,E,SH[q][0],{cs:3,bg,fg,b:1,al:'l'});add(y,E+3,hh(D[k].h[q]),{cs:2,bg,fg,ed:{t:'h',q}})});
-fr(e,0,e+ks.length,E-1);fr(e,E,e+ks.length,E+4);cells.forEach(x=>{if(x.c==E)x.fl=0;if(x.r==e)x.ft=0});r=e+ks.length+1}
-else{
-add(r,E+1,t,{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});add(r,E+3,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});
-ks.forEach((q,i)=>{const[bg,fg]=SC[q];add(r+1+i,E+1,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});add(r+1+i,E+3,hh(D[k].h[q]),{cs:2,bg,fg})});
-fr(r,E+1,r+ks.length,E+4);r+=rows}
-});
-return{W,H,cells,ed:!!ed}}
+const shiftsOf=k=>{const off=offOf(k);return KS.filter(q=>!off.includes(q))},
+workOf=k=>shiftsOf(k).filter(q=>q!='L');
+function model(kind,only,ed,sub,win,fit){
+  const adm=kind=='adm',A=days(),w0=win?win.a:0,a=win?A.slice(w0,w0+win.n):A,N=a.length,E=2+N,
+    divs=only?[only]:(sub||Object.keys(D)),
+    cols=k=>fit?Math.max(3,workOf(k).length+2):5,
+    NB=adm?Math.max(fit?3:5,...divs.map(cols)):5,
+    W=[30,92,...Array(N).fill(46),...(adm?(fit?Array(NB).fill(52):[42,42,42,56,42]):[12,48,48,48,48])],
+    months=mspans(a),
+    recap='REKAP SHIFT ('+(N==14?'2 MINGGU':N==7?'1 MINGGU':N+' HARI')+')',
+    H=[],cells=[];
+  let r=0,from=0;
+  const add=(r,c,t,o)=>cells.push({r,c,rs:1,cs:1,t:String(t),bg:'#fff',fg:'#000',b:0,fs:10.5,al:'c',...o}),
+    fr=(r0,c0,r1,c1)=>{
+      for(let i=from;i<cells.length;i++){
+        const x=cells[i];
+        if(x.nb||x.r<r0||x.c<c0||x.r>r1||x.c>c1)continue;
+        if(x.r==r0)x.ft=1;
+        if(x.r+x.rs-1==r1)x.fb=1;
+        if(x.c==c0)x.fl=1;
+        if(x.c+x.cs-1==c1)x.fr=1;
+      }
+    };
+  if(!only){
+    H[0]=32;
+    add(0,0,'JADWAL KERJA',{cs:E+NB,bg:NAVY,fg:'#fff',b:1,fs:15,al:'l',nb:1,sp:1});
+    H[1]=24;
+    add(1,0,ptxt(a),{cs:E+NB,bg:'#dce6f1',fg:NAVY,b:1,fs:11,al:'l',nb:1,sp:1});
+    H[2]=12;
+    r=3;
+  }
+  divs.forEach((k,bi)=>{
+    if(bi)H[r++]=14;
+    from=cells.length;
+    const st=D[k].st,n=st.length,ks=shiftsOf(k),ak=ks.filter(q=>q!='L'),nc=cols(k),
+      rows=adm?3+n:Math.max(3+n,1+ks.length),
+      t=D[k].t.toUpperCase(),
+      nv={bg:NAVY,fg:'#fff',b:1,fs:10},
+      tc=E+ak.length,lc=E+nc-1,hc=E+nc-2;
+    H[r]=H[r+1]=H[r+2]=20;
+    add(r,0,t,{rs:2,cs:2,bg:TEAL,fg:'#fff',b:1,fs:11});
+    months.forEach(m=>add(r,2+m.i,(m.n<2?MON:MONL)[m.m].toUpperCase(),{cs:m.n,bg:m.m%2?SL2:SL1,fg:'#fff',b:1,fs:8.5}));
+    a.forEach((d,j)=>{
+      const o={...nv,bg:d.we?RED:NAVY};
+      add(r+1,2+j,d.n,o);
+      add(r+2,2+j,d.x,o);
+    });
+    add(r+2,0,'NO',nv);
+    add(r+2,1,'NAMA',nv);
+    st.forEach((p,i)=>{
+      const y=r+3+i,sl=p.s.slice(w0,w0+N);
+      add(y,0,i+1);
+      add(y,1,p.n,{al:'l',ed:{t:'n',i}});
+      sl.forEach((x,j)=>add(y,2+j,SH[x][0],{bg:SC[x][0],fg:SC[x][1],b:x!='L'?1:0,ed:{t:'s',i,j:j+w0,v:x}}));
+      if(adm){
+        const c={P:0,S:0,R:0,L:0};
+        sl.forEach(x=>{if(x in c)c[x]++;else if(KA.includes(x))c.L++});
+        ak.forEach((q,u)=>add(y,E+u,c[q]));
+        add(y,tc,c.P+c.S+c.R,{cs:nc-1-ak.length,bg:'#f2f2f2',b:1});
+        add(y,lc,c.L);
+      }
+    });
+    for(let y=r+3;y<r+rows;y++)H[y]=22;
+    fr(r,0,r+2+n,E-1);
+    if(adm){
+      const e=r+3+n,cc=a.map((_,j)=>cnt(k,j+w0));
+      add(r,E,recap,{cs:nc,bg:SL1,fg:'#fff',b:1});
+      ak.forEach((q,i)=>add(r+1,E+i,SH[q][0],{rs:2,bg:SC[q][0],fg:SC[q][1],b:1}));
+      add(r+1,tc,'Total Shift',{rs:2,cs:nc-1-ak.length,...nv});
+      add(r+1,lc,'Libur',{rs:2,bg:SC.L[0],fg:SC.L[1],b:1});
+      fr(r,E,r+2+n,lc);
+      H[e]=22;
+      add(e,0,'JUMLAH STAFF PER SHIFT',{cs:E,bg:'#d9d9d9',fg:'#404040',b:1,al:'l',sp:1});
+      add(e,E,'SHIFT',{cs:nc-2,bg:SL1,fg:'#fff',b:1});
+      add(e,hc,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1});
+      ks.forEach((q,i)=>{
+        const y=e+1+i,[bg,fg]=SC[q];
+        H[y]=22;
+        add(y,0,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});
+        cc.forEach((u,j)=>{
+          const z=u[q],bad=!z&&q!='L';
+          add(y,2+j,z,{bg:bad?'#ffc7ce':bg,fg:bad?'#9c0006':fg,b:1});
+        });
+        add(y,E,SH[q][0],{cs:nc-2,bg,fg,b:1,al:'l'});
+        add(y,hc,hh(D[k].h[q]),{cs:2,bg,fg,ed:{t:'h',q}});
+      });
+      fr(e,0,e+ks.length,E-1);
+      fr(e,E,e+ks.length,lc);
+      for(let i=from;i<cells.length;i++){
+        const x=cells[i];
+        if(x.c==E)x.fl=0;
+        if(x.r==e)x.ft=0;
+      }
+      r=e+ks.length+1;
+    }else{
+      add(r,E+1,t,{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});
+      add(r,E+3,'JAM KERJA',{cs:2,bg:SL1,fg:'#fff',b:1,fs:10});
+      ks.forEach((q,i)=>{
+        const[bg,fg]=SC[q];
+        add(r+1+i,E+1,SH[q][0],{cs:2,bg,fg,b:1,al:'l'});
+        add(r+1+i,E+3,hh(D[k].h[q]),{cs:2,bg,fg});
+      });
+      fr(r,E+1,r+ks.length,E+4);
+      r+=rows;
+    }
+  });
+  return{W,H,cells,ed:!!ed};
+}
 const bd=(x,T,M)=>x.nb?'':(x.nr?'':`border-right:${x.fr?M:T} solid ${LN};`)+`border-bottom:${x.fb?M:T} solid ${LN};`+(x.fl?`border-left:${M} solid ${LN};`:'')+(x.ft?`border-top:${M} solid ${LN};`:'');
 
 function bar(x,T,M){const s=`background:${x.bg};color:${x.fg};font-weight:${x.b?700:400};`;
@@ -658,29 +727,116 @@ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Divisi',...hd],...Obj
 XLSX.writeFile(wb,'jadwal_kerja.xlsx');return}
 {const f=pdfFile(S.pr,orient);closeSheet();save(f.blob,f.name)}
 }catch(e){open('<h3>Gagal membuat file</h3><p style="margin:8px 0 0;line-height:1.5">'+esc(String(e.message||e))+'</p>')}}
-const PM=10;
-const PA4=[595.276,841.89],PEDGE=72/2.54,PWR=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],PWB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556],PCP={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+const PA4=[595.276,841.89],PEDGE=72/2.54,
+PWR=[
+  278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,
+  584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,
+  667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,
+  278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,
+  350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,
+  584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,
+  667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,
+  556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500
+],
+PWB=[
+  278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,
+  584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,
+  667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,
+  333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,
+  350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,
+  584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,
+  667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,
+  556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556
+],
+PCP={
+  '€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,
+  'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,
+  '’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,
+  '™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159
+};
 const pfmt=v=>String(+v.toFixed(3)),
-pcodes=t=>[...t.normalize('NFC')].map(ch=>{const c=ch.codePointAt(0);if(c>31&&c<127||c>159&&c<256)return c;if(PCP[ch])return PCP[ch];const b=ch.normalize('NFD').codePointAt(0);return b>31&&b<127?b:63}),
+pmemo=fn=>{
+  const m=new Map();
+  return x=>{
+    let v=m.get(x);
+    if(v===undefined){v=fn(x);m.set(x,v)}
+    return v;
+  };
+},
+pcodes=pmemo(t=>[...t.normalize('NFC')].map(ch=>{
+  const c=ch.codePointAt(0);
+  if(c>31&&c<127||c>159&&c<256)return c;
+  if(PCP[ch])return PCP[ch];
+  const b=ch.normalize('NFD').codePointAt(0);
+  return b>31&&b<127?b:63;
+})),
 pesc=a=>a.map(c=>c==40||c==41||c==92?'\\'+String.fromCharCode(c):String.fromCharCode(c)).join(''),
-prg=h=>{h=h.replace('#','');if(h.length==3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255||0).toFixed(3)).join(' ')};
-function pdfFile(kind,orient){const ks=Object.keys(D),pt=kind=='adm'&&orient!='landscape',two=kind=='adm'&&!pt,h2=Math.ceil(ks.length/2),
-sub=two?[ks.slice(0,h2),ks.slice(h2)]:[null],PW=pt?PA4[0]:PA4[1],PH=pt?PA4[1]:PA4[0],aw=PW-2*PEDGE,ah=PH-2*PEDGE,sm=a=>a.reduce((p,q)=>p+(q||0),0),
-Ms=sub.map(u=>model(kind,undefined,false,u)),z=Math.min(.9375,...Ms.map(M=>Math.min(aw/sm(M.W),ah/sm(M.H))));
-const pages=Ms.map(M=>{const fx=Math.min(aw/(sm(M.W)*z),1.6),fy=Math.min(ah/(sm(M.H)*z),2),W=M.W.map(v=>v*fx),H=Array.from(M.H,v=>(v||0)*fy),xs=[0],ys=[0];
-W.forEach(v=>xs.push(xs[xs.length-1]+v));H.forEach(v=>ys.push(ys[ys.length-1]+v));
-const ox=(PW-xs[xs.length-1]*z)/2,oy=(PH-ys[ys.length-1]*z)/2,o=[];let cur='';
-const col=c=>{if(c!=cur){o.push(prg(c)+' rg');cur=c}},rc=(x,y,w,h,c)=>{col(c);o.push(pfmt(x)+' '+pfmt(y)+' '+pfmt(w)+' '+pfmt(h)+' re f')};
-M.cells.forEach(x=>{const l=ox+xs[x.c]*z,w=(xs[x.c+x.cs]-xs[x.c])*z,h=(ys[x.r+x.rs]-ys[x.r])*z,y=PH-oy-ys[x.r]*z-h;rc(l,y,w,h,x.bg);
-if(x.t!==''){const a=pcodes(x.t),tb=x.b?PWB:PWR,left=x.al=='l',av=w-(left?9:4)*z;let sz=x.fs*z,tw=a.reduce((p,c)=>p+tb[c-32],0)*sz/1000;if(tw>av){sz*=av/tw;tw=av}
-col(x.fg);o.push('BT /F'+(x.b?2:1)+' '+pfmt(sz)+' Tf '+pfmt(left?l+7*z:l+(w-tw)/2)+' '+pfmt(y+h/2-.35*sz)+' Td ('+pesc(a)+') Tj ET')}
-if(!x.nb){const rw=(x.fr?2:1)*z,bw=(x.fb?2:1)*z;rc(l+w-rw,y,rw,h,LN);rc(l,y,w,bw,LN);if(x.fl)rc(l,y,2*z,h,LN);if(x.ft)rc(l,y+h-2*z,w,2*z,LN)}});
-return o.join('\n')});
-const ob=['','<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+']>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
-pages.forEach((c,i)=>{const a=5+i*2;ob[a]='<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+pfmt(PW)+' '+pfmt(PH)+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+(a+1)+' 0 R>>';ob[a+1]='<</Length '+c.length+'>>\nstream\n'+c+'\nendstream'});
-let f='%PDF-1.4\n';const off=[];for(let i=1;i<ob.length;i++){off[i]=f.length;f+=i+' 0 obj\n'+ob[i]+'\nendobj\n'}
-const xr=f.length;f+='xref\n0 '+ob.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+ob.length+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';
-return{blob:new Blob([Uint8Array.from(f,c=>c.charCodeAt(0))],{type:'application/pdf'}),name:'jadwal_'+S.start+'_'+(kind=='adm'?(pt?'administrator_potrait':'administrator_landscape'):'global')+'.pdf'}}
+prg=pmemo(h=>{
+  h=h.replace('#','');
+  if(h.length==3)h=[...h].map(c=>c+c).join('');
+  return[0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255||0).toFixed(3)).join(' ');
+}),
+psum=a=>a.reduce((p,q)=>p+(q||0),0),
+pcum=a=>a.reduce((o,v)=>(o.push(o[o.length-1]+v),o),[0]);
+function pdfPage(M,z,PW,PH,aw,ah){
+  const fx=Math.min(aw/(psum(M.W)*z),1.6),fy=Math.min(ah/(psum(M.H)*z),2),
+    xs=pcum(M.W.map(v=>v*fx)),ys=pcum(Array.from(M.H,v=>(v||0)*fy)),
+    ox=(PW-xs[xs.length-1]*z)/2,oy=(PH-ys[ys.length-1]*z)/2,o=[];
+  let cur='';
+  const col=c=>{if(c!=cur){o.push(prg(c)+' rg');cur=c}},
+    rc=(x,y,w,h,c)=>{col(c);o.push(pfmt(x)+' '+pfmt(y)+' '+pfmt(w)+' '+pfmt(h)+' re f')};
+  M.cells.forEach(x=>{
+    const l=ox+xs[x.c]*z,w=(xs[x.c+x.cs]-xs[x.c])*z,h=(ys[x.r+x.rs]-ys[x.r])*z,y=PH-oy-ys[x.r]*z-h;
+    rc(l,y,w,h,x.bg);
+    if(x.t!==''){
+      const a=pcodes(x.t),tb=x.b?PWB:PWR,left=x.al=='l',av=w-(left?9:4)*z;
+      let sz=x.fs*z,tw=a.reduce((p,c)=>p+tb[c-32],0)*sz/1000;
+      if(tw>av){sz*=av/tw;tw=av}
+      col(x.fg);
+      o.push('BT /F'+(x.b?2:1)+' '+pfmt(sz)+' Tf '+pfmt(left?l+7*z:l+(w-tw)/2)+' '+pfmt(y+h/2-.35*sz)+' Td ('+pesc(a)+') Tj ET');
+    }
+    if(!x.nb){
+      const rw=(x.fr?2:1)*z,bw=(x.fb?2:1)*z;
+      rc(l+w-rw,y,rw,h,LN);
+      rc(l,y,w,bw,LN);
+      if(x.fl)rc(l,y,2*z,h,LN);
+      if(x.ft)rc(l,y+h-2*z,w,2*z,LN);
+    }
+  });
+  return o.join('\n');
+}
+function pdfDoc(pages,PW,PH){
+  const ob=['',
+    '<</Type/Catalog/Pages 2 0 R>>',
+    '<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+']>>',
+    '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>',
+    '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
+  pages.forEach((c,i)=>{
+    const a=5+i*2;
+    ob[a]='<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+pfmt(PW)+' '+pfmt(PH)+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+(a+1)+' 0 R>>';
+    ob[a+1]='<</Length '+c.length+'>>\nstream\n'+c+'\nendstream';
+  });
+  const off=[];
+  let f='%PDF-1.4\n';
+  for(let i=1;i<ob.length;i++){
+    off[i]=f.length;
+    f+=i+' 0 obj\n'+ob[i]+'\nendobj\n';
+  }
+  const xr=f.length;
+  f+='xref\n0 '+ob.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+ob.length+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';
+  return f;
+}
+function pdfFile(kind,orient){
+  const ks=Object.keys(D),adm=kind=='adm',pt=adm&&orient!='landscape',h2=Math.ceil(ks.length/2),
+    sub=adm&&!pt?[ks.slice(0,h2),ks.slice(h2)]:[null],
+    PW=pt?PA4[0]:PA4[1],PH=pt?PA4[1]:PA4[0],aw=PW-2*PEDGE,ah=PH-2*PEDGE,
+    Ms=sub.map(u=>model(kind,undefined,false,u,undefined,true)),
+    z=Math.min(.9375,...Ms.map(M=>Math.min(aw/psum(M.W),ah/psum(M.H)))),
+    f=pdfDoc(Ms.map(M=>pdfPage(M,z,PW,PH,aw,ah)),PW,PH),
+    bytes=new Uint8Array(f.length);
+  for(let i=0;i<f.length;i++)bytes[i]=f.charCodeAt(i);
+  return{blob:new Blob([bytes],{type:'application/pdf'}),name:'jadwal_'+S.start+'_'+(adm?(pt?'administrator_potrait':'administrator_landscape'):'global')+'.pdf'};
+}
 const xls=()=>exportFile('xlsx');
 const PG={len:7,wk:0,mode:'gl'},wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pgL=()=>PG.len==31?PN():PG.len;
