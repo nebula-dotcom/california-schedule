@@ -432,12 +432,12 @@ const mspans=a=>{const o=[];a.forEach((x,i)=>{const m=x.d.getMonth(),l=o[o.lengt
 function ptxt(a=days()){const s=a[0].d,e=a[a.length-1].d;return'Periode: '+DAYL[s.getDay()]+', '+s.getDate()+' '+MONL[s.getMonth()]+(s.getFullYear()!=e.getFullYear()?' '+s.getFullYear():'')+' – '+DAYL[e.getDay()]+', '+e.getDate()+' '+MONL[e.getMonth()]+' '+e.getFullYear()+'  ('+a.length+' hari)'}
 const shiftsOf=k=>{const off=offOf(k);return KS.filter(q=>!off.includes(q))},
 workOf=k=>shiftsOf(k).filter(q=>q!='L');
-function model(kind,only,ed,sub,win,fit){
+function model(kind,only,ed,sub,win){
   const adm=kind=='adm',A=days(),w0=win?win.a:0,a=win?A.slice(w0,w0+win.n):A,N=a.length,E=2+N,
     divs=only?[only]:(sub||Object.keys(D)),
-    cols=k=>fit?Math.max(3,workOf(k).length+2):5,
-    NB=adm?Math.max(fit?3:5,...divs.map(cols)):5,
-    W=[30,92,...Array(N).fill(46),...(adm?(fit?Array(NB).fill(52):[42,42,42,56,42]):[12,48,48,48,48])],
+    cols=k=>Math.max(3,workOf(k).length+2),
+    NB=adm?Math.max(3,...divs.map(cols)):5,
+    W=[30,92,...Array(N).fill(46),...(adm?Array(NB).fill(52):[12,48,48,48,48])],
     months=mspans(a),
     recap='REKAP SHIFT ('+(N==14?'2 MINGGU':N==7?'1 MINGGU':N+' HARI')+')',
     H=[],cells=[];
@@ -498,7 +498,7 @@ function model(kind,only,ed,sub,win,fit){
       const e=r+3+n,cc=a.map((_,j)=>cnt(k,j+w0));
       add(r,E,recap,{cs:nc,bg:SL1,fg:'#fff',b:1});
       ak.forEach((q,i)=>add(r+1,E+i,SH[q][0],{rs:2,bg:SC[q][0],fg:SC[q][1],b:1}));
-      add(r+1,tc,'Total Shift',{rs:2,cs:nc-1-ak.length,...nv});
+      add(r+1,tc,'Total',{rs:2,cs:nc-1-ak.length,...nv});
       add(r+1,lc,'Libur',{rs:2,bg:SC.L[0],fg:SC.L[1],b:1});
       fr(r,E,r+2+n,lc);
       H[e]=22;
@@ -830,7 +830,7 @@ function pdfFile(kind,orient){
   const ks=Object.keys(D),adm=kind=='adm',pt=adm&&orient!='landscape',h2=Math.ceil(ks.length/2),
     sub=adm&&!pt?[ks.slice(0,h2),ks.slice(h2)]:[null],
     PW=pt?PA4[0]:PA4[1],PH=pt?PA4[1]:PA4[0],aw=PW-2*PEDGE,ah=PH-2*PEDGE,
-    Ms=sub.map(u=>model(kind,undefined,false,u,undefined,true)),
+    Ms=sub.map(u=>model(kind,undefined,false,u)),
     z=Math.min(.9375,...Ms.map(M=>Math.min(aw/psum(M.W),ah/psum(M.H)))),
     f=pdfDoc(Ms.map(M=>pdfPage(M,z,PW,PH,aw,ah)),PW,PH),
     bytes=new Uint8Array(f.length);
